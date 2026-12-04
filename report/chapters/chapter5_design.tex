@@ -16,7 +16,7 @@
   \node[box, minimum width=3.2cm] (model) at (8,3.6) {Model\\features, training,\\\code{buyer_loss_v1}};
   \node[box, minimum width=3.6cm] (live) at (12,3.6) {Live\\scorer, explain,\\resolver, alerts};
   \node[box, minimum width=5.2cm] (db) at (2.6,1.2) {PostgreSQL 16 (+TimescaleDB)\\16 tables, Alembic migrations};
-  \node[box, minimum width=5.2cm] (api) at (9.6,1.2) {FastAPI service\\feed, token, explain, stream,\\paper book, health, watchlist, history};
+  \node[box, minimum width=5.2cm] (api) at (9.6,1.2) {FastAPI service + Upstream layer\\feed, token, explain, stream, paper book,\\health, watchlist, history, trending,\\project, token risk, screener, claims};
   % frontend
   \node[box, minimum width=11cm] (web) at (6,-1.3) {React + TypeScript web app (Vite)\\Fresh Launches, token page, Paper Agent, Model Health, Trending, Watchlist, History, case studies};
   \node[box, minimum width=11cm] (ci) at (6,-3.2) {GitHub Actions: CI (typecheck, unit, API, audit, e2e) $\cdot$ CD (GHCR images, release, Trivy, deploy hook)};
@@ -33,11 +33,11 @@
   \draw[<->] (api) -- (db);
   \draw[->] (live) -- (tg);
   \draw[<->] (api) -- (web);
-  \draw[->] (ds) to[out=-90,in=90] (web.north);
-  \draw[->] (gt) to[out=-90,in=90] ($(web.north)+(3,0)$);
+  \node[draw, dashed, rounded corners, fit=(ds)(gt), inner sep=4pt] (mkt) {};
+  \draw[->] ([xshift=3mm]api.north) |- node[pos=0.12, right, font=\scriptsize, align=left]{server side: cache,\\budget, cooldown} (mkt.east);
   \draw[->, dotted] (ci) -- (web);
 \end{tikzpicture}\end{adjustbox}
-\caption{System architecture. Dashed boxes are external, keyless public sources; the browser reaches them through the same-origin proxy (Vite in development, nginx in the container).}
+\caption{System architecture, updated in Iteration 3. Dashed boxes are external, keyless public sources. At the mid evaluation the browser called the market sources through a same-origin proxy; since Iteration 3 only the API calls them, through one Upstream layer with a cache, a daily budget and a cooldown after rate limiting, and the browser talks only to BlockLens (Figure~\ref{fig:serving}).}
 \label{fig:arch}
 \end{figure}
 
@@ -82,12 +82,17 @@ Endpoint & Returns\\
 \code{GET /api/stream} & server-sent events: \code{hello}, then \code{scored}\\
 \code{GET/POST /api/watchlist}, \code{DELETE /api/watchlist/{address}} & the watchlist\\
 \code{GET/POST /api/history} & investigations, newest first\\
+\code{GET /api/trending} & trending Base pools with holder data and plausibility doubts (Iteration 3)\\
+\code{GET /api/project/{address}} & the live half of a token page: market, security, model view, each with its provenance (Iteration 3)\\
+\code{GET /api/token-risk/{address}} & the model's view: state, reason, model card, score and its forward band (Iteration 3)\\
+\code{GET /api/screener}, \code{GET /api/symbols} & real-wallet screener corpus; display names (Iteration 3)\\
+\code{GET /api/claims/{address}} & the text layer's claims, verdicts and rules (Iteration 3)\\
 \bottomrule
 \end{tabular}
 \caption{The API surface.}
 \end{table}
 
-External dependencies, all keyless: the Tenderly public gateway for Base (JSON-RPC: \code{eth_getLogs} at 1,000-block spans, archive \code{eth_call}, batched), DexScreener (symbols, liquidity, price), GeckoTerminal (trending pools), GoPlus (holders, flags), and optionally Telegram's Bot API. Runtime libraries: SQLAlchemy 2, Alembic, httpx, psycopg, scikit-learn, numpy, scipy, networkx, FastAPI, uvicorn, joblib, shap; React 18, React Router 6, Vite 5; pytest, vitest, Playwright.
+External dependencies, all keyless: the Tenderly public gateway for Base (JSON-RPC: \code{eth_getLogs} at 1,000-block spans, archive \code{eth_call}, batched), DexScreener (symbols, liquidity, price), GeckoTerminal (trending pools), GoPlus (holders, flags), and optionally Telegram's Bot API. Runtime libraries: SQLAlchemy 2, Alembic, httpx, psycopg, scikit-learn, numpy, scipy, networkx, FastAPI, uvicorn, joblib, shap; React 18, React Router 7, Vite 5; pytest, vitest, Playwright. Since Iteration 3 the backend also uses the Anthropic SDK (only when the text layer is switched on), and the contract generators ts-json-schema-generator and datamodel-code-generator.
 
 \section{Architecture Decisions and Rationale}
 \begin{table}[H]
@@ -121,6 +126,10 @@ The proposal described a twelve-section ``intelligence profile'' per project (fu
   \item Every section that could only be populated with invented numbers, or with paid data, was cut: KOLs, social, narrative, the hand-authored wallet field and the simulated portfolio. The profiles stay as labelled case studies in eight sections.
   \item Three features the proposal did not have were added because the signal needed them to be trustworthy: exact score explanations, a pre-registered forward record with a paper agent, and a monitoring page.
   \item The chain selector was reduced to Base.
+  \item \emph{Iteration 3.} The browser stopped calling third-party sources; every screen reads one API whose response types are generated from a single contract, and every section says whether it is live or sample.
+  \item \emph{Iteration 3.} The model's raw probability was replaced on screen by the observed rate of its forward band, because the forward test showed the probabilities are not calibrated.
+  \item \emph{Iteration 3.} Durations became times rather than block counts after Base changed its block time.
+  \item \emph{Iteration 3.} The graph lane moved from prediction (a null result) to detection (bundled launches), and the AI text layer was added in the narrow form the proposal's ethics slide allows: it reads and quotes, and never scores.
 \end{enumerate}
 Each change is dated and argued in \code{DECISIONS.md} and summarised in \code{docs/FYP1_SCOPE.md}.
 

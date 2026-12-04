@@ -18,6 +18,8 @@ UC7 & Read the forward record & Analyst, Evaluator & See the paper agent's book 
 UC8 & Monitor the system & Operator & See scan status, volume by reason, drift, calibration and outages\\
 UC9 & Browse trending tokens & Trader & Discovery over live Base pools\\
 UC10 & Deliver a change & Developer & Open a PR, pass CI, merge, publish images\\
+UC11 & Check a project's own claims & Trader & See each checkable claim on a token's website, with its quote, beside what the chain says (Iteration 3)\\
+UC12 & See whether a launch was bundled & Analyst & Know whether one transaction bought the token and spread it to several wallets in the first five minutes (Iteration 3)\\
 \bottomrule
 \end{tabular}
 \caption{Use cases.}
@@ -103,6 +105,8 @@ Alternative & 3a. A check fails: the merge button is blocked until it is green.\
   \item \textbf{FR-2.2} The launch-type signal shall be read at minute 0 from whether the token was minted and supplied with liquidity in one transaction.
   \item \textbf{FR-2.3} The buyer-loss model shall be scored once, at minute 5, only for pools that traded by then and still hold their liquidity.
   \item \textbf{FR-2.4} Every model shall be compared against a pre-registered rule checker, in period and out of time, and shipped with that record.
+  \item \textbf{FR-2.5} A launch shall be called bundled when a transaction in its first five minutes swaps in its pool and delivers the token to at least three distinct wallets; addresses reached in ten or more launches are collectors, not wallets. \emph{(Iteration 3)}
+  \item \textbf{FR-2.6} No precision or recall shall be reported for the detector before 120 launches have been labelled by hand without seeing its calls. \emph{(Iteration 3)}
 \end{itemize}
 \subsection{M3 Live scoring and API}
 \begin{itemize}[label={}]
@@ -111,6 +115,8 @@ Alternative & 3a. A check fails: the merge button is blocked until it is green.\
   \item \textbf{FR-3.3} Every score shall carry its anatomy: per-feature log-odds terms that sum to the score, with labels and display values.
   \item \textbf{FR-3.4} The API shall push newly scored launches over server-sent events and, when configured, to Telegram for launches matching the paper agent's buy rule.
   \item \textbf{FR-3.5} \code{GET /api/token/{address}} shall return the launch's signals if tracked and say so if not; a non-address is rejected with 400.
+  \item \textbf{FR-3.6} A new pool for a token whose contract existed a day before the pool shall not be scored as a launch; the reason is recorded. \emph{(Iteration 3)}
+  \item \textbf{FR-3.7} Every live duration shall be a time, converted through one chain clock that knows each block-time regime; the scorer shall stop if that clock and the chain disagree by more than 30 seconds. \emph{(Iteration 3)}
 \end{itemize}
 \subsection{M4 Forward record and paper agent}
 \begin{itemize}[label={}]
@@ -119,6 +125,7 @@ Alternative & 3a. A check fails: the merge button is blocked until it is green.\
   \item \textbf{FR-4.3} No forward metric shall be called a result below 200 resolved predictions with 20 losses; the paper agent needs 100 trades.
   \item \textbf{FR-4.4} Only predictions scored before their outcome existed shall count; late ones are counted separately.
   \item \textbf{FR-4.5} The API shall serve the book trade by trade, and the pages shall derive every performance figure from those rows.
+  \item \textbf{FR-4.6} A new score shall be pre-registered, fitted once, evaluated only on launches after its fit and reported separately from the frozen v1 model. \emph{(Iteration 3)}
 \end{itemize}
 \subsection{M5 Delivery}
 \begin{itemize}[label={}]
@@ -134,6 +141,14 @@ Alternative & 3a. A check fails: the merge button is blocked until it is green.\
   \item \textbf{FR-6.3} The user shall be able to star any token or case study and see the watchlist; every investigation shall be recorded in history.
   \item \textbf{FR-6.4} Model Health shall show scan status, launches a day by reason, launch-type drift, forward calibration and outages.
   \item \textbf{FR-6.5} Every section with illustrative data shall carry a Sample chip.
+  \item \textbf{FR-6.6} Every screen shall read through the BlockLens API; the browser shall make no request to a third-party host. \emph{(Iteration 3)}
+  \item \textbf{FR-6.7} A third-party figure that fails a plausibility rule shall be shown with a ``treat with doubt'' note and never corrected. \emph{(Iteration 3)}
+  \item \textbf{FR-6.8} The model's view of a token shall be one of scored, pending, not scored or outside the model's scope, each with its reason; a token the feed did not see launching gets no number. \emph{(Iteration 3)}
+  \item \textbf{FR-6.9} The text layer shall be off unless an API key is configured, and shall say so. \emph{(Iteration 3)}
+  \item \textbf{FR-6.10} The text layer shall fetch only public http(s) addresses on ports 80 and 443, re-checking every redirect. \emph{(Iteration 3)}
+  \item \textbf{FR-6.11} Every claim shown shall carry a verbatim quote found on the fetched page; a claim whose quote is not on the page shall be dropped and counted. \emph{(Iteration 3)}
+  \item \textbf{FR-6.12} Every verdict shall come from a fixed, published rule against the chain record; the language model shall never give a verdict or a score. \emph{(Iteration 3)}
+  \item \textbf{FR-6.13} The text layer shall stop at a daily call ceiling and cache each result for six hours. \emph{(Iteration 3)}
 \end{itemize}
 
 \section{Non-Functional Requirements}
@@ -155,12 +170,17 @@ Req. & Check & Status\\
 \midrule
 FR-1.3 & A batch with one row after \code{as_of_ts} raises \code{LookaheadError} and writes nothing & pass (\code{test_write_gate.py})\\
 FR-1.5 & Labels re-derived from stored series at every threshold; 90-day baseline reclassifies 0\%, 30-day 10.9\% & pass (\code{label_sensitivity.md})\\
-FR-2.4 & PR-AUC 0.83 vs 0.37 in period; 0.76 vs 0.33 out of time & pass (\code{model_card_phase6.md})\\
+FR-2.4 & PR-AUC 0.83 vs 0.37 in period; 0.80 vs 0.33 out of time (reproducible value) & pass (\code{model_card_phase6.md})\\
 FR-3.2 & Every \code{/api/launches} response carries \code{model.validation} & pass (\code{test_api.py})\\
 FR-3.3 & Anatomy terms sum to the model's logit within 1e-3 & pass (\code{test_explain.py})\\
-FR-4.3 & Pages show ``too early'' below the floor & pass (visible on Fresh Launches)\\
+FR-4.3 & Pages show ``too early'' below the floor & pass; the floor was passed on 3 November 2026 and the result is now shown\\
 FR-5.1 & CI run on PR \#4 shows all jobs & pass\\
-FR-5.4 & Branch protection on \code{main}, \code{develop} & pass: the repository was made public on 22 October 2026 and protection switched on; a pull request now needs an approving review before it can merge (pull request \#6 shows ``review required'')\\
+FR-5.4 & Branch protection on \code{main}, \code{develop} & partly: protection was switched on on 22 October 2026; at the team's request the approval requirement on \code{develop} was turned off on 17 November, so later pull requests merged on green checks without a second reviewer. It goes back on for FYP-2 (Form 10, A18)\\
+FR-3.7 & The chain clock against real block timestamps from block 40 million to the head & pass, within 0.4\,s (\code{test_chain_time.py})\\
+FR-6.6 & The browser makes no third-party request & pass (\code{e2e/fallback.spec.ts})\\
+FR-6.8 & A token the feed never saw is outside the model's scope and gets no number & pass (\code{e2e/fallback.spec.ts})\\
+FR-6.11 & A claim whose quote is not on the page is dropped & pass (\code{test_text_layer.py})\\
+FR-6.12 & Each verdict rule at and either side of its threshold & pass (\code{test_text_layer.py})\\
 FR-6.3 & Watchlist round trip via API in the browser & pass (\code{e2e/smoke.spec.ts})\\
 \bottomrule
 \end{tabular}
@@ -188,6 +208,11 @@ FR-5.1--5.3 & M5 & \code{.github/workflows/ci.yml}, \code{cd.yml} & the runs the
 FR-6.1 & M6 & \code{routes/Launches.tsx}, \code{components/live/Explain.tsx} & \code{launches.test.ts}, \code{e2e}\\
 FR-6.3 & M6 & \code{lib/live/product.ts}, \code{WatchlistPage.tsx} & \code{e2e}\\
 FR-6.4 & M6 & \code{routes/ModelHealth.tsx}, \code{lib/live/health.ts} & \code{health.test.ts}, \code{e2e}\\
+FR-2.5--2.6 & M13 & \code{graph/bundles.py}, \code{scripts/bundles.py} & \code{test_bundles.py}\\
+FR-3.6--3.7 & M3 & \code{chain_time.py}, \code{live/scorer.py} & \code{test_chain_time.py}\\
+FR-4.6 & M4 & \code{live/shadow.py}, \code{scripts/phase11_shadow.py} & \code{test_shadow.py}\\
+FR-6.6--6.8 & M6 & \code{api/upstream.py}, \code{api/plausibility.py}, \code{api/risk.py}, \code{components/live/RiskPanel.tsx} & \code{test_serving.py}, \code{test_plausibility.py}, \code{e2e/fallback.spec.ts}\\
+FR-6.9--6.13 & M12 & \code{text/*.py}, \code{api/routes/claims.py}, \code{components/live/ClaimsPanel.tsx} & \code{test_text_layer.py}, \code{claims.test.ts}\\
 \bottomrule
 \end{tabular}
 \caption{Traceability from requirements to modules, code and tests.}

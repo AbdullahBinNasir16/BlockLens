@@ -1,4 +1,4 @@
-\chapter{Proposal Feedback and Iteration Plan}
+\chapter{Feedback, Actions and Iteration Plan}
 
 \section{Proposal Feedback Summary}
 The proposal defence returned \emph{Approved with Minor Modifications} (project F26-090). The panel's comments, reproduced in full in Appendix~\ref{app:register}, make seven points: (1) the comparison with existing solutions must be in depth and feature by feature; (2) the team's own contribution must be made clear; (3) the comparison table showed no deep knowledge of existing systems or of blockchain concepts and read as copied from an LLM without proof; (4) the roadmap was not clear; (5) changes of scope must be addressed; (6) the team must work on the major tasks the system performs and understand how existing systems work; and (7) the system pipeline must be clearly defined: its components and how they interact.
@@ -17,9 +17,14 @@ No. & Feedback / Required Change & Action Taken & Status & Evidence\\
 4 & Roadmap is not clear & Dated roadmap chart to the end of FYP-2 with modules, milestones and definition of done & Done & \S\ref{sec:roadmap}; Table~\ref{tab:fyp2}\\
 5 & Address changes of scope & Scope fixed in a versioned document; every cut listed with its reason and its replacement; design evolution since the proposal stated & Done & \S\ref{sec:scope}; \S\ref{sec:evolution}; \code{docs/FYP1_SCOPE.md}\\
 6 & Work on the major tasks the system performs; understand how existing systems work & The core module (ingest, label, score, serve, validate forward) is implemented and running live; existing tools described by mechanism & Done & Chapters~\ref{ch:iter1}, \ref{ch:test}; \S\ref{sec:existing}\\
-7 & Define the pipeline: components and interactions & Architecture diagram, component table, API interface table, scorer sequence diagram, delivery pipeline, launch state diagram & Done & Figures~\ref{fig:arch}, \ref{fig:seq}, \ref{fig:cicd}; Table~\ref{tab:components}\\
+7 & Define the pipeline: components and interactions & Architecture diagram, component table, API interface table, scorer sequence diagram, delivery pipeline, launch state diagram; updated in Iteration 3 with the serving layer, the claims sequence, the section states and the deployment diagram & Done & Figures~\ref{fig:arch}, \ref{fig:seq}, \ref{fig:cicd}, \ref{fig:serving}, \ref{fig:deploy}; Table~\ref{tab:components}\\
 \bottomrule
 \end{longtable}
+
+\section{Mid-Evaluation Feedback and Actions}
+The FYP-1 mid supervisory evaluation (handbook Forms 2 and 3) assessed the core module, the CI/CD pipeline and the mid report. \todo{Date of the mid evaluation, and the comments received there. Each comment is a row of Form 10 (Appendix~\ref{app:register}, row A8 onwards) with its action, owner, status and evidence.}
+
+The team also audited itself after the mid evaluation: every claim on the proposal deck was checked against what exists (\code{backend/reports/promise_audit.md}, 85 claims: 41 delivered, 24 partly delivered, 9 descoped, 4 contradicted by the project's own findings, 3 not started, 3 not applicable), and the production build was walked as an examiner would walk it (\code{docs/EXAMINER_WALK.md}). The open items became actions A9--A18 of Form 10. The ones closed in this iteration are: the AI text layer, which had not been started (A11); the roll numbers, which differed between the proposal deck and the mid report (A9); and the screenshots, which predated the live and sample badges (A17). Insider detection and calibration are partly done (A12, A13). Hosting, the agent's drawdown, the accessibility audit and the review requirement are carried into FYP-2 with dates (A14--A16, A18).
 
 \section{Iteration Strategy}
 Development is phase-gated and evidence-driven rather than time-boxed. Each phase states what it will measure before it runs, records its decisions and deviations in \code{DECISIONS.md} as they happen, and ends with a report in \code{backend/reports/} that a later phase can cite. Two practices from research methodology are applied to the product: \emph{pre-registration} (the forward test's metrics, floors and success criteria, and the paper agent's rules, were written down on 19 October 2026 before any outcome existed) and \emph{withdrawal} (the Phase 4 model card is marked withdrawn and its numbers may not be quoted).
@@ -44,6 +49,15 @@ On the engineering side the loop is the one in \code{CONTRIBUTING.md}: a feature
   \item \textbf{Evidence:} CI runs on every pull request; \code{reports/paper_agent.md}; this document.
 \end{itemize}
 
+\section{Iteration 3 Plan}
+\textbf{Dates:} 23 October to 5 December 2026 (after the mid evaluation, to the FYP-1 final). \textbf{Objective:} report the forward result honestly and act on it; make the backend drive every screen with honest provenance; keep the live record correct as the chain changed; move the graph lane from prediction to detection; build the AI text layer; and prepare the evidence for the final evaluation.
+
+\begin{itemize}
+  \item \textbf{Selected features:} the Phase 8 forward result and Phase 11 shadow scores; the serving layer, per-section provenance, the model-scope rule and the real-wallet screener (pulled forward from FYP-2 module M9); one investigation flow (M7) and API-held watchlist and history (M8); the two-regime chain clock, the old-token guard and the separate resolver loop; plausibility checks; the bundle detector; the AI text layer; the evidence pack; the dependency security fix.
+  \item \textbf{Deliverables:} pull requests \#7--\#18, \#20 and \#21; \code{backend/reports/forward_validation.md}, \code{promise_audit.md}, \code{honest_results.md}, \code{defence_prep.md}, \code{fyp2_plan.md}; \code{REPRODUCE.md}; \code{results/manifest.json}; this report (version 2.0).
+  \item \textbf{Evidence:} Chapter~\ref{ch:iter3}; CI runs on every pull request; \code{DECISIONS.md} from Phase 8's result to the bundle pre-registration.
+\end{itemize}
+
 \section{Work Breakdown and Responsibilities}
 \begin{table}[H]
 \centering\small
@@ -55,7 +69,12 @@ Feasibility spikes, ingestion, labels, sampling, models, graph, live scorer, for
 Front-end prototype and design system & Abdullah Bin Nasir & commits 9--10 Sep; \code{src/}\\
 CI/CD, containers, test strategy, unit and end-to-end tests, product rework, scope, report & Shahmir Khan Lughmani & commits 22 Oct; PRs \#1--\#4; \code{report/}\\
 Score explanations, alerts, health, product state (API) & Shahmir Khan Lughmani (with Abdullah's review) & PR \#2\\
-Proposal, presentations, tool survey, meeting records & Muhammad Abbas Raza & proposal document; Chapter~\ref{ch:research} sources; Appendix~F\\
+Proposal, presentations, tool survey, meeting records & Muhammad Abbas Raza & proposal document; Chapter~\ref{ch:research} sources; Appendix~\ref{app:meetings}\\
+\midrule
+\multicolumn{3}{l}{\emph{Iteration 3}}\\
+Forward result, Phase 11 shadow scores, chain clock and record repair, resolver loop, serving layer, plausibility, evidence pack & Research and model lane: Muhammad Abbas Raza, Abdullah Bin Nasir & pull requests \#7--\#17 (opened and merged from Muhammad Abbas Raza's GitHub account; commits under the AbdullahBinNasir16 git identity)\\
+Bundle detector and its labelling sheet & Abdullah Bin Nasir (detection lane) & pull request \#18\\
+AI text layer, dependency security fix, this report (version 2.0), demo environment & Shahmir Khan Lughmani (platform and product lane) & pull requests \#20, \#21; branch \code{docs/fyp1-final-report}\\
 \bottomrule
 \end{tabular}
 \caption{Work breakdown.}
@@ -77,7 +96,17 @@ Live API and feed & Oct & 19 Oct & \\
 Forward test and paper agent & -- & 19 Oct, result 21 Oct & pre-registered\\
 CI/CD pipeline & before mid-eval & 22 Oct & \\
 Product rework and scope & before mid-eval & 22 Oct & \\
-Mid report & before mid-eval & 22 Oct (draft) & this document\\
+Mid report & before mid-eval & 22 Oct (draft) & version 1.0\\
+\midrule
+First 7-day forward results & 26 Oct & 3 Nov & pre-registered floor passed\\
+M7 one investigation flow & Nov & 14 Nov & pull request \#11\\
+M9 screener on real wallets & FYP-2 & 14 Nov & pulled forward; 70,480 wallets\\
+Phase 11 shadow scores & from 4 Nov & fitted 3 Nov & evaluation waits on its floor\\
+Base block-time fix & -- & 16 Nov & unplanned; exclusion rule first\\
+Release \code{v0.1.0} & before mid-eval & -- & not tagged; moved to FYP-2\\
+M11 hosting trial & Nov--Dec & partial & front end hosted; API not hosted\\
+AI text layer & FYP-1 & 4 Dec & pull request \#20; real-token run pending\\
+Final report & Dec & 5 Dec & version 2.0, this document\\
 \bottomrule
 \end{tabular}
 \caption{Planned milestones against actual progress.}
@@ -88,5 +117,8 @@ Mid report & before mid-eval & 22 Oct (draft) & this document\\
   \item \textbf{The first model was wrong, and was withdrawn.} Phase 4 reported AUC 0.79/0.97 from entry timing. The Phase 5 audit showed total outcome censoring and label leakage. Recovery: a 5-minute feature window with a survival requirement, a random cohort, case-control training strata and operator families; the retrain produced the two signals the product ships. Cost: about four days; benefit: every number now survives an adversarial reading.
   \item \textbf{A 38-hour outage of the forward test} (19--21 October) after a machine restart. Recovery: an auto-start task; a rule, set before any late row was scored, that only timely predictions count; late-due launches logged as missed rather than scored. Hosting the stack on a server is FYP-2's first task.
   \item \textbf{Keyless sources moved.} Blockscout and Envio stopped serving keyless requests; DexScreener's feeds proved useless for Base discovery. Recovery: chain-event discovery, archive sampling, GoPlus for holder data.
+  \item \textbf{The chain changed under the live system} (Iteration 3). On 5 November 2026 Base moved to 0.2-second blocks, and the live system, which counted durations in blocks, scored launches at 30 seconds instead of five minutes for eleven days. Recovery: the exclusion rule was committed before the fix and before any new data was seen; a two-regime clock; 14,655 launch times recomputed; the affected predictions kept in the log and excluded from every figure.
+  \item \textbf{Resolution began to delay scoring} (Iteration 3). After the block-time change each six-hour outcome needed about 216 log requests, and resolving inside the scoring loop delayed minute-5 scores by a median of 149 minutes. Recovery: resolution on its own thread; scoring back at minute 5.
+  \item \textbf{A dependency became vulnerable} (Iteration 3). Four advisories against React Router 6 failed the audit on every branch in December 2026. Recovery: the upgrade to 7.18.7 in pull request \#21, checked by typecheck, unit tests, build and a browser walk.
   \item \textbf{Scope was wider than the research could support.} Recovery: the scope document and the product cuts of Phase 10, recorded with reasons, so the panel sees a product that is narrower and entirely real rather than wider and half sample.
 \end{itemize}

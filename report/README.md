@@ -1,4 +1,4 @@
-# FYP-1 mid report
+# FYP-1 report (final, version 2.0)
 
 LaTeX source in the FAST-NUCES template (`fast-nuces-bs.cls`). Compiled by the
 `Report` workflow on every change (the PDF is an artifact of the run), or

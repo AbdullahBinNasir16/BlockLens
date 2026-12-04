@@ -2,17 +2,18 @@
 \label{ch:pm}
 
 \section{Work Completed}
-Modules M1 to M6 (Section~\ref{sec:scope}) are implemented, tested and running; the forward test and paper agent have produced their first reportable result; the CI/CD pipeline runs on every pull request and publishes images; the product has been narrowed to what the research defends; this report exists under version control and is compiled by the pipeline.
+Modules M1 to M6 (Section~\ref{sec:scope}) are implemented, tested and running. In Iteration 3, M7, M8 and M9, planned for FYP-2, were delivered early; M12 (the AI text layer) was built and M13 (bundle detection) pre-registered and implemented. The forward test passed its pre-registered criteria on 3 November 2026. The CI/CD pipeline runs on every pull request and publishes images; the product has been narrowed to what the research defends; this report exists under version control and is compiled by the pipeline. Against the committed FYP-1 scope (M1--M6), everything is implemented; counting the whole project's modules M1--M13 and agent v2, ten of fourteen are implemented, two are partly done (M10 through the Phase 11 shadow scores, M13 waiting on labels) and two are not started (M11 hosting of the API, agent v2).
 
 \section{Work Remaining}
-Hosting of the compose stack on a server; the FYP-2 modules M7--M11 (Chapter~\ref{ch:plan}); the proposal action register and meeting records to be completed from the team's own forms.
+Hosting of the API and its forward record on a server (M11); model v2 on the forward record (M10); the bundle detector's validation (M13); agent v2; the accessibility audit; the text layer's run on real tokens; and the open rows of Form 10 (Appendix~\ref{app:register}). Chapter~\ref{ch:plan} gives the plan.
 
 \section{Individual Responsibilities}
 \begin{itemize}
   \item \textbf{Abdullah Bin Nasir:} data research (feasibility spikes, ingestion, labels, graph, sampling, models), the live scorer, forward validation and paper agent protocols, the decision log, the front-end prototype and design system.
   \item \textbf{Shahmir Khan Lughmani:} delivery engineering (CI/CD, containers, test strategy and the unit, API and end-to-end suites), the Phase 10 API features (explanations, alerts, health, product state), the product rework and scope document, this report.
-  \item \textbf{Muhammad Abbas Raza:} the proposal document and defence presentation, the survey of existing tools that Chapter~\ref{ch:research} builds on, meeting coordination and minutes, and the mid-evaluation presentation; non-code work, so it does not appear in the commit history.
+  \item \textbf{Muhammad Abbas Raza:} the proposal document and defence presentation, the survey of existing tools that Chapter~\ref{ch:research} builds on, meeting coordination and minutes, and the mid-evaluation presentation; in Iteration 3, the research and model lane's pull requests \#7--\#18 were opened and merged from his GitHub account.
 \end{itemize}
+\textbf{Iteration 3.} The research and model lane (Muhammad Abbas Raza, Abdullah Bin Nasir) delivered the forward result, the Phase 11 shadow scores, the chain clock and record repair, the resolver loop, the serving layer, the plausibility checks and the evidence pack (pull requests \#7--\#17); the detection lane (Abdullah Bin Nasir) the bundle detector (\#18); the platform and product lane (Shahmir Khan Lughmani) the AI text layer (\#20), the dependency security fix (\#21), the demo environment and this report. \todo{Each member: confirm the modules you own and will defend at the viva, and correct this paragraph if needed.}
 
 \section{Contribution of Each Team Member}
 \label{sec:contrib-members}
@@ -22,12 +23,12 @@ Hosting of the compose stack on a server; the FYP-2 modules M7--M11 (Chapter~\re
 \toprule
 Member & Commits & Principal artefacts\\
 \midrule
-Abdullah Bin Nasir & 24 & \code{backend/blocklens/{ingest,label,graph,sampling,model,live}}, \code{scripts/}, \code{reports/}, \code{DECISIONS.md} Phases 1--9, \code{src/} prototype\\
-Shahmir Khan Lughmani & 12+ & \code{.github/}, \code{Dockerfile}s, \code{docker-compose.prod.yml}, \code{e2e/}, \code{src/**/*.test.ts}, \code{live/explain.py}, \code{alerts.py}, \code{health.py}, Phase 10 API and migration, \code{src/routes/{Portfolio,ModelHealth,Watchlist,History}}, \code{docs/FYP1_SCOPE.md}, \code{CONTRIBUTING.md}, \code{report/}\\
-Muhammad Abbas Raza & 0 (non-code) & proposal and presentations; tool survey for Chapter~\ref{ch:research}; meeting records (Appendix~F)\\
+Abdullah Bin Nasir (git identity \code{AbdullahBinNasir16}) & 55 (24 to the mid evaluation, 31 since) & \code{backend/blocklens/{ingest,label,graph,sampling,model,live}}, \code{api/} serving layer, \code{chain_time.py}, \code{graph/bundles.py}, \code{scripts/}, \code{reports/}, \code{DECISIONS.md} Phases 1--11, \code{src/} prototype\\
+Shahmir Khan Lughmani & 25 (23 to the mid evaluation, 2 since) & \code{.github/}, \code{Dockerfile}s, \code{docker-compose.prod.yml}, \code{e2e/smoke.spec.ts}, \code{src/**/*.test.ts}, \code{live/explain.py}, \code{alerts.py}, \code{health.py}, Phase 10 API and migration, \code{src/routes/{Portfolio,ModelHealth,Watchlist,History}}, \code{text/} (AI text layer), \code{ClaimsPanel.tsx}, \code{docs/FYP1_SCOPE.md}, \code{CONTRIBUTING.md}, \code{report/}\\
+Muhammad Abbas Raza (GitHub \code{Mabbasraza2004}) & 0 commits; opened and merged 12 pull requests (\#7--\#18) & proposal and presentations; tool survey for Chapter~\ref{ch:research}; meeting records (Appendix~\ref{app:meetings}); the Iteration 3 research pull requests\\
 \bottomrule
 \end{tabular}
-\caption{Contributions by member, from \codex{git shortlog} on 22 October 2026.}
+\caption{Contributions by member from the git history (non-merge commits, \codex{git shortlog}, 5 December 2026, \codex{develop} plus pull requests \#20 and \#21). Commit counts are not the measure of contribution (handbook, Form 11); each member defends their owned modules.}
 \label{tab:members}
 \end{table}
 
@@ -48,6 +49,14 @@ Date & Commits & Milestone\\
 19 Oct & 2 & live scorer, resolver, FastAPI; Fresh Launches\\
 21 Oct & 2 & paper agent passes its floor; README, backend guide, decision log\\
 22 Oct & 12 & CI/CD, tests, containers, scope; Phase 10 backend; product rework; CI hardening; report\\
+\midrule
+3 Nov & -- & forward result and Phase 11 pre-registration (pull requests \#7--\#10, merged 15 Nov)\\
+14 Nov & -- & serving layer and the honest demo (\#11)\\
+16 Nov & -- & block-time fix and old-token guard (\#13, \#14)\\
+17 Nov & -- & plausibility checks (\#15)\\
+21 Nov & -- & resolver loop, evidence pack, bundle detector (\#16--\#18)\\
+4 Dec & 2 & AI text layer (\#20); React Router security fix (\#21)\\
+5 Dec & -- & final report (version 2.0)\\
 \bottomrule
 \end{tabular}
 \caption{Milestones and commit counts from the git history.}
