@@ -17,7 +17,7 @@ Iteration 3 is the work done after the mid evaluation, from 23 October to 5 Dece
 \section{Selected Use Cases / Features}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.24\textwidth}p{0.17\textwidth}p{0.08\textwidth}p{0.41\textwidth}}
+\begin{tabular}{L{0.24\textwidth}L{0.17\textwidth}L{0.08\textwidth}L{0.41\textwidth}}
 \toprule
 Feature & Use case / requirement & PR & What it delivers\\
 \midrule
@@ -75,7 +75,7 @@ Dependency security fix & NFR-S3 & \#21 & React Router 6 $\to$ 7.18.7; the audit
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.22\textwidth}p{0.68\textwidth}}
+\begin{tabular}{L{0.22\textwidth}L{0.68\textwidth}}
 \toprule
 Component & Responsibility and key files\\
 \midrule
@@ -99,20 +99,21 @@ Text layer & \code{text/fetch.py} (safe reader), \code{text/extract.py} (LLM ext
 \begin{figure}[H]
 \centering
 \begin{adjustbox}{max width=\textwidth}\begin{tikzpicture}[font=\small, >={Stealth}, every node/.style={align=center}]
+  \tikzset{lbl/.style={above, fill=white, inner sep=1.5pt}, note/.style={draw, fill=gray!8, inner sep=3pt}}
   \foreach \x/\n in {0/Token page, 3.4/Claims route, 6.8/Reader, 10.2/Claude API, 13.6/GoPlus}
-    { \node[draw, rounded corners, minimum width=2.6cm] (h\n) at (\x,0) {\n}; \draw[dashed] (\x,-0.5) -- (\x,-9.2); }
-  \draw[->] (0,-1) -- node[above]{GET /api/claims/\{addr\}} (3.4,-1);
-  \node[draw, fill=white, inner sep=3pt] at (3.4,-1.7) {cached $<$ 6 h? return it};
-  \draw[->] (3.4,-2.4) -- node[above]{website from DexScreener} (6.8,-2.4);
-  \node[draw, fill=white, inner sep=3pt] at (6.8,-3.1) {check URL: http(s), port 80/443,\\every resolved IP public};
-  \draw[->] (6.8,-4) -- node[above]{home + 2 subpages, text only} (3.4,-4);
-  \draw[->] (3.4,-4.7) -- node[above]{page text as data, JSON schema} (10.2,-4.7);
-  \draw[->] (10.2,-5.3) -- node[above]{claims with verbatim quotes} (3.4,-5.3);
-  \node[draw, fill=white, inner sep=3pt] at (3.4,-6.1) {drop every claim whose quote\\is not on the page};
-  \draw[->] (3.4,-6.9) -- node[above]{token security record} (13.6,-6.9);
-  \draw[->] (13.6,-7.5) -- node[above]{supply, taxes, LP holders, owner} (3.4,-7.5);
-  \node[draw, fill=white, inner sep=3pt] at (3.4,-8.2) {fixed rule per claim kind $\to$ verdict};
-  \draw[->] (3.4,-8.9) -- node[above]{claims, verdicts, rules, dropped count} (0,-8.9);
+    { \node[draw, rounded corners, minimum width=2.6cm] (h\n) at (\x,0) {\n}; \draw[dashed, gray] (\x,-0.5) -- (\x,-12.3); }
+  \draw[->] (0,-1.1) -- node[lbl]{GET /api/claims/\{addr\}} (3.4,-1.1);
+  \node[note] at (3.4,-1.8) {cached $<$ 6 h? return it};
+  \draw[->] (3.4,-2.9) -- node[lbl]{website (from DexScreener)} (6.8,-2.9);
+  \node[note] at (6.8,-3.85) {check URL: http(s), port 80/443,\\every resolved IP public};
+  \draw[->] (6.8,-5.2) -- node[lbl]{home + 2 subpages, text only} (3.4,-5.2);
+  \draw[->] (3.4,-6.1) -- node[lbl]{page text as data, JSON schema} (10.2,-6.1);
+  \draw[->] (10.2,-7.0) -- node[lbl]{claims with verbatim quotes} (3.4,-7.0);
+  \node[note] at (3.4,-7.9) {drop every claim whose quote\\is not on the page};
+  \draw[->] (3.4,-9.2) -- node[lbl]{token security record} (13.6,-9.2);
+  \draw[->] (13.6,-10.1) -- node[lbl]{supply, taxes, LP holders, owner} (3.4,-10.1);
+  \node[note] at (3.4,-10.8) {fixed rule per claim kind $\to$ verdict};
+  \draw[->] (3.4,-11.9) -- node[lbl]{verdicts, rules, dropped count} (0,-11.9);
 \end{tikzpicture}\end{adjustbox}
 \caption{Sequence of one claims check. The LLM only finds and quotes claims; the verdict comes from a fixed rule against the chain, never from the model.}
 \label{fig:claimsseq}
@@ -122,23 +123,30 @@ Text layer & \code{text/fetch.py} (safe reader), \code{text/extract.py} (LLM ext
 \begin{figure}[H]
 \centering
 \begin{adjustbox}{max width=\textwidth}\begin{tikzpicture}[font=\small, >={Stealth}, st/.style={draw, rounded corners, align=center, minimum height=0.8cm, inner sep=4pt}]
-  \node[st] (req) at (0,0) {request};
-  \node[st] (off) at (3.6,1.8) {off\\(no API key)};
-  \node[st] (nows) at (3.6,0.6) {no\_website};
-  \node[st] (notext) at (3.6,-0.6) {no\_text\\($<$ 200 characters)};
-  \node[st] (over) at (3.6,-1.8) {over\_budget\\(daily ceiling)};
-  \node[st] (unav) at (8,0.6) {unavailable\\(error, cached 5 min)};
-  \node[st] (chk) at (8,-0.6) {checked\\(cached 6 h)};
-  \draw[->] (req) -- (off); \draw[->] (req) -- (nows); \draw[->] (req) -- (notext); \draw[->] (req) -- (over);
-  \draw[->] (req) to[out=-10,in=180] (chk); \draw[->] (req) to[out=10,in=180] (unav);
-  \node[st] (r0) at (0,-4) {launch seen};
-  \node[st] (pend) at (3.6,-3.4) {pending\\(before minute 5)};
-  \node[st] (sc) at (7.6,-3.4) {scored};
-  \node[st] (ns) at (7.6,-4.6) {not\_scored\\(reason recorded)};
-  \node[st] (oos) at (3.6,-4.9) {out\_of\_scope\\(not seen launching)};
+  \tikzset{step/.style={st, fill=gray!10}, end/.style={st, double}}
+  \node[font=\small\bfseries, anchor=west] at (-1,2.9) {Claims check};
+  \node[step] (req) at (0,0) {request};
+  \node[step] (find) at (3.3,0) {find the\\website};
+  \node[step] (read) at (6.6,0) {read the\\pages};
+  \node[step] (llm) at (9.9,0) {extract\\and verify};
+  \node[end] (chk) at (13.2,0) {checked\\(cached 6 h)};
+  \node[end] (unav) at (6.6,1.9) {unavailable (error, cached 5 min)};
+  \node[end] (off) at (0,-1.9) {off\\(no API key)};
+  \node[end] (nows) at (3.3,-1.9) {no\_website};
+  \node[end] (notext) at (6.6,-1.9) {no\_text\\($<$ 200 characters)};
+  \node[end] (over) at (9.9,-1.9) {over\_budget\\(daily ceiling)};
+  \draw[->] (req) -- (find); \draw[->] (find) -- (read); \draw[->] (read) -- (llm); \draw[->] (llm) -- (chk);
+  \draw[->] (req) -- (off); \draw[->] (find) -- (nows); \draw[->] (read) -- (notext); \draw[->] (llm) -- (over);
+  \draw[->] (find) -- (unav); \draw[->] (read) -- (unav); \draw[->] (llm) -- (unav);
+  \node[font=\small\bfseries, anchor=west] at (-1,-3.4) {Model's view of a token};
+  \node[step] (r0) at (0,-5.0) {launch seen};
+  \node[step] (pend) at (3.9,-4.4) {pending\\(before minute 5)};
+  \node[end] (sc) at (8.2,-4.4) {scored};
+  \node[end] (ns) at (8.2,-5.7) {not\_scored\\(reason recorded)};
+  \node[end] (oos) at (3.9,-5.8) {out\_of\_scope\\(not seen launching)};
   \draw[->] (r0) -- (pend); \draw[->] (pend) -- (sc); \draw[->] (pend) -- (ns); \draw[->] (r0) -- (oos);
 \end{tikzpicture}\end{adjustbox}
-\caption{Top: the states of a claims check. Bottom: the states of the model's view of a token. Every state is shown on screen with its reason; none shows a number it cannot defend.}
+\caption{Top: a claims check runs left to right and stops at the first step that cannot go on; double borders are final states. Bottom: the states of the model's view of a token. Every final state is shown on screen with its reason; none shows a number it cannot defend.}
 \label{fig:states}
 \end{figure}
 
@@ -162,7 +170,7 @@ No new table was needed. The text layer keeps its results in an in-memory cache 
 \section{Implementation}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.36\textwidth}p{0.55\textwidth}}
+\begin{tabular}{L{0.36\textwidth}L{0.55\textwidth}}
 \toprule
 File & What it holds\\
 \midrule

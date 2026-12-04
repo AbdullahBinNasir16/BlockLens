@@ -33,7 +33,9 @@
 \setlist{nosep}
 \setlength{\emergencystretch}{2em}
 \setlength{\tabcolsep}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % table text left-aligned, not stretched
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\raggedbottom % no stretched gaps above figures that move to the next page
 
 % Information about the project
 % -----------------------------------------------------------------------------
