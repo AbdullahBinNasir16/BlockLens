@@ -28,6 +28,9 @@ dependencies = [
     # Phase 10: exact per-feature score explanations (tree SHAP). Resolved
     # on 2026-10-22 against the scikit-learn and numpy pins above.
     "shap==0.54.1",
+    # The AI text layer (DECISIONS.md, 2026-12-04). Only imported when
+    # ANTHROPIC_API_KEY is set; resolved 2026-12-04.
+    "anthropic==2.17.0",
 ]
 
 [project.optional-dependencies]

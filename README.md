@@ -86,6 +86,13 @@ Alerts: set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` on the API and every
 scored launchpad launch with risk under 20% is sent to that chat. Unset,
 nothing is sent.
 
+Project claims (the AI text layer): set `ANTHROPIC_API_KEY` on the API and
+the token page reads the project's own website, lists what it states about
+supply, taxes, liquidity locks, ownership and minting, each with its quote,
+and checks every claim against GoPlus by fixed rules. At most
+`TEXT_MAX_CALLS_PER_DAY` model calls a day (default 200). Unset, the section
+says it is off and nothing else changes. See `DECISIONS.md`, 2026-12-04.
+
 ## The path through the app
 
 ```

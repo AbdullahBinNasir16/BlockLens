@@ -62,7 +62,7 @@ otherwise.
 | Engine: wallet screening (group wallets, find insiders and bundlers) | partially delivered | The screener runs on 70,480 real wallets from 771 labelled launches, USD at each trade's day. Grouping exists (funding clusters), but its fields are placeholders in the live corpus; no insider finding. | `api/screener.py`; `SCOPE.md` |
 | Engine: KOL scoring | descoped | | `SCOPE.md` |
 | Engine: risk model | delivered | `buyer-loss-v1` and the launch-type signal. | Figure 4; `model_card_v2.md` |
-| Engine: AI text layer (reads whitepapers and posts, never scores) | not started | No LLM component exists. | none |
+| Engine: AI text layer (reads whitepapers and posts, never scores) | partially delivered (updated 2026-12-04) | Built narrowly: reads the project's own website (posts stay out, X is paid), lists supply, tax, liquidity-lock, ownership and mint claims with verbatim quotes, and checks each against GoPlus by fixed rules. **Not yet measured**: the 100-token run and the 50-claim hand check are pre-registered and pending. Off unless an Anthropic key is set. | `text/`; `DECISIONS.md` 2026-12-04 |
 | Fusion and calibration (one risk score, its confidence, and every piece of evidence) | partially delivered | There is **no fusion**: launch type and buyer-loss risk are shown separately. Every score shows its inputs (exact SHAP terms). Calibration was measured and **fails forward** (Brier 0.043 against 0.044 for the base rate; mean prediction 0.096 against 0.047 observed), so scores are presented as the forward band's observed rate. | Figure 5; `RiskPanel.tsx`; `DECISIONS.md` Phase 7 |
 | Output: intelligence report per token | partially delivered | The live token page for any Base address (market, flags, model where in scope); full reports only for three sample case studies. | `UnresearchedToken.tsx` |
 | Output: wallet screener (cross-project) | delivered | Real wallets, cross-token, USD. | `/app/wallets` |
@@ -99,7 +99,7 @@ otherwise.
 | Risk mitigation: thin liquidity → position caps and slippage modelled | partially delivered | Round-trip costs of 1/3/10% and a +1,000% cap per trade. No position sizing or size-dependent slippage. | `paper_agent.md` |
 | Risk mitigation: team capacity → agent in FYP 2, cut first | not applicable | The agent was built early; KOL was cut instead. | |
 | "We succeed if we beat a rule checker on unseen tokens" | delivered | In-period 0.833 vs 0.370; out of time 0.796 vs 0.331; forward, the model's PR-AUC is above the base rate (interval +0.055 to +0.124 at the 3 Nov floor), and both checkers sit at the base rate. | Figures 4 and 6; `forward_validation.md` |
-| "AI reads text, never scores or trades" | not applicable | No AI text component exists. | |
+| "AI reads text, never scores or trades" | delivered as a design rule (updated 2026-12-04) | The model only lists claims with quotes; unquoted claims are dropped; verdicts are set by `text/check.py`; nothing feeds the risk model or the agent. | `text/extract.py`, `text/check.py` |
 
 ## Slide 9: work division (FYP 1 items, to December)
 
@@ -147,12 +147,12 @@ otherwise.
 
 | Status | Rows |
 |---|---|
-| delivered | 41 |
-| partially delivered | 24 |
+| delivered | 42 |
+| partially delivered | 25 |
 | descoped | 9 |
 | contradicted by findings | 4 |
-| not started | 3 |
-| not applicable | 3 |
+| not started | 2 |
+| not applicable | 2 |
 | context row (not a claim) | 1 |
 | **total** | **85** |
 

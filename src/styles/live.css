@@ -250,3 +250,59 @@
 .bl-recent__r[data-level='profile'] {
   color: var(--pos);
 }
+
+/* ---- AI text layer: project claims against the chain (DECISIONS.md, 2026-12-04) ---- */
+.bl-claims__lede {
+  margin: 4px 0 14px;
+  max-width: 70ch;
+}
+.bl-claims__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.bl-claims__row {
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.bl-claims__row[data-verdict='contradicts'] {
+  border-left-color: var(--neg);
+}
+.bl-claims__row[data-verdict='matches'] {
+  border-left-color: var(--pos);
+}
+.bl-claims__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bl-claims__kind {
+  font-weight: 600;
+}
+.bl-claims__quote {
+  margin: 8px 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.bl-claims__vs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.bl-claims__vs dd {
+  margin: 2px 0 0;
+}
+.bl-claims__rule,
+.bl-claims__foot {
+  margin: 8px 0 0;
+}
