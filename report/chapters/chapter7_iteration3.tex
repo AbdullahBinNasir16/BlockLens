@@ -123,27 +123,27 @@ Text layer & \code{text/fetch.py} (safe reader), \code{text/extract.py} (LLM ext
 \begin{figure}[H]
 \centering
 \begin{adjustbox}{max width=\textwidth}\begin{tikzpicture}[font=\small, >={Stealth}, st/.style={draw, rounded corners, align=center, minimum height=0.8cm, inner sep=4pt}]
-  \tikzset{step/.style={st, fill=gray!10}, end/.style={st, double}}
+  \tikzset{stg/.style={st, fill=gray!10}, fnl/.style={st, double}}
   \node[font=\small\bfseries, anchor=west] at (-1,2.9) {Claims check};
-  \node[step] (req) at (0,0) {request};
-  \node[step] (find) at (3.3,0) {find the\\website};
-  \node[step] (read) at (6.6,0) {read the\\pages};
-  \node[step] (llm) at (9.9,0) {extract\\and verify};
-  \node[end] (chk) at (13.2,0) {checked\\(cached 6 h)};
-  \node[end] (unav) at (6.6,1.9) {unavailable (error, cached 5 min)};
-  \node[end] (off) at (0,-1.9) {off\\(no API key)};
-  \node[end] (nows) at (3.3,-1.9) {no\_website};
-  \node[end] (notext) at (6.6,-1.9) {no\_text\\($<$ 200 characters)};
-  \node[end] (over) at (9.9,-1.9) {over\_budget\\(daily ceiling)};
+  \node[stg] (req) at (0,0) {request};
+  \node[stg] (find) at (3.3,0) {find the\\website};
+  \node[stg] (read) at (6.6,0) {read the\\pages};
+  \node[stg] (llm) at (9.9,0) {extract\\and verify};
+  \node[fnl] (chk) at (13.2,0) {checked\\(cached 6 h)};
+  \node[fnl] (unav) at (6.6,1.9) {unavailable (error, cached 5 min)};
+  \node[fnl] (off) at (0,-1.9) {off\\(no API key)};
+  \node[fnl] (nows) at (3.3,-1.9) {no\_website};
+  \node[fnl] (notext) at (6.6,-1.9) {no\_text\\($<$ 200 characters)};
+  \node[fnl] (over) at (9.9,-1.9) {over\_budget\\(daily ceiling)};
   \draw[->] (req) -- (find); \draw[->] (find) -- (read); \draw[->] (read) -- (llm); \draw[->] (llm) -- (chk);
   \draw[->] (req) -- (off); \draw[->] (find) -- (nows); \draw[->] (read) -- (notext); \draw[->] (llm) -- (over);
   \draw[->] (find) -- (unav); \draw[->] (read) -- (unav); \draw[->] (llm) -- (unav);
   \node[font=\small\bfseries, anchor=west] at (-1,-3.4) {Model's view of a token};
-  \node[step] (r0) at (0,-5.0) {launch seen};
-  \node[step] (pend) at (3.9,-4.4) {pending\\(before minute 5)};
-  \node[end] (sc) at (8.2,-4.4) {scored};
-  \node[end] (ns) at (8.2,-5.7) {not\_scored\\(reason recorded)};
-  \node[end] (oos) at (3.9,-5.8) {out\_of\_scope\\(not seen launching)};
+  \node[stg] (r0) at (0,-5.0) {launch seen};
+  \node[stg] (pend) at (3.9,-4.4) {pending\\(before minute 5)};
+  \node[fnl] (sc) at (8.2,-4.4) {scored};
+  \node[fnl] (ns) at (8.2,-5.7) {not\_scored\\(reason recorded)};
+  \node[fnl] (oos) at (3.9,-5.8) {out\_of\_scope\\(not seen launching)};
   \draw[->] (r0) -- (pend); \draw[->] (pend) -- (sc); \draw[->] (pend) -- (ns); \draw[->] (r0) -- (oos);
 \end{tikzpicture}\end{adjustbox}
 \caption{Top: a claims check runs left to right and stops at the first step that cannot go on; double borders are final states. Bottom: the states of the model's view of a token. Every final state is shown on screen with its reason; none shows a number it cannot defend.}
