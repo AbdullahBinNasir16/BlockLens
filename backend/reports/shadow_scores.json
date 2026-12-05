@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-05T15:24:28.674667+00:00",
+  "params": {
+    "A": {
+      "coef": [
+        0.4633545856126203
+      ],
+      "intercept": -2.4774035142970114
+    },
+    "B": {
+      "coef": [
+        4.832572093273674,
+        0.4670037071749227,
+        0.09052335777226435
+      ],
+      "intercept": -1.4324610811730851
+    },
+    "fit_rows": 8296,
+    "fit_base_rate_A": 0.023625843780135006,
+    "fit_base_rate_B": 0.45383317261330763,
+    "version": "shadow-v1",
+    "protocol": "DECISIONS.md, Phase 11 (pre-registered 2026-11-03)",
+    "over_model": "buyer-loss-v1",
+    "fit_before": "2026-11-03T12:00:00+05:00",
+    "eval_from": "2026-11-04T00:00:00+05:00",
+    "fitted_at": "2026-11-03T11:44:40.890362+00:00"
+  },
+  "eval_from": "2026-11-16T06:30:00+00:00",
+  "eval_from_registered": "2026-11-04T00:00:00+05:00",
+  "evaluation": {
+    "resolved": 4378,
+    "losses": 1275,
+    "y_b_positives": 2639,
+    "floor": {
+      "resolved": 2000,
+      "losses": 50
+    },
+    "reportable": true,
+    "A": {
+      "brier": 0.2602,
+      "brier_constant": 0.278,
+      "brier_v1": 0.1577,
+      "brier_minus_constant_ci": [
+        -0.019,
+        -0.0167
+      ],
+      "mean_predicted": 0.0314,
+      "observed": 0.2912,
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 4302,
+          "mean_predicted": 0.0296,
+          "observed": 0.2836
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 73,
+          "mean_predicted": 0.1286,
+          "observed": 0.726
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 2,
+          "mean_predicted": 0.2299,
+          "observed": 0.5
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 1,
+          "mean_predicted": 0.3254,
+          "observed": 1.0
+        }
+      ],
+      "pass": true
+    },
+    "B": {
+      "pr_auc": 0.9073,
+      "pr_auc_launch_type": 0.7578,
+      "pr_auc_minus_launch_type_ci": [
+        0.14,
+        0.1599
+      ],
+      "brier": 0.2541,
+      "brier_constant": 0.2616,
+      "brier_minus_constant_ci": [
+        -0.0167,
+        0.0022
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 1704,
+          "mean_predicted": 0.0396,
+          "observed": 0.145
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 938,
+          "mean_predicted": 0.1418,
+          "observed": 0.8987
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 190,
+          "mean_predicted": 0.229,
+          "observed": 0.8211
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 27,
+          "mean_predicted": 0.3265,
+          "observed": 0.8519
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 1,
+          "mean_predicted": 0.4647,
+          "observed": 1.0
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 20,
+          "mean_predicted": 0.5844,
+          "observed": 0.95
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 384,
+          "mean_predicted": 0.6449,
+          "observed": 0.9922
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 210,
+          "mean_predicted": 0.7706,
+          "observed": 0.5762
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 183,
+          "mean_predicted": 0.8538,
+          "observed": 0.7978
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 721,
+          "mean_predicted": 0.9231,
+          "observed": 0.9736
+        }
+      ],
+      "pass": true
+    }
+  }
+}
