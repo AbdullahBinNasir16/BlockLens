@@ -104,6 +104,15 @@ Buyer-loss Brier, forward & 0.038 & 0.023 base rate & calibration fails\\
 Self-deployed pulled within 7 days (forward) & 89.2\% (2,480) & 0.63\% launchpad (2,370) & pre-registered\\
 Paper agent mean return & $+49.3\%$ (315 trades) & $-33.4\%$ control (832) & CI $+55\%$ to $+110\%$\\
 Self-deployed pulled within a day (forward) & 86\% & 0.4\% launchpad & forward\\
+\bottomrule
+\end{tabular}
+\caption{Validation results: the offline sets and the first forward test. Sources: \codex{model\_card\_v2.md}, \codex{model\_card\_phase6.md}, \codex{paper\_agent.md}.}
+\end{table}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.3\textwidth}L{0.2\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
+\toprule
+Measurement & BlockLens & Baseline & Set\\
 \midrule
 \multicolumn{4}{l}{\emph{Forward record on 21 November 2026, valid predictions only (\codex{results/manifest.json})}}\\
 Resolved predictions & 10,246 (476 losses) & base rate 0.047 & 14,516 excluded by the block-time rule\\
@@ -112,16 +121,8 @@ Buyer-loss Brier, forward & 0.043 & 0.044 base rate & still not calibrated\\
 Self-deployed pulled within a day & 86.5\% (4,819) & 0.51\% launchpad (5,284) & forward\\
 Paper agent vs buy everything & 4,668 trades, mean $+47.8\%$ & $-19.0\%$ control & CI of difference $+59\%$ to $+74\%$\\
 Paper agent vs every launchpad launch & mean $+47.8\%$ & $+40.1\%$ & CI $-1\%$ to $+16\%$: not distinguishable\\
-\bottomrule
-\end{tabular}
-\caption{Validation results. Sources: \codex{model\_card\_v2.md}, \codex{model\_card\_phase6.md}, \codex{paper\_agent.md}.}
-\end{table}
-\begin{table}[H]
-\centering\small
-\begin{tabular}{L{0.3\textwidth}L{0.2\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
-\toprule
-Measurement & BlockLens & Baseline & Set\\
 \midrule
+\multicolumn{4}{l}{\emph{Phase 11 shadow scores, evaluated once on 5 December 2026}}\\
 Evaluation set & 4,378 resolved (1,275 losses) & base rate 0.291 & launches 16--23 Nov; fitting set 0.024\\
 Score A (calibrated) Brier & 0.260 & 0.278 constant & CI of difference $-0.019$ to $-0.017$: passes\\
 Score A mean prediction & 0.031 & 0.291 observed & raw v1 score: Brier 0.158, mean 0.144\\
@@ -129,7 +130,7 @@ Score B (pull-aware) PR-AUC & 0.907 & 0.758 launch type & CI of difference $+0.1
 Score B Brier & 0.254 & 0.262 constant & passes\\
 \bottomrule
 \end{tabular}
-\caption{Phase 11 shadow scores, evaluated once on 5 December 2026. Source: \codex{backend/reports/shadow\_scores.json}.}
+\caption{Validation results: the forward record on 21 November and the Phase 11 shadow scores, evaluated once on 5 December. Sources: \codex{results/manifest.json}, \codex{backend/reports/shadow\_scores.json}.}
 \end{table}
 The paper agent's pre-registered success criterion is met, and so are both forward criteria (\codex{forward\_validation.md}). Two limits are reported with them. The forward probabilities are about four times too high, so the score is shown as a ranking. The buyer-loss label is the hour-6 price, which a liquidity pull leaves standing: of 3,557 pools pulled by hour 6, 6 are labelled losses. On the pools not pulled, the model beats launch type and both checkers; with pulls counted as losses, launch type alone ranks better (0.837 against 0.671), which is why the paper agent applies launch type first. Both fixed rule checkers sit at the base rate forward.
 
