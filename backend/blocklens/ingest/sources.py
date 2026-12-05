@@ -201,6 +201,11 @@ DEFAULT_POOL = (
 )
 
 
+# A log endpoint whose tip is a moment behind the others answers "from block
+# is greater than latest block"; it is asked again after this pause.
+TIP_LAG_SECONDS = 2.0
+
+
 class PooledRpcSource(RpcSource):
     """The same interface as `RpcSource`, over several keyless providers.
 
@@ -293,6 +298,9 @@ class PooledRpcSource(RpcSource):
             e.calls += 1
             if isinstance(body, dict) and "error" in body:
                 err = str(body["error"])
+                if "latest block" in err:
+                    e.cool_until = time.monotonic() + TIP_LAG_SECONDS
+                    continue
                 if any(k in err for k in ("rate", "limit", "pruned", "Archive")):
                     e.cool_until = time.monotonic() + 30
                     continue
