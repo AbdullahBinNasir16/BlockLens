@@ -28,6 +28,9 @@ dependencies = [
     # Phase 10: exact per-feature score explanations (tree SHAP). Resolved
     # on 2026-10-22 against the scikit-learn and numpy pins above.
     "shap==0.54.1",
+    # The AI text layer (DECISIONS.md, 2026-12-04). Only imported when
+    # ANTHROPIC_API_KEY is set; resolved 2026-12-04.
+    "anthropic==2.17.0",
 ]
 
 [project.optional-dependencies]
@@ -47,6 +50,8 @@ filterwarnings = [
     "ignore:The anyio.abc.BlockingPortal:DeprecationWarning",
     # third-party: joblib 1.5.2 unpickling on NumPy 2.5
     "ignore:Setting the shape on a NumPy array:DeprecationWarning",
+    # third-party: fastapi 0.159 imports opentelemetry._logs, deprecated in opentelemetry 1.46
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
 ]
 
 [tool.setuptools.packages.find]

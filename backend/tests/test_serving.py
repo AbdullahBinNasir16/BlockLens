@@ -178,6 +178,38 @@ def test_a_scored_launch_carries_its_drivers_and_forward_band(client, session):
     assert d.score.drivers[0].feature == "t_buys"
 
 
+def test_a_launch_scored_but_not_yet_recorded_shows_its_score(session):
+    # The scorer scores a batch in memory and writes it to live_prediction
+    # afterwards; in between the table shows the score, so the token page must
+    # too (it said "did not score it: scored" during a catch-up, 5 Dec 2026).
+    tracked = {"token": TOKEN, "status": "scored", "risk": 0.07, "launch_type": "launchpad",
+               "launch_ts": "2026-12-05T06:40:25.400000+00:00",
+               "scored_at": "2026-12-05T06:45:30.000000+00:00",
+               "why": {"base_rate": 0.1683, "rest": -0.21, "drivers": [
+                   {"feature": "t_reserve_vs_peak", "label": "liquidity still in the pool vs its peak",
+                    "value": 1.0, "display": "100%", "contribution": -1.54, "direction": "lowers"}]}}
+    forward = {"since": "2026-10-19", "buyer_loss": {"reliability": [
+        {"bin": "0.0-0.1", "n": 900, "mean_predicted": 0.05, "observed": 0.02}]}}
+    meta = {"version": "buyer-loss-v1", "trained_on": {"launches": [], "tokens": 0}}
+    d = C.TokenRiskResponse.model_validate(risk.token_risk(
+        session, TOKEN, meta=meta, forward=forward, tracked=tracked, base_rate=0.17))
+    assert d.state.value == "scored" and d.score.risk == 0.07
+    assert "did not score" not in d.reason and "06:45 UTC" in d.reason
+    assert d.score.launchType.value == "launchpad" and d.score.band.launches == 900
+    assert d.score.drivers[0].feature == "t_reserve_vs_peak" and d.score.baseRate == 0.1683
+    assert "at launch + 5 minutes" in d.reason
+
+
+def test_a_score_worked_out_after_an_outage_says_it_was_late():
+    launched = datetime(2026, 12, 5, 6, 40, tzinfo=timezone.utc)
+    on_time = risk._when(launched, launched + timedelta(minutes=6))
+    late = risk._when(launched, launched + timedelta(hours=2, minutes=7))
+    very_late = risk._when(launched, launched + timedelta(hours=7))
+    assert "at launch + 5 minutes (2026-12-05 06:46 UTC)" in on_time
+    assert "late, at 2026-12-05 08:47 UTC" in late and "launch + 5 minutes" not in late
+    assert "does not count it" in very_late and "does not count it" not in late
+
+
 # ---- the contract itself ----------------------------------------------------
 
 def test_the_backend_contract_matches_the_schema():

@@ -14,7 +14,7 @@ probabilities run about four times too high (DECISIONS.md, Phase 8 result).
 from __future__ import annotations
 
 import time
-from datetime import timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -86,6 +86,14 @@ def token_risk(s: Session | None, address: str, *, meta: dict, forward: dict | N
         """), {"c": CHAIN, "t": address}).first()
 
     if row is None and tracked is not None:
+        # The scorer marks a launch scored in memory, then writes the whole
+        # batch to the forward record at once; in between, the table already
+        # shows the score, so this page must too, not "did not score it: scored".
+        if tracked.get("status") == "scored" and tracked.get("risk") is not None:
+            return _scored(out, forward, risk=tracked["risk"], kind=tracked.get("launch_type"),
+                           launch_ts=datetime.fromisoformat(tracked["launch_ts"]),
+                           scored_at=datetime.fromisoformat(tracked["scored_at"]),
+                           why=tracked.get("why"), base_rate=base_rate)
         if tracked.get("status") == "waiting for minute 5":
             return {**out, "state": "pending",
                     "reason": f"Launched {str(tracked.get('launch_ts'))[:16].replace('T', ' ')} UTC. "
@@ -95,21 +103,45 @@ def token_risk(s: Session | None, address: str, *, meta: dict, forward: dict | N
     if row is None:
         return {**out, "state": "out_of_scope", "reason": OUT_OF_SCOPE.format(since=since)}
 
-    status, risk, kind, launch_ts, scored_at, why = row
-    if status != "scored" or risk is None:
+    status, risk_, kind, launch_ts, scored_at, why = row
+    if status != "scored" or risk_ is None:
         return {**out, "state": "not_scored", "reason": _reason(status, launch_ts.isoformat()[:10])}
+    return _scored(out, forward, risk=risk_, kind=kind, launch_ts=launch_ts, scored_at=scored_at,
+                   why=why, base_rate=base_rate)
+
+
+def _scored(out: dict, forward: dict | None, *, risk: float, kind: str | None, launch_ts: datetime,
+            scored_at: datetime, why: dict | None, base_rate: float) -> dict:
     why = why or {}
-    return {**out, "state": "scored",
-            "reason": f"The live feed saw this pool open on {launch_ts.isoformat()[:10]} and scored it "
-                      f"once, at launch + 5 minutes ({_utc(scored_at)}), "
-                      "from what happened in those five minutes. The score describes that moment, "
-                      "not the token today.",
+    return {**out, "state": "scored", "reason": _when(launch_ts, scored_at),
             "score": {"risk": round(float(risk), 4), "launchType": kind,
                       "launchTs": launch_ts.isoformat(), "scoredAt": scored_at.isoformat(),
                       "band": band(forward, float(risk)),
                       "drivers": why.get("drivers") or [],
                       "rest": round(float(why.get("rest", 0.0)), 4),
                       "baseRate": round(float(why.get("base_rate", base_rate)), 4)}}
+
+
+ON_TIME = timedelta(minutes=15)   # minute 5, plus a poll and the tip margin
+SIX_HOURS = timedelta(hours=6)
+
+
+def _when(launch_ts: datetime, scored_at: datetime) -> str:
+    """Says when the score was worked out. A launch scored while the feed
+    caught up after an outage is still judged on its first five minutes only,
+    but the sentence must not claim it was scored at minute 5."""
+    day = launch_ts.isoformat()[:10]
+    tail = " The score describes that moment, not the token today."
+    late = scored_at - launch_ts
+    if late <= ON_TIME:
+        return (f"The live feed saw this pool open on {day} and scored it once, at launch + 5 minutes "
+                f"({_utc(scored_at)}), from what happened in those five minutes." + tail)
+    out = (f"The live feed saw this pool open on {day} and scored it once, from what happened in its "
+           f"first five minutes only; the score was worked out late, at {_utc(scored_at)}, while the "
+           "feed caught up after an outage." + tail)
+    if late > SIX_HOURS:
+        out += " Its six-hour outcome already existed by then, so the forward record does not count it."
+    return out
 
 
 def _reason(status: str, day: str) -> str:

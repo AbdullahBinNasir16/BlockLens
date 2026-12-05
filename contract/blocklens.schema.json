@@ -746,6 +746,159 @@
       "additionalProperties": false,
       "description": "Display names for a batch of tokens (DexScreener, cached server side)."
     },
+    "ClaimKind": {
+      "type": "string",
+      "enum": [
+        "total_supply",
+        "buy_tax",
+        "sell_tax",
+        "liquidity_locked",
+        "ownership_renounced",
+        "no_mint"
+      ],
+      "description": "The claims the text layer can check against the chain, and no others."
+    },
+    "ClaimVerdict": {
+      "type": "string",
+      "enum": [
+        "matches",
+        "contradicts",
+        "cannot_check"
+      ],
+      "description": "Set by fixed rules in backend/blocklens/text/check.py, never by the model."
+    },
+    "TextClaim": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/ClaimKind"
+        },
+        "stated": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "the figure the website states: tokens for supply, percent otherwise; null for yes/no claims"
+        },
+        "quote": {
+          "type": "string",
+          "description": "copied verbatim from the page; a claim without a verifiable quote is dropped"
+        },
+        "source": {
+          "type": "string",
+          "description": "the page the quote was found on"
+        },
+        "verdict": {
+          "$ref": "#/definitions/ClaimVerdict"
+        },
+        "measured": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "what GoPlus reports, for display; null when it reports nothing"
+        },
+        "rule": {
+          "type": "string",
+          "description": "the rule that set the verdict, in words"
+        }
+      },
+      "required": [
+        "kind",
+        "stated",
+        "quote",
+        "source",
+        "verdict",
+        "measured",
+        "rule"
+      ],
+      "additionalProperties": false
+    },
+    "ClaimsState": {
+      "type": "string",
+      "enum": [
+        "checked",
+        "no_website",
+        "no_text",
+        "unavailable",
+        "over_budget",
+        "off"
+      ]
+    },
+    "ClaimsResponse": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/definitions/Provenance"
+        },
+        "state": {
+          "$ref": "#/definitions/ClaimsState"
+        },
+        "reason": {
+          "type": "string",
+          "description": "why there are or are not claims, in a sentence a user can read"
+        },
+        "website": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "chars": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "url",
+              "chars"
+            ],
+            "additionalProperties": false
+          },
+          "description": "the pages read, with how much text each gave"
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "true when more text was read than the model was given"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TextClaim"
+          }
+        },
+        "dropped": {
+          "type": "number",
+          "description": "claims the model returned whose quote was not on the page"
+        },
+        "model": {
+          "type": "string",
+          "description": "the model that read the page"
+        },
+        "asOf": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "provenance",
+        "state",
+        "reason",
+        "pages",
+        "truncated",
+        "claims",
+        "dropped",
+        "asOf"
+      ],
+      "additionalProperties": false
+    },
     "ScreenerToken": {
       "type": "object",
       "properties": {

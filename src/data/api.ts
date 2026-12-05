@@ -189,6 +189,56 @@ export interface TokenRiskResponse {
   score: RiskScore | null;
 }
 
+/* ---------------- AI text layer (DECISIONS.md, 2026-12-04) ---------------- */
+
+/** The claims the text layer can check against the chain, and no others. */
+export type ClaimKind =
+  | 'total_supply'
+  | 'buy_tax'
+  | 'sell_tax'
+  | 'liquidity_locked'
+  | 'ownership_renounced'
+  | 'no_mint';
+
+/** Set by fixed rules in backend/blocklens/text/check.py, never by the model. */
+export type ClaimVerdict = 'matches' | 'contradicts' | 'cannot_check';
+
+export interface TextClaim {
+  kind: ClaimKind;
+  /** the figure the website states: tokens for supply, percent otherwise; null for yes/no claims */
+  stated: number | null;
+  /** copied verbatim from the page; a claim without a verifiable quote is dropped */
+  quote: string;
+  /** the page the quote was found on */
+  source: string;
+  verdict: ClaimVerdict;
+  /** what GoPlus reports, for display; null when it reports nothing */
+  measured: string | null;
+  /** the rule that set the verdict, in words */
+  rule: string;
+}
+
+export type ClaimsState = 'checked' | 'no_website' | 'no_text' | 'unavailable' | 'over_budget' | 'off';
+
+export interface ClaimsResponse {
+  address: string;
+  provenance: Provenance;
+  state: ClaimsState;
+  /** why there are or are not claims, in a sentence a user can read */
+  reason: string;
+  website?: string;
+  /** the pages read, with how much text each gave */
+  pages: { url: string; chars: number }[];
+  /** true when more text was read than the model was given */
+  truncated: boolean;
+  claims: TextClaim[];
+  /** claims the model returned whose quote was not on the page */
+  dropped: number;
+  /** the model that read the page */
+  model?: string;
+  asOf: string;
+}
+
 /* ---------------- wallet screener ---------------- */
 
 export interface ScreenerToken {

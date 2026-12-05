@@ -130,6 +130,20 @@ class Config:
     # The paper agent's buy ceiling (DECISIONS.md, Phase 9).
     alert_max_risk: float = float(os.environ.get("ALERT_MAX_RISK", "0.2"))
 
+    # ---- AI text layer (DECISIONS.md, 2026-12-04) ----
+    # The one part of BlockLens that needs a key: off unless it is set.
+    anthropic_api_key: str = _str("ANTHROPIC_API_KEY", "")
+    text_model: str = _str("TEXT_MODEL", "claude-opus-5-5")
+    text_max_calls_per_day: int = _int("TEXT_MAX_CALLS_PER_DAY", 200)
+    text_cache_ttl_s: int = _int("TEXT_CACHE_TTL_S", 6 * 3600)
+    text_page_bytes: int = _int("TEXT_PAGE_BYTES", 1_000_000)
+    text_max_chars: int = _int("TEXT_MAX_CHARS", 40_000)
+    text_fetch_timeout_s: float = float(os.environ.get("TEXT_FETCH_TIMEOUT_S", "10"))
+
+    @property
+    def text_enabled(self) -> bool:
+        return bool(self.anthropic_api_key)
+
     @property
     def alchemy_enabled(self) -> bool:
         return bool(self.alchemy_key)
