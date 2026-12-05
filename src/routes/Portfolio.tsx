@@ -94,6 +94,14 @@ export function Portfolio() {
   const reportable = !!headline?.reportable;
   const a = stats.AGENT;
   const c = stats.CONTROL;
+  /* The cards quote the whole pre-registered record (the same source as the
+     interval and the Fresh Launches page). The chart and the table below are
+     the latest resolved launches the API returns, and say so. */
+  const fullA = headline?.AGENT as { trades: number; mean: number; median: number; hit_rate: number } | undefined;
+  const fullC = headline?.CONTROL as { trades: number; mean: number } | undefined;
+  const span = trades.length
+    ? `${trades[trades.length - 1].launch_ts.slice(0, 10)} to ${trades[0].launch_ts.slice(0, 10)}`
+    : '';
 
   return (
     <div className="bl-page bl-paper">
@@ -113,7 +121,7 @@ export function Portfolio() {
             <span className="bl-live__dot" />
             {sample ? 'API unreachable' : book.state === 'ok' ? 'Live' : book.state === 'error' ? 'API unreachable' : 'Loading'}
           </span>
-          {a && <span className="meta num">{int(a.trades)} agent trades</span>}
+          {a && <span className="meta num">{int(fullA?.trades ?? a.trades)} agent trades</span>}
         </div>
       </header>
 
@@ -143,15 +151,19 @@ export function Portfolio() {
           <section className="bl-paper__hero">
             <Stat
               label="Agent mean return"
-              value={pct(a.mean)}
-              sub={`median ${pct(a.median)} · hit rate ${Math.round(a.hitRate * 100)}% · after costs`}
-              tone={a.mean >= 0 ? 'var(--pos)' : 'var(--neg)'}
+              value={pct(fullA?.mean ?? a.mean)}
+              sub={
+                fullA
+                  ? `${int(fullA.trades)} trades, whole record · median ${pct(fullA.median)} · hit rate ${Math.round(fullA.hit_rate * 100)}% · after costs`
+                  : `median ${pct(a.median)} · hit rate ${Math.round(a.hitRate * 100)}% · after costs`
+              }
+              tone={(fullA?.mean ?? a.mean) >= 0 ? 'var(--pos)' : 'var(--neg)'}
             />
             <Stat
               label="Buy-everything control"
-              value={pct(c.mean)}
-              sub={`${int(c.trades)} trades · ${int(c.pulled)} had liquidity pulled`}
-              tone={c.mean >= 0 ? 'var(--pos)' : 'var(--neg)'}
+              value={pct(fullC?.mean ?? c.mean)}
+              sub={fullC ? `${int(fullC.trades)} trades, whole record` : `${int(c.trades)} trades · ${int(c.pulled)} had liquidity pulled`}
+              tone={(fullC?.mean ?? c.mean) >= 0 ? 'var(--pos)' : 'var(--neg)'}
             />
             <Stat
               label="Agent − control"
@@ -162,9 +174,14 @@ export function Portfolio() {
             <Stat
               label="Without the capped trades"
               value={pct(uncapped?.mean)}
-              sub={`${int(a.capped)} trades hit the +${book.state === 'ok' ? Math.round(book.value.cap * 100) : 1000}% cap`}
+              sub={`latest ${int(trades.length)} launches · ${int(a.capped)} trades hit the +${book.state === 'ok' ? Math.round(book.value.cap * 100) : 1000}% cap`}
             />
           </section>
+
+          <p className="meta bl-paper__window">
+            Below: the latest {int(trades.length)} resolved launches ({span}), {int(a.trades)} of them agent trades. The
+            cards above are the whole record.
+          </p>
 
           <section className="bl-paper__chart">
             <div className="bl-unres__sech">

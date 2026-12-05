@@ -47,6 +47,11 @@ from .explain import Explainer
 
 CHAIN = "base"
 MODEL_PATH = Path("data/models/buyer_loss_v1.joblib")
+# The frozen artefact's out-of-time PR-AUC (0.758) came from a run that was
+# never committed; the committed figure script gives 0.796 on the same 57
+# tokens (honest_results.md item 9). The artefact stays frozen; the value the
+# committed code reproduces is added beside it, from the manifest.
+MANIFEST_PATH = Path(__file__).resolve().parents[3] / "results" / "manifest.json"
 STATE_PATH = Path("data/live_launches.json")
 LOOKBACK_SECONDS = 3600         # first start: the last hour
 KEEP_HOURS = 6
@@ -54,6 +59,21 @@ POLL_SECONDS = 60
 CONTEXT_REFRESH_SECONDS = 3600
 STABLES = {"0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
            "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"}
+
+
+def with_reproduced(meta: dict, manifest: Path = MANIFEST_PATH) -> dict:
+    """The artefact's metadata plus `reproduced_pr_auc` on the out-of-time
+    check, when the manifest has it. The artefact itself is never changed."""
+    try:
+        oot = json.loads(manifest.read_text(encoding="utf8"))["figures"]["decay"]["oot_mar1_apr17"]
+    except (OSError, KeyError, ValueError):
+        return meta
+    out = dict(meta)
+    val = dict(out.get("validation") or {})
+    if "out_of_time" in val and oot.get("pr_auc") is not None:
+        val["out_of_time"] = {**val["out_of_time"], "reproduced_pr_auc": oot["pr_auc"]}
+        out["validation"] = val
+    return out
 
 
 @dataclass
@@ -79,7 +99,7 @@ class Launch:
 class Scorer:
     def __init__(self) -> None:
         art = joblib.load(MODEL_PATH)
-        self.model, self.meta = art["model"], art["meta"]
+        self.model, self.meta = art["model"], with_reproduced(art["meta"])
         self.explainer = Explainer(self.model, self.meta["features"])
         self.notifier = Notifier()
         self.launches: dict[str, Launch] = {}

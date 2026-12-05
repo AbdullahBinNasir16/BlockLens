@@ -48,7 +48,15 @@ export interface ModelMeta {
   trained_on: { tokens: number; losses: number; launches: [string, string] };
   validation: {
     in_period: { set: string; tokens: number; pr_auc: number; base_rate: number; rule_checker_pr_auc: number };
-    out_of_time: { set: string; tokens: number; pr_auc: number; rule_checker_pr_auc: number };
+    out_of_time: {
+      set: string;
+      tokens: number;
+      /** As recorded in the frozen artefact (0.758, not reproducible). */
+      pr_auc: number;
+      rule_checker_pr_auc: number;
+      /** What the committed figure script gives on the same tokens. */
+      reproduced_pr_auc?: number;
+    };
     regime_check: { set: string; tokens: number; losses: number; flagged_at_0_5: number; losses_caught: number };
   };
   launch_type_signal: { self_deployed_rug_rate_eval: string; launchpad_rug_rate_eval: string };

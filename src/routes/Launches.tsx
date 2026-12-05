@@ -223,8 +223,14 @@ export function Launches() {
                 rule checker scores {v!.in_period.rule_checker_pr_auc.toFixed(2)})
               </li>
               <li>
-                Out of time: <b className="num">{v!.out_of_time.pr_auc.toFixed(2)}</b> on{' '}
-                {v!.out_of_time.tokens} launches, Mar–Apr, trained before March
+                Out of time:{' '}
+                <b className="num">
+                  {(v!.out_of_time.reproduced_pr_auc ?? v!.out_of_time.pr_auc).toFixed(2)}
+                </b>{' '}
+                on {v!.out_of_time.tokens} launches, Mar–Apr, trained before March
+                {v!.out_of_time.reproduced_pr_auc != null && (
+                  <> (the model card's {v!.out_of_time.pr_auc.toFixed(2)} could not be reproduced)</>
+                )}
               </li>
               <li>
                 May–Jul: flagged {v!.regime_check.flagged_at_0_5} of {v!.regime_check.tokens}, catching{' '}

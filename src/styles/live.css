@@ -250,3 +250,7 @@
 .bl-recent__r[data-level='profile'] {
   color: var(--pos);
 }
+
+.bl-paper__window {
+  margin: 24px 0 8px;
+}
