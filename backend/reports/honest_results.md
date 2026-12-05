@@ -263,7 +263,50 @@ note the discrepancy.
 
 ---
 
-## 10. Smaller findings the report should not bury
+## 10. The live feed scores few launches at minute 5
+
+**Expected.** Every new launch scored at its minute-5 mark (slide 6; the
+Fresh Launches page says "scored at minute 5").
+
+**Found** (measured 25 Nov, over launches that had traded by minute 5):
+
+| Launches | Scored at all | Scored within 20 min of launch | Missed: not scored by hour 6 |
+|---|---:|---:|---:|
+| 22 Oct – 2 Nov (14,729) | 50% | 16% | 50% |
+| 16–25 Nov, after the block-time fix (12,567) | 42% | 8% | 58% |
+
+- **Nightly gaps:** the log has a gap of 10 to 16 hours on most nights
+  (for example 23:11 → 09:00, 19:53 → 12:16). The stack runs on one
+  laptop.
+- **Scoring delay after the fix:** the median delay from launch to score
+  went from 1.5–1.8 minutes (13–15 Nov) to between 24 minutes and 4.4
+  hours a day (16–25 Nov). The 90th percentile is 4–8.6 hours.
+  - At 0.2 s blocks, each launch's first five minutes is 1,500 blocks of
+    logs, read through the one keyless endpoint that serves 1,000 blocks
+    per call (item 5).
+  - Since 21 Nov the resolver thread shares that endpoint's pacing.
+- **What this does not affect.**
+  - Every score is computed from data up to minute 5 only.
+  - The forward metrics count a score only if it was made before its
+    hour-6 outcome existed.
+  - The research claims are therefore unaffected, but they rest on about
+    half of the tradeable launches, the ones the feed reached.
+- **What it does affect:** the product's minute-5 warning reached a user
+  in time for about 1 launch in 12 after the fix.
+
+**How we know.** `live_prediction`: `launch_ts`, `scored_at`, `recorded_at`
+and `status`. Model Health's "missed during an outage" bar counts the
+missed launches.
+
+**What we did.** Nothing yet: the live scorer is unchanged. Hosting (FYP-2,
+January) addresses the nightly gaps. The delay needs either a log source
+without the 1,000-block cap or scoring the newest launches first.
+
+> **[Ours to write]** Whether the minute-5 promise is claimed as met.
+
+---
+
+## 11. Smaller findings the report should not bury
 
 - **The paper agent's edge is the launch-type filter, not the risk
   score.** Agent − launchpad-only: interval −31% to +36%. Its positive mean

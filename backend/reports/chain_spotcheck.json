@@ -1,0 +1,364 @@
+{
+ "generated_at": "2026-11-25T09:39:55.019290+00:00",
+ "seed": 20261125,
+ "rule_version": "v2-2026-10",
+ "population": 983,
+ "per_label": 8,
+ "tokens": 38,
+ "readings": 4408,
+ "readings_differing": 0,
+ "rpc_calls": 9319,
+ "control_agrees": 38,
+ "fresh_agrees": 38,
+ "by_label": {
+  "RUG": 8,
+  "FAILED": 8,
+  "SURVIVED": 6,
+  "NEVER_LAUNCHED": 8,
+  "UNCLEAR": 8
+ },
+ "tokens_detail": [
+  {
+   "token": "0x0a4c94c4fa24d4429b48f020782d61a2a8128e62",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x229e7dc996f9be40d9690e3e7045e4d6a40cbb07",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x4911dacd0a47c7a9ec33081299bfc82622aa8d32",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x4fa202ac01e3cb7d4ed64bededefb911c9c29255",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x5925d5bcf20e314d7c1fb67d6f6bc9d68dbdd09e",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x65da8552fdf75f4a348eade538025e8e0937c361",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xa463e3e2b72b90d31142ff81c2f22771fc9e94cd",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xd6e34b4e23867ec322563628409eb5d5dee5d6fd",
+   "stored_label": "RUG",
+   "control_label": "RUG",
+   "fresh_label": "RUG",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x05c6db769eb0d87c63f883db490fab008b3d5c09",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x2a440f8dcd97db827f4d5b1be9c6efb1ea752ba3",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x5dba98ac84cad9227de2a505cf6a2fb4c2923b07",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x6ac9bf878fa5b18c24e71d4ced73be2f92e5ab07",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x778fed4b546862ac60fdca2dd5341f27fa53cb07",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x9c6a3f19c582de8d1fd383b4c9d2c9908c400ba3",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xc5181bef5e5f5e02121390c0ebd046174241dc1e",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xc54a0ad06abe85aa878cfc5250b6c429c18fe6b5",
+   "stored_label": "FAILED",
+   "control_label": "FAILED",
+   "fresh_label": "FAILED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x23a2847d772803f9efc64b4277b782b06296fe51",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x4da7900f54b45949621649598f44e263c3955b07",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xd5d0e5c9ad9f35ba90306f99d2b2f298577e36e9",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xdcd78d3b62e23995e0e9d19d3ef0c0619dd4f8e6",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xed6e000def95780fb89734c07ee2ce9f6dcaf110",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xfc207cb952bd7bb028b70b370aced0ff8bc17b07",
+   "stored_label": "SURVIVED",
+   "control_label": "SURVIVED",
+   "fresh_label": "SURVIVED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x070f4b916b8a47a4339d412b72b03c6f792d8f05",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x230bac7f6396e331e6a92434e8688426c3a15b07",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x6fc816f86dae1ae87b697ecba8786a7e911ba817",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x8e87f61d4eefc71433924e8c7e4d47b7934c95f4",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xaa805525b1e3fd742a0de6718eabb6843a7c7bb5",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xd3099dca29610534f70da45acc8db1649dc6eba3",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xe24562bbdf1fc34d6348de425a6ee7997f895ba3",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xf27d61876a8b88d527894e53e5a33fa39f7dfbec",
+   "stored_label": "NEVER_LAUNCHED",
+   "control_label": "NEVER_LAUNCHED",
+   "fresh_label": "NEVER_LAUNCHED",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x4db619baff961c50d032143f3d62ee6336b98e8e",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x68cd170664f83fb73a0e34f2a000b13214017ba3",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x7d74739b11f10baac328dfff14a0ca4fbc80fba3",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x8e13313d87a044f3279b86797cd21366a48e5ba3",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0x952c95219331b50382a68ba11e3f1f9279809ba3",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xb2000000000000000000004355c77740e3b97b01",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xe432e4b79830fa534914b9e7767f904346b7bba3",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  },
+  {
+   "token": "0xed664536023d8e4b1640c394777d34abaff1df8f",
+   "stored_label": "UNCLEAR",
+   "control_label": "UNCLEAR",
+   "fresh_label": "UNCLEAR",
+   "readings": 116,
+   "readings_differing": 0,
+   "examples": []
+  }
+ ]
+}

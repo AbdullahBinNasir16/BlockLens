@@ -108,7 +108,7 @@ python -m pytest -q          # needs a PostgreSQL test database, default <db>_te
 cd .. && npm ci && npm test && npx tsc --noEmit -p .
 ```
 
-**Expected:** backend 192 passed; frontend 40 passed.
+**Expected:** backend 195 passed; frontend 40 passed.
 
 ---
 
@@ -175,4 +175,28 @@ the run that performed it.
   dump restored onto another machine. This verifies the code, the
   environment and the committed caches, but not the `pg_dump` /
   `pg_restore` step in A1.
-- **Tier B** was not re-run end to end.
+- **Tier B** was not re-run end to end. A spot check from the chain was run
+  instead (below).
+
+**2026-11-25, Tier B spot check, from the chain**
+(`python -m scripts.chain_spotcheck --per-label 8` → `backend/reports/chain_spotcheck.json`):
+- **Sample:** a seeded random sample (`Seeds.chain_spotcheck`) of the 983
+  labelled research tokens that have a stored pool, 8 per label: RUG,
+  FAILED, NEVER_LAUNCHED and UNCLEAR, plus all 6 SURVIVED. 38 tokens in
+  total.
+- **Re-read:** every stored observation was read again from the chain at
+  its block, through the pooled keyless RPC: token reserve, quote reserve
+  and price, 116 per token. That is 4,408 readings, using 9,319 RPC calls.
+- **Result:**
+  - 0 of 4,408 readings differ from the store.
+  - Recomputed from the fresh readings, **38 of 38 labels equal the stored
+    label**. The control, recomputed from the stored series, is also 38 of
+    38.
+- **What it covers:** the 90-day archive reads behind every label, and the
+  rule-v2 classification.
+- **What it does not cover:**
+  - Pool discovery and the window draw (B2).
+  - The transfer and swap backfill behind the features (B3). The label's
+    non-RPC inputs come from the store: sibling pools, the swap count and
+    the largest outflow.
+  - The extraction label (B5).

@@ -18,10 +18,15 @@ says what to check it against.
 **Gaps:** ⚠ marks a claim with no evidence behind it yet. Those are the
 remaining work.
 
-**Citations:** only the papers on the proposal deck's slide 4 are on hand.
-The research-base document the brief names does not exist. Full
-references are in `report/references/references.bib`; check each against
-it.
+**Citations:**
+- `report/references/references.bib` holds 11 entries: six academic papers
+  (Xia 2021, Mazorra 2022, Cernera 2023, Saito 2015, King 2001, Platt
+  1999), SHAP, Louvain, and the project's own sources.
+- Four of the five slide-4 papers are **not** in it.
+- The research-base document the brief names does not exist.
+- A checked reading list is in `reports/literature_candidates.md`. It
+  includes two Solana papers that score at minute 5 (arXiv 2608.20271 and
+  2611.13342).
 
 | Short name | Paper |
 |---|---|
@@ -55,7 +60,7 @@ it.
 | Section | Writer | Numbers | Citations | Must establish | Gaps |
 |---|---|---|---|---|---|
 | Existing tools | US | The slide 3 comparison table | | The gap | |
-| Literature | US | Solana rugs: 100,063 tokens, 76% rugs. TON: AUC 0.891 from 5 minutes. Sybil: F1 0.930. TM-RugPull: inputs from the first half of a project's life | all five on slide 4 | What was borrowed, and where our findings diverge (graph null; censoring) | ⚠ No literature beyond the five slide-4 papers. A related-work section usually needs more |
+| Literature | US | Solana rugs: 100,063 tokens, 76% rugs. TON: AUC 0.891 from 5 minutes. Sybil: F1 0.930. TM-RugPull: inputs from the first half of a project's life | all five on slide 4 | What was borrowed, and where our findings diverge (graph null; censoring) | ⚠ The bib has 15 entries, including the four deck papers (added 26 Nov) and six other academic papers. A candidate list to read is in `reports/literature_candidates.md`. The related-work text is still to write |
 
 ## Chapter 3: Proposal feedback and iteration plan
 
@@ -104,9 +109,9 @@ it.
 
 | Section | Writer | Numbers | Gaps |
 |---|---|---|---|
-| Automated tests | TOOL | Backend 192, frontend 40, Playwright 25 (13 product paths + 12 accessibility); CI with a clean-machine compose job | |
-| The results that were not what we hoped | TOOL facts (done: `reports/honest_results.md`), US framing | Items 1–10 | |
-| Reproducibility | TOOL | `REPRODUCE.md`; manifest; seeds in `config.Seeds` | ⚠ Reproduction from the raw chain was not re-run end to end (days of RPC); only from the store snapshot |
+| Automated tests | TOOL | Backend 195, frontend 40, Playwright 25 (13 product paths + 12 accessibility); CI with a clean-machine compose job | |
+| The results that were not what we hoped | TOOL facts (done: `reports/honest_results.md`), US framing | Items 1–11. Item 10: after the fix, only 8% of tradeable launches were scored within 20 minutes, and 58% not at all | |
+| Reproducibility | TOOL | `REPRODUCE.md`; manifest; seeds in `config.Seeds`. Chain spot check (25 Nov): 38 random labelled tokens re-read from the chain, 4,408 readings, 0 differing, 38 of 38 labels reproduced | ⚠ Discovery, backfill and features were not re-run from the chain |
 
 ## Chapter 9: Project management and development evidence
 
@@ -141,10 +146,10 @@ it.
 1. **Roll numbers** disagree between the deck and the report.
 2. **Attribution:** research code under one account vs the Ch. 9
    statement.
-3. **Literature beyond the five slide-4 papers.**
+3. **Literature:** a checked candidate list is in `reports/literature_candidates.md`. Reading the papers and writing the related-work section are the team's to do; four slide-4 papers still need `.bib` entries.
 4. **Defence feedback**, and **meeting minutes**, are not recorded.
-5. **Reproduction from raw chain data** was not re-run end to end.
+5. **Reproduction from raw chain data:** labels were spot-checked from the chain (38 of 38 reproduced, 0 of 4,408 readings differ; `reports/chain_spotcheck.json`). Discovery, backfill and features were not re-run.
 6. **Accessibility:** an automated audit only (`reports/accessibility_audit.md`; 0 axe violations on 11 screens after fixes). No manual or screen-reader audit.
 7. **Drawdown** for the paper agent: computed post hoc (`reports/paper_drawdown.md`), not pre-registered.
 8. **Bundle detection** has a prevalence (34 of 983, 3.5%) but no precision or recall until the team labels `reports/bundle_labelling.csv` (120 rows minimum). Insider detection has no result (slide 6 engine).
-9. **The UI screenshots** are out of date.
+9. **UI screenshots:** retaken on 25 Nov from the live product (`e2e/screenshots.mjs`). `launches.png` must be retaken once the API restarts, so it shows the reproducible out-of-time PR-AUC (0.80, not 0.76). `screener.png` is new and is not yet placed in the report.

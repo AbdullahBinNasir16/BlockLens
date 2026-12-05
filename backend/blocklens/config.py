@@ -33,6 +33,8 @@ class Seeds:
     shadow: int = 20261104             # Phase 11 shadow-score evaluation
     paper_report: int = 20261021       # Phase 9 report
     bundles: int = 20261121            # bundle-detection labelling sample (pre-registered)
+    chain_spotcheck: int = 20261125    # raw-chain reproduction spot check (REPRODUCE.md, Tier B)
+    phase12: int = 20261205            # Phase 12 gate bootstrap (pre-registered 2026-12-05)
 
 
 SEEDS = Seeds()
