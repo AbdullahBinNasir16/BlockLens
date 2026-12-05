@@ -235,6 +235,94 @@ class SymbolsResponse(BaseModel):
     symbols: dict[str, Symbols]
 
 
+class ClaimKind(StrEnum):
+    """
+    The claims the text layer can check against the chain, and no others.
+    """
+
+    total_supply = 'total_supply'
+    buy_tax = 'buy_tax'
+    sell_tax = 'sell_tax'
+    liquidity_locked = 'liquidity_locked'
+    ownership_renounced = 'ownership_renounced'
+    no_mint = 'no_mint'
+
+
+class ClaimVerdict(StrEnum):
+    """
+    Set by fixed rules in backend/blocklens/text/check.py, never by the model.
+    """
+
+    matches = 'matches'
+    contradicts = 'contradicts'
+    cannot_check = 'cannot_check'
+
+
+class TextClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    kind: ClaimKind
+    stated: float | None = Field(
+        ...,
+        description='the figure the website states: tokens for supply, percent otherwise; null for yes/no claims',
+    )
+    quote: str = Field(
+        ...,
+        description='copied verbatim from the page; a claim without a verifiable quote is dropped',
+    )
+    source: str = Field(..., description='the page the quote was found on')
+    verdict: ClaimVerdict
+    measured: str | None = Field(
+        ...,
+        description='what GoPlus reports, for display; null when it reports nothing',
+    )
+    rule: str = Field(..., description='the rule that set the verdict, in words')
+
+
+class ClaimsState(StrEnum):
+    checked = 'checked'
+    no_website = 'no_website'
+    no_text = 'no_text'
+    unavailable = 'unavailable'
+    over_budget = 'over_budget'
+    off = 'off'
+
+
+class Page(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    url: str
+    chars: float
+
+
+class ClaimsResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    address: str
+    provenance: Provenance
+    state: ClaimsState
+    reason: str = Field(
+        ...,
+        description='why there are or are not claims, in a sentence a user can read',
+    )
+    website: str | None = None
+    pages: list[Page] = Field(
+        ..., description='the pages read, with how much text each gave'
+    )
+    truncated: bool = Field(
+        ..., description='true when more text was read than the model was given'
+    )
+    claims: list[TextClaim]
+    dropped: float = Field(
+        ..., description='claims the model returned whose quote was not on the page'
+    )
+    model: str | None = Field(None, description='the model that read the page')
+    asOf: str
+
+
 class ScreenerToken(BaseModel):
     model_config = ConfigDict(
         extra='forbid',

@@ -47,12 +47,19 @@ def _goplus_limited(status: int, body: Any) -> bool:
     return isinstance(body, dict) and body.get("code") not in (1, None)
 
 
-def security(token: str, up: Upstream = UPSTREAM) -> dict | None:
+def goplus_record(token: str, up: Upstream = UPSTREAM) -> dict | None:
+    """GoPlus's whole record for one token (one call, cached and shared).
+    `security` shapes the part the UI shows; the text layer's checks read
+    taxes, owner, mintability and LP locks from the same record."""
     token = token.lower()
     body = up.get("goplus", f"/api/v1/token_security/8453?contract_addresses={token}",
                   up.config.holders_ttl_s, limited=_goplus_limited)
     res = (body or {}).get("result") or {}
-    r = res.get(token) or (next(iter(res.values())) if res else None)
+    return res.get(token) or (next(iter(res.values())) if res else None)
+
+
+def security(token: str, up: Upstream = UPSTREAM) -> dict | None:
+    r = goplus_record(token, up)
     if not r:
         return None
     top = r.get("holders") if isinstance(r.get("holders"), list) else []

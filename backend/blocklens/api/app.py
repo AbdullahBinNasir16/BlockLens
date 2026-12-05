@@ -36,6 +36,7 @@ from .deps import CHAIN, STATE, get_session  # noqa: F401 - get_session is the t
 from .deps import address as _address
 from .deps import db_call as _db
 from .deps import scorer as _s
+from .routes import claims as r_claims
 from .routes import health as r_health
 from .routes import project as r_project
 from .routes import screener as r_screener
@@ -65,7 +66,7 @@ _origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if
 app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST", "DELETE"],
                    allow_headers=["Content-Type", "Accept"])
 # Phase 7: one route module per screen, each answering in the contract
-for r in (r_health, r_trending, r_project, r_token_risk, r_screener):
+for r in (r_health, r_trending, r_project, r_token_risk, r_screener, r_claims):
     app.include_router(r.router)
 
 
