@@ -82,7 +82,7 @@ Postcondition & Every scored launch is logged once in the forward record\\
 \multicolumn{2}{l}{\textbf{UC10 Deliver a change}}\\
 \midrule
 Actor & Developer\\
-Main flow & 1. Branch from \code{develop}. 2. Commit; push; open a PR with the template. 3. CI runs: typecheck, unit tests with a coverage floor, build; backend tests on PostgreSQL; audits; end-to-end. 4. A reviewer approves. 5. Squash-merge; CD publishes the \code{develop} image tag. 6. A PR from \code{develop} to \code{main} and a tag publish \code{latest}, a release, and trigger the deploy hook.\\
+Main flow & 1. Branch from \code{develop}. 2. Commit; push; open a PR with the template. 3. CI runs: typecheck, unit tests with a coverage floor, build; backend tests on PostgreSQL; audits; end-to-end. 4. A reviewer approves. 5. Merge (a merge commit); CD publishes the \code{develop} image tag. 6. A PR from \code{develop} to \code{main} and a tag publish \code{latest}, a release, and trigger the deploy hook.\\
 Alternative & 3a. A check fails: the merge button is blocked until it is green.\\
 \bottomrule
 \end{tabular}

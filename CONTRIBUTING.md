@@ -27,7 +27,7 @@ gh pr create --base develop --fill
 ```
 
 CI runs on the pull request. Fix anything red, push again, request a review.
-Merge with **squash** so `develop` reads one line per feature.
+Merge with a **merge commit** (`gh pr merge --merge`), so each pull request's own commits, and their `Co-Authored-By` trailers, stay in `develop`'s history.
 
 A release is a pull request from `develop` into `main`, then a tag:
 
