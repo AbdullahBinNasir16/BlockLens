@@ -1,0 +1,140 @@
+{
+ "generated_at": "2026-12-05T18:59:04.156425+00:00",
+ "model": "buyer-loss-live-1",
+ "registered": "DECISIONS.md, Phase 12b, Part C, 2026-12-05 18:56 UTC",
+ "boundary": "2026-11-20T10:00:00+05:00",
+ "test_end": "2026-11-24T12:00:00+05:00",
+ "resolved_by": "2026-12-05T18:56:00+00:00",
+ "test_primary": {
+  "launches": 1601,
+  "losses": 57,
+  "base_rate": 0.0356,
+  "from": "2026-11-20T15:00:39.400000+05:00",
+  "to": "2026-11-24T11:53:01.400000+05:00",
+  "template_launches": 0
+ },
+ "test_full": {
+  "launches": 2556,
+  "losses": 984,
+  "base_rate": 0.385,
+  "from": "2026-11-20T14:58:55.800000+05:00",
+  "to": "2026-11-24T11:53:04.600000+05:00",
+  "template_launches": 955
+ },
+ "test_hours": {
+  "00-06 PKT": 0.061,
+  "06-12 PKT": 0.301,
+  "12-18 PKT": 0.294,
+  "18-24 PKT": 0.344,
+  "n": 2556
+ },
+ "frozen_v1": {
+  "primary": {
+   "pr_auc": 0.2732,
+   "lift": 7.67
+  },
+  "full": {
+   "pr_auc": 0.8676,
+   "lift": 2.25
+  }
+ },
+ "models": {
+  "primary_all_data_unweighted": {
+   "train": {
+    "launches": 11770,
+    "losses": 821,
+    "base_rate": 0.0698,
+    "from": "2026-10-19T07:32:19+05:00",
+    "to": "2026-11-20T06:21:58.800000+05:00",
+    "template_launches": 678
+   },
+   "train_hours": {
+    "00-06 PKT": 0.064,
+    "06-12 PKT": 0.259,
+    "12-18 PKT": 0.31,
+    "18-24 PKT": 0.367,
+    "n": 11770
+   },
+   "primary": {
+    "pr_auc": 0.8007,
+    "lift": 22.49
+   },
+   "full": {
+    "pr_auc": 0.9942,
+    "lift": 2.58
+   },
+   "vs_frozen_v1_primary_ci": [
+    0.4304,
+    0.5939
+   ]
+  },
+  "post_break_only": {
+   "train": {
+    "launches": 4246,
+    "losses": 658,
+    "base_rate": 0.155,
+    "from": "2026-11-02T05:02:29+05:00",
+    "to": "2026-11-20T06:21:58.800000+05:00",
+    "template_launches": 664
+   },
+   "train_hours": {
+    "00-06 PKT": 0.095,
+    "06-12 PKT": 0.34,
+    "12-18 PKT": 0.3,
+    "18-24 PKT": 0.265,
+    "n": 4246
+   },
+   "primary": {
+    "pr_auc": 0.7959,
+    "lift": 22.36
+   },
+   "full": {
+    "pr_auc": 0.9951,
+    "lift": 2.58
+   },
+   "vs_frozen_v1_primary_ci": [
+    0.4243,
+    0.5982
+   ]
+  },
+  "class_weighted": {
+   "train": {
+    "launches": 11770,
+    "losses": 821,
+    "base_rate": 0.0698,
+    "from": "2026-10-19T07:32:19+05:00",
+    "to": "2026-11-20T06:21:58.800000+05:00",
+    "template_launches": 678
+   },
+   "train_hours": {
+    "00-06 PKT": 0.064,
+    "06-12 PKT": 0.259,
+    "12-18 PKT": 0.31,
+    "18-24 PKT": 0.367,
+    "n": 11770
+   },
+   "primary": {
+    "pr_auc": 0.7816,
+    "lift": 21.95
+   },
+   "full": {
+    "pr_auc": 0.9938,
+    "lift": 2.58
+   },
+   "vs_frozen_v1_primary_ci": [
+    0.412,
+    0.5761
+   ]
+  }
+ },
+ "gate": {
+  "lift_gain": 14.82,
+  "min_lift_gain": 2.0,
+  "pr_auc_diff_ci": [
+   0.4304,
+   0.5939
+  ],
+  "passes": true,
+  "leak_audit_required": false
+ }
+}
