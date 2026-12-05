@@ -1979,3 +1979,37 @@ run, chosen by the trending list, not by eye:
 - `total_supply` is the current supply, so a project that burned tokens
   after launch reads as contradicting a launch-day figure.
 - The cache is in memory: a restart re-reads the site.
+
+## The scorer after an outage (2026-12-05)
+
+**Found:** the demo laptop slept from 23:21 to 08:16 UTC. On waking, the
+first tick correctly marked 612 launches as missed, because they were past
+their 6-hour mark. It then did all the remaining work as one job: it screened
+and scored about 800 due launches, and wrote them to the log only at the end,
+39 minutes later. Two problems followed:
+
+- **The live feed showed nothing new for 40 minutes.** Every launch due
+  during that time waited behind the backlog.
+- **Some scores came too late.** Launches from 02:14 to 02:55 were scored
+  after their own 6-hour mark had passed. The timely-only rule already keeps
+  such scores out of every metric (Phase 8). No information leaked, because
+  features stop at the minute-5 block. But the score should not have been
+  made at all.
+
+**Fix:**
+- Due launches are worked **newest first**, in chunks of 20. Each chunk is
+  written to the log as soon as it is done.
+- A tick stops taking new chunks after 45 seconds. It always finishes at
+  least one chunk.
+- While a backlog remains, the next tick starts after 5 seconds instead of
+  60. Throughput is about the same as before, but a launch that is due now
+  is scored within a tick or two.
+- Just before a launch is scored, its 6-hour mark is checked against the
+  clock. A launch past it is recorded as missed, with the existing status.
+- The scorer stays 25 blocks (5 s) behind the head instead of 5 blocks (1 s).
+  The log endpoint's tip can lag the others, and then answers "from block is
+  greater than latest block". That answer is now retried after 2 s instead of
+  failing the tick.
+
+**Unchanged:** the model, the features, what counts as due, the missed rule
+and the forward record's definitions. Rows already logged are not touched.
