@@ -1,0 +1,62 @@
+{
+ "generated_at": "2026-12-05T16:33:19.786317+00:00",
+ "post_hoc": true,
+ "dropped": "g_prior_tokens_mean",
+ "gate_split": {
+  "eval": {
+   "launches": 3054,
+   "losses": 78
+  },
+  "pr_auc": {
+   "v1": 0.5088,
+   "v1_plus_d": 0.3765,
+   "v1_minus_g": 0.5049,
+   "v1_minus_g_plus_d": 0.4276
+  },
+  "gain_track_d_over_v1": -0.1323,
+  "gain_track_d_over_v1_minus_g": -0.0773,
+  "ci_over_v1_minus_g": [
+   -0.1418,
+   -0.0128
+  ],
+  "cost_of_dropping_g": -0.0039
+ },
+ "in_period_time_split": {
+  "eval": {
+   "launches": 1478,
+   "losses": 45
+  },
+  "pr_auc": {
+   "v1": 0.7444,
+   "v1_plus_d": 0.7068,
+   "v1_minus_g": 0.7254,
+   "v1_minus_g_plus_d": 0.6973
+  },
+  "gain_track_d_over_v1": -0.0376,
+  "gain_track_d_over_v1_minus_g": -0.0281,
+  "ci_over_v1_minus_g": [
+   -0.0834,
+   0.02
+  ],
+  "cost_of_dropping_g": -0.019
+ },
+ "in_period_cv5": {
+  "eval": {
+   "launches": 3054,
+   "losses": 78
+  },
+  "pr_auc": {
+   "v1": 0.6077,
+   "v1_plus_d": 0.5799,
+   "v1_minus_g": 0.5822,
+   "v1_minus_g_plus_d": 0.5821
+  },
+  "gain_track_d_over_v1": -0.0278,
+  "gain_track_d_over_v1_minus_g": -0.0001,
+  "ci_over_v1_minus_g": [
+   -0.0296,
+   0.0323
+  ],
+  "cost_of_dropping_g": -0.0255
+ }
+}

@@ -1,0 +1,438 @@
+{
+ "generated_at": "2026-12-05T16:57:05.831168+00:00",
+ "post_hoc": true,
+ "hole": {
+  "from": "2026-11-06T00:00:00+00:00",
+  "to": "2026-11-16T06:30:00+00:00",
+  "reason": "launches fail resolver.VALID_SQL: block-time bug before the 16 Nov fix"
+ },
+ "design_a_fixed_test": {
+  "test": {
+   "from": "2026-11-20T00:00:00+00:00",
+   "to": "2026-11-24T00:00:00+00:00",
+   "launches": 1478,
+   "losses": 45,
+   "base_rate": 0.0304
+  },
+  "points": [
+   {
+    "days_stale": 0,
+    "train": {
+     "from": "2026-11-16T06:30:00+00:00",
+     "to": "2026-11-20T00:00:00+00:00",
+     "launches": 2074,
+     "losses": 462,
+     "subsampled_to": 1592,
+     "family_launches": 498
+    },
+    "ap": 0.7506,
+    "ap_ci": [
+     0.6332,
+     0.8585
+    ],
+    "base_rate": 0.0304,
+    "lift": 24.65,
+    "lift_ci": [
+     20.8,
+     28.2
+    ]
+   },
+   {
+    "days_stale": 14,
+    "train": {
+     "from": "2026-11-02T00:00:00+00:00",
+     "to": "2026-11-06T00:00:00+00:00",
+     "launches": 2104,
+     "losses": 187,
+     "subsampled_to": 1592,
+     "family_launches": 132
+    },
+    "ap": 0.7471,
+    "ap_ci": [
+     0.615,
+     0.8571
+    ],
+    "base_rate": 0.0304,
+    "lift": 24.54,
+    "lift_ci": [
+     20.2,
+     28.15
+    ]
+   },
+   {
+    "days_stale": 18,
+    "train": {
+     "from": "2026-10-29T00:00:00+00:00",
+     "to": "2026-11-02T00:00:00+00:00",
+     "launches": 1592,
+     "losses": 39,
+     "subsampled_to": 1592,
+     "family_launches": 13
+    },
+    "ap": 0.1705,
+    "ap_ci": [
+     0.1105,
+     0.2776
+    ],
+    "base_rate": 0.0304,
+    "lift": 5.6,
+    "lift_ci": [
+     3.63,
+     9.12
+    ]
+   },
+   {
+    "days_stale": 22,
+    "train": {
+     "from": "2026-10-25T00:00:00+00:00",
+     "to": "2026-10-29T00:00:00+00:00",
+     "launches": 2435,
+     "losses": 66,
+     "subsampled_to": 1592,
+     "family_launches": 0
+    },
+    "ap": 0.1416,
+    "ap_ci": [
+     0.0915,
+     0.2105
+    ],
+    "base_rate": 0.0304,
+    "lift": 4.65,
+    "lift_ci": [
+     3.01,
+     6.91
+    ]
+   },
+   {
+    "days_stale": 26,
+    "train": {
+     "from": "2026-10-21T00:00:00+00:00",
+     "to": "2026-10-25T00:00:00+00:00",
+     "launches": 2870,
+     "losses": 46,
+     "subsampled_to": 1592,
+     "family_launches": 1
+    },
+    "ap": 0.1856,
+    "ap_ci": [
+     0.132,
+     0.2664
+    ],
+    "base_rate": 0.0304,
+    "lift": 6.1,
+    "lift_ci": [
+     4.34,
+     8.75
+    ]
+   }
+  ]
+ },
+ "design_a_family_excluded_from_training": {
+  "test": {
+   "from": "2026-11-20T00:00:00+00:00",
+   "to": "2026-11-24T00:00:00+00:00",
+   "launches": 1478,
+   "losses": 45,
+   "base_rate": 0.0304
+  },
+  "points": [
+   {
+    "days_stale": 0,
+    "train": {
+     "from": "2026-11-16T06:30:00+00:00",
+     "to": "2026-11-20T00:00:00+00:00",
+     "launches": 1576,
+     "losses": 33,
+     "subsampled_to": 1576,
+     "family_launches": 0
+    },
+    "ap": 0.6787,
+    "ap_ci": [
+     0.5441,
+     0.7988
+    ],
+    "base_rate": 0.0304,
+    "lift": 22.29,
+    "lift_ci": [
+     17.87,
+     26.24
+    ]
+   },
+   {
+    "days_stale": 14,
+    "train": {
+     "from": "2026-11-02T00:00:00+00:00",
+     "to": "2026-11-06T00:00:00+00:00",
+     "launches": 1972,
+     "losses": 62,
+     "subsampled_to": 1576,
+     "family_launches": 0
+    },
+    "ap": 0.5874,
+    "ap_ci": [
+     0.4458,
+     0.7258
+    ],
+    "base_rate": 0.0304,
+    "lift": 19.29,
+    "lift_ci": [
+     14.64,
+     23.84
+    ]
+   },
+   {
+    "days_stale": 18,
+    "train": {
+     "from": "2026-10-29T00:00:00+00:00",
+     "to": "2026-11-02T00:00:00+00:00",
+     "launches": 1579,
+     "losses": 32,
+     "subsampled_to": 1576,
+     "family_launches": 0
+    },
+    "ap": 0.1725,
+    "ap_ci": [
+     0.0969,
+     0.2828
+    ],
+    "base_rate": 0.0304,
+    "lift": 5.67,
+    "lift_ci": [
+     3.18,
+     9.29
+    ]
+   },
+   {
+    "days_stale": 22,
+    "train": {
+     "from": "2026-10-25T00:00:00+00:00",
+     "to": "2026-10-29T00:00:00+00:00",
+     "launches": 2435,
+     "losses": 66,
+     "subsampled_to": 1576,
+     "family_launches": 0
+    },
+    "ap": 0.1458,
+    "ap_ci": [
+     0.0981,
+     0.2101
+    ],
+    "base_rate": 0.0304,
+    "lift": 4.79,
+    "lift_ci": [
+     3.22,
+     6.9
+    ]
+   },
+   {
+    "days_stale": 26,
+    "train": {
+     "from": "2026-10-21T00:00:00+00:00",
+     "to": "2026-10-25T00:00:00+00:00",
+     "launches": 2869,
+     "losses": 46,
+     "subsampled_to": 1576,
+     "family_launches": 0
+    },
+    "ap": 0.1617,
+    "ap_ci": [
+     0.1121,
+     0.2582
+    ],
+    "base_rate": 0.0304,
+    "lift": 5.31,
+    "lift_ci": [
+     3.68,
+     8.48
+    ]
+   }
+  ]
+ },
+ "design_a_earlier_test_window": {
+  "test": {
+   "from": "2026-11-02T00:00:00+00:00",
+   "to": "2026-11-06T00:00:00+00:00",
+   "launches": 1972,
+   "losses": 62,
+   "base_rate": 0.0314
+  },
+  "points": [
+   {
+    "days_stale": 0,
+    "train": {
+     "from": "2026-10-29T00:00:00+00:00",
+     "to": "2026-11-02T00:00:00+00:00",
+     "launches": 1579,
+     "losses": 32,
+     "subsampled_to": 1579,
+     "family_launches": 0
+    },
+    "ap": 0.2559,
+    "ap_ci": [
+     0.1631,
+     0.3711
+    ],
+    "base_rate": 0.0314,
+    "lift": 8.14,
+    "lift_ci": [
+     5.19,
+     11.8
+    ]
+   },
+   {
+    "days_stale": 4,
+    "train": {
+     "from": "2026-10-25T00:00:00+00:00",
+     "to": "2026-10-29T00:00:00+00:00",
+     "launches": 2435,
+     "losses": 66,
+     "subsampled_to": 1579,
+     "family_launches": 0
+    },
+    "ap": 0.2943,
+    "ap_ci": [
+     0.1925,
+     0.4083
+    ],
+    "base_rate": 0.0314,
+    "lift": 9.36,
+    "lift_ci": [
+     6.12,
+     12.99
+    ]
+   },
+   {
+    "days_stale": 8,
+    "train": {
+     "from": "2026-10-21T00:00:00+00:00",
+     "to": "2026-10-25T00:00:00+00:00",
+     "launches": 2869,
+     "losses": 46,
+     "subsampled_to": 1579,
+     "family_launches": 0
+    },
+    "ap": 0.2957,
+    "ap_ci": [
+     0.1929,
+     0.4132
+    ],
+    "base_rate": 0.0314,
+    "lift": 9.41,
+    "lift_ci": [
+     6.14,
+     13.14
+    ]
+   }
+  ]
+ },
+ "design_b_fixed_train": {
+  "train": {
+   "from": "2026-10-21T00:00:00+00:00",
+   "to": "2026-10-25T00:00:00+00:00",
+   "launches": 2870,
+   "losses": 46
+  },
+  "points": [
+   {
+    "test": {
+     "from": "2026-10-25T00:00:00+00:00",
+     "to": "2026-10-29T00:00:00+00:00",
+     "launches": 2435,
+     "losses": 66
+    },
+    "days_after_train": 0.0,
+    "ap": 0.2986,
+    "ap_ci": [
+     0.2037,
+     0.4236
+    ],
+    "base_rate": 0.0271,
+    "lift": 11.02,
+    "lift_ci": [
+     7.52,
+     15.63
+    ]
+   },
+   {
+    "test": {
+     "from": "2026-10-29T00:00:00+00:00",
+     "to": "2026-11-02T00:00:00+00:00",
+     "launches": 1579,
+     "losses": 32
+    },
+    "days_after_train": 4.0,
+    "ap": 0.2695,
+    "ap_ci": [
+     0.1359,
+     0.4381
+    ],
+    "base_rate": 0.0203,
+    "lift": 13.3,
+    "lift_ci": [
+     6.71,
+     21.62
+    ]
+   },
+   {
+    "test": {
+     "from": "2026-11-02T00:00:00+00:00",
+     "to": "2026-11-06T00:00:00+00:00",
+     "launches": 1972,
+     "losses": 62
+    },
+    "days_after_train": 8.0,
+    "ap": 0.2617,
+    "ap_ci": [
+     0.1676,
+     0.3725
+    ],
+    "base_rate": 0.0314,
+    "lift": 8.32,
+    "lift_ci": [
+     5.33,
+     11.85
+    ]
+   },
+   {
+    "test": {
+     "from": "2026-11-16T06:30:00+00:00",
+     "to": "2026-11-20T00:00:00+00:00",
+     "launches": 1576,
+     "losses": 33
+    },
+    "days_after_train": 22.3,
+    "ap": 0.2042,
+    "ap_ci": [
+     0.0955,
+     0.3499
+    ],
+    "base_rate": 0.0209,
+    "lift": 9.75,
+    "lift_ci": [
+     4.56,
+     16.71
+    ]
+   },
+   {
+    "test": {
+     "from": "2026-11-20T00:00:00+00:00",
+     "to": "2026-11-24T00:00:00+00:00",
+     "launches": 1478,
+     "losses": 45
+    },
+    "days_after_train": 26.0,
+    "ap": 0.1646,
+    "ap_ci": [
+     0.1198,
+     0.2356
+    ],
+    "base_rate": 0.0304,
+    "lift": 5.41,
+    "lift_ci": [
+     3.93,
+     7.74
+    ]
+   }
+  ]
+ }
+}

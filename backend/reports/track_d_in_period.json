@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-05T16:27:14.000354+00:00",
+ "post_hoc": true,
+ "time_split": {
+  "train": {
+   "launches": 2074,
+   "losses": 462
+  },
+  "eval_without_family": {
+   "launches": 1478,
+   "losses": 45,
+   "base_rate": 0.0304
+  },
+  "pr_auc": {
+   "v1_23": 0.7444,
+   "v1_23_plus_track_d": 0.7068
+  },
+  "gain_ci": [
+   -0.0943,
+   0.0097
+  ],
+  "gain": -0.0376
+ },
+ "cv5": {
+  "launches": 4371,
+  "eval_without_family": {
+   "launches": 3054,
+   "losses": 78
+  },
+  "pr_auc": {
+   "v1_23": 0.6077,
+   "v1_23_plus_track_d": 0.5799
+  },
+  "gain_ci": [
+   -0.0644,
+   0.0056
+  ],
+  "gain": -0.0278
+ }
+}

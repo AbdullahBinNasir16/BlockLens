@@ -1,0 +1,116 @@
+{
+ "generated_at": "2026-12-05T16:16:49.975833+00:00",
+ "gate": {
+  "min_gain": 0.03,
+  "ci": "paired bootstrap 95%, primary set",
+  "resamples": 2000,
+  "seed": 20261205
+ },
+ "sets": {
+  "train": 9641,
+  "test_full": 4371,
+  "primary": 3054,
+  "primary_losses": 78,
+  "train_losses": 359
+ },
+ "early_buyer_positions": 201103,
+ "wallets": 62411,
+ "resolved_outcomes_used": 14549,
+ "pr_auc": {
+  "baseline_23": {
+   "primary": 0.5088,
+   "full": 0.9518
+  },
+  "plus_track_d": {
+   "primary": 0.3765,
+   "full": 0.9426
+  },
+  "plus_no_history_and_mean_loss_only": {
+   "primary": 0.5013,
+   "full": 0.9645
+  },
+  "track_d_alone": {
+   "primary": 0.0732,
+   "full": 0.6097
+  }
+ },
+ "result": {
+  "gain_primary": -0.1323,
+  "ci": [
+   -0.2011,
+   -0.0632
+  ],
+  "passes": false,
+  "leak_audit_required": false
+ },
+ "descriptive_no_history_share": {
+  "train": {
+   "0-0.25": {
+    "launches": 6564,
+    "loss_rate": 0.0171
+   },
+   "0.25-0.5": {
+    "launches": 510,
+    "loss_rate": 0.2961
+   },
+   "0.5-0.75": {
+    "launches": 547,
+    "loss_rate": 0.1024
+   },
+   "0.75-1.0": {
+    "launches": 1984,
+    "loss_rate": 0.0202
+   },
+   "unavailable": 36
+  },
+  "primary": {
+   "0-0.25": {
+    "launches": 2471,
+    "loss_rate": 0.0093
+   },
+   "0.25-0.5": {
+    "launches": 172,
+    "loss_rate": 0.0291
+   },
+   "0.5-0.75": {
+    "launches": 185,
+    "loss_rate": 0.0919
+   },
+   "0.75-1.0": {
+    "launches": 217,
+    "loss_rate": 0.1521
+   },
+   "unavailable": 9
+  }
+ },
+ "feature_means": {
+  "d_available": {
+   "train": 0.9963,
+   "primary": 0.9971
+  },
+  "d_no_history_share": {
+   "train": 0.2454,
+   "primary": 0.1272
+  },
+  "d_mean_loss_shrunk": {
+   "train": 0.0265,
+   "primary": 0.0241
+  },
+  "d_max_loss_shrunk": {
+   "train": 0.0436,
+   "primary": 0.0452
+  },
+  "d_share_loss_prone": {
+   "train": 0.0081,
+   "primary": 0.0
+  },
+  "d_mean_return_shrunk": {
+   "train": 0.8436,
+   "primary": 0.8484
+  },
+  "d_log_mean_prior_positions": {
+   "train": 4.2865,
+   "primary": 5.1083
+  }
+ }
+}

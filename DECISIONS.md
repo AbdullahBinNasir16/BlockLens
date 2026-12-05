@@ -1906,7 +1906,7 @@ Full report: `backend/reports/phase11_shadow.md`. The floor was passed with
 
 | Score | Criterion | Result |
 |---|---|---|
-| A (calibrated buyer loss) | Brier below the fitting-rate constant, interval below zero | 0.2083 vs 0.2186, interval −0.0118 to −0.0090: **pass** |
+| A (calibrated buyer loss) | Brier below the fitting-rate constant, interval below zero | 0.2083 vs 0.2186, interval −0.0118 to −0.0090 (−0.0117 to −0.0091 when regenerated on 26 Nov with a fixed row order; `reports/phase11_shadow.md`): **pass** |
 | B (buyer loss or pull) | PR-AUC above launch type, interval above zero; Brier below its constant | 0.890 vs 0.739, interval +0.136 to +0.167; Brier 0.2155 vs 0.2547: **pass** |
 
 **Post hoc, written after the result was seen** (`scripts/phase11_posthoc.py`):
@@ -1926,3 +1926,119 @@ Full report: `backend/reports/phase11_shadow.md`. The floor was passed with
 
 **Not changed:** v1's display, the paper agent and the live feed. Neither
 score replaces v1 without a team decision.
+
+# Phase 12: gates, pre-registered (2026-12-05 15:37 UTC)
+
+Written after the Block 1 dominance check (`backend/reports/dominance_check.md`)
+and before any Phase 12 feature track is built or evaluated. Nothing below
+changes after a track result is seen. `buyer-loss-v1` stays frozen and keeps
+serving; Phase 12 changes nothing live.
+
+**Test set, fixed:**
+- Live launches that are valid (`resolver.VALID_SQL`), timely (scored by
+  launch + 6 h), resolved, launched on or after 16 Nov 2026 06:30 UTC (the
+  block-time fix), and resolved by 5 Dec 2026 15:00 UTC.
+- **Primary set:** that test set without the Phase 11 scam family
+  (`phase11_posthoc.FAMILY_SQL`): 3,054 launches, 78 buyer losses.
+- **Why the family is excluded:**
+  - It holds 1,195 of the test set's 1,273 losses.
+  - On the full set the baseline is already 0.952, so a gain there would
+    mostly measure one template.
+  - The family rule was written on 25 Nov, before this registration.
+- The full test set is reported beside the primary set, but not gated.
+
+**Training set, fixed:** the same filters, launched before 16 Nov 2026
+06:30 UTC: 9,641 launches, 359 losses.
+
+**Metric:** PR-AUC (average precision) for buyer loss (`buyer_loss`), on the
+primary set.
+
+**Baseline:** `phase5_model.boosting()` on the 23 v1 features as logged,
+fitted on the training set: 0.509 on the primary set.
+
+**Gate:** a track enters `buyer-loss-v2` only if both hold:
+- its PR-AUC on the primary set, with the track added to the 23 features,
+  is at least **+0.03** above the baseline;
+- the paired bootstrap 95% interval of that difference is above zero. The
+  bootstrap uses 2,000 resamples of the primary set, seed
+  `SEEDS.phase12` (20261205), with rows in a fixed order.
+
+The same test applies to the all-tracks model.
+
+**Rules for every track:**
+1. **Time cut.** A feature for a launch uses only on-chain data up to
+   launch + 5 minutes.
+2. **Outcomes.** It uses outcomes only from launches whose 6-hour window
+   ended before this launch (`launch_ts` + 6 h < this launch's
+   `launch_ts`).
+3. **Leakage tests.** Every outcome prior has a test asserting rule 2.
+4. **Missing data.** Missing is a state: NaN plus an availability flag.
+   Never zero, never imputed.
+5. **No tuning.** One fit per track with `boosting()` as it is. A track
+   that fails is reported as a negative result and kept out.
+6. **Leak audit.** A gain above +0.15 is treated as a leak until the as-of
+   logic has been checked, before it is reported.
+
+## Phase 12, Track D result: fails the gate (2026-12-05)
+
+Full report: `backend/reports/track_d.md`. Wallet quality of early buyers,
+computed exactly per launch with the as-of rule (7 leakage tests).
+
+| | Primary set PR-AUC |
+|---|---:|
+| Baseline | 0.509 |
+| + Track D | 0.377 |
+| Gain | −0.132 |
+| Paired 95% interval | −0.201 to −0.063 |
+
+**Fail.** Track D is kept out of `buyer-loss-v2`.
+
+**Run 1 bug:** a time-bounded window dropped launch-block trades after
+16 Nov. Run 1 is kept in `reports/track_d_run1_window_bug.json`
+(gain −0.053, interval −0.117 to +0.007). The corrected window starts at
+the launch block. The gate fails in both runs.
+
+**Deviation from the plan:**
+- **Approach:** exact per-launch as-of history replaced the plan's
+  single-cutoff approximation. It was cheap at this data size, and it is
+  stricter.
+- **Why not Axiom:** it was rejected as a data source. It has no official
+  public API, community clients sign in with a user's session token, and
+  it covers Solana, not Base.
+- **Scope:**
+  - Track C is dropped. No website, GitHub or X links are stored for any
+    launch.
+  - Exact bytecode clone families are dropped. No bytecode is stored, and
+    launchpad tokens share bytecode by construction, so a family would
+    restate the launchpad.
+
+## Phase 12, post hoc: redundancy and training-data age (2026-12-05)
+
+Written after the Track D gate result. None of this changes it.
+
+**Track D is redundant, not drifting.**
+- *Fitted inside the test period:* Track D still adds nothing.
+  - Time split: −0.038, interval −0.094 to +0.010.
+  - Five-fold: −0.028, interval −0.064 to +0.006.
+  - Source: `reports/track_d_in_period.json`.
+- *Ablation:* dropping `g_prior_tokens_mean` does not let Track D add
+  signal (gains −0.077, −0.028 and −0.000). The redundancy is spread across
+  v1's features (`reports/track_d_ablation.json`).
+
+**Training-data age** (`reports/decay_cadence.json`; figure
+`fig13_cadence`):
+- Lift is over each evaluated window's own base rate, with the family
+  excluded from evaluation.
+- *Fixed test window 20 to 23 Nov:* training windows 0 and 14 days old reach
+  about 20 to 25x. Windows 18 to 26 days old reach about 5x, with or
+  without the family in training.
+- *Fixed test window 2 to 5 Nov:* windows 0, 4 and 8 days old score the
+  same, 8 to 9x.
+- *A model frozen after 21 to 24 Oct* drifts from 11.0x to 5.4x over
+  26 days, with overlapping intervals: inconclusive.
+
+**Reading:** no steady decay at one to two weeks, and one break around
+2 Nov that is not explained.
+
+**Recommendation for v2:** retrain when monitoring detects a change, with a
+backstop of at most 14 days. A fixed weekly cadence is not supported.
