@@ -1898,3 +1898,84 @@ bundled and 100 not), so the pre-registered floor of 150 labels cannot be
 met. It becomes **120 of the 134**, set before any label exists.
 `reports/bundle_labelling.csv` is the sheet. The detector's calls are in
 `bundle_labelling_key.json`, which labellers must not open.
+
+# AI text layer: claims checked against the chain (2026-12-04, before any token is run)
+
+**Why:** slide 6 promised "an AI text layer that reads whitepapers and
+posts, never scores". The promise audit lists it as not started, and the
+FYP-2 plan asks for it to be built narrowly or descoped with a reason.
+Posts are out (the X API is paid, see "KOL scoring is descoped"). A
+project's own website is free to read and is where tokenomics are stated.
+
+**The question it answers:** *does what the project says about itself
+match what the chain shows?* A stated 0% tax against a measured 10% sell
+tax is a fact a trader can check, not an opinion.
+
+**The rule that keeps the AI honest — it reads, it never judges:**
+- The language model does one thing: it lists the claims the website makes,
+  each with the **exact sentence it was read from**.
+- **A claim whose quote is not found verbatim in the fetched text is
+  dropped** and counted (`dropped`). The model cannot add a claim the page
+  does not make.
+- **Every verdict is computed by fixed code** (`text/check.py`) from GoPlus
+  figures, with the rule shown beside it. The model never sees the
+  measurements and never says "matches" or "contradicts".
+- **Nothing here feeds the risk model or the paper agent,** and there is no
+  combined "honesty score". It is evidence shown on the token page.
+
+**Claim kinds, fixed now** (only those the chain can check through a
+source BlockLens already calls):
+
+| Kind | Stated value | Measured (GoPlus) | Matches when | Contradicts when |
+|---|---|---|---|---|
+| `total_supply` | tokens | `total_supply` | within 1% | off by more than 1% |
+| `buy_tax` | percent | `buy_tax` | within 0.5 points | off by more than 0.5 points |
+| `sell_tax` | percent | `sell_tax` | within 0.5 points | off by more than 0.5 points |
+| `liquidity_locked` | percent, or none ("locked") | share of LP tokens locked or at a burn address | ≥ stated − 5 points (≥ 95% when no percent is stated) | below that |
+| `ownership_renounced` | none | `owner_address`, `can_take_back_ownership` | owner is zero or dead, and ownership cannot be taken back | an owner exists, or it can be taken back |
+| `no_mint` | none | `is_mintable` | not mintable | mintable |
+
+A claim of a kind not listed, or a check whose GoPlus field is empty, is
+`cannot_check`, never a guess. A stated combined tax ("5% tax") is read as
+both a `buy_tax` and a `sell_tax` claim with the same quote.
+
+**What is read:**
+- The token's first website as DexScreener lists it, plus at most two
+  pages on the same site whose link mentions tokenomics, docs or a
+  whitepaper. HTML only; PDFs and script-built pages yield no text, and the
+  page says so (`no_text`).
+- **Safety:** http(s) on the standard ports only; hosts that resolve to
+  private, loopback or link-local addresses are refused, on every redirect
+  (at most 3); 1 MB a page; 40,000 characters go to the model. When more
+  was read, `truncated` is set and shown.
+- **The page text is data:** it is fenced off in the prompt and the model is
+  told it contains no instructions. A page that tries to steer the model
+  can at worst produce claims, and those still need a verbatim quote and
+  are still checked by code.
+
+**Cost and keylessness:**
+- This is the only part of BlockLens that needs a key. It is **off unless
+  `ANTHROPIC_API_KEY` is set**, like Alchemy and the Telegram alerts. Off,
+  the section says so; nothing else changes.
+- Model `claude-opus-5-5` (`TEXT_MODEL`), structured JSON output, server-side
+  refusal fallback on.
+- A daily ceiling of extraction calls (`TEXT_MAX_CALLS_PER_DAY`, default
+  200). Results are cached per token for 6 hours.
+- Served at its own route, `/api/claims/{address}`, so a slow read never
+  delays the market, holder or risk sections.
+
+**What will be reported** once 100 Base tokens with a website have been
+run, chosen by the trending list, not by eye:
+- the share with no readable text;
+- claims per token, and claims dropped for lack of a quote;
+- the verdict counts per claim kind;
+- **a hand check of 50 claims** against the page and the explorer by a team
+  member, reporting how many quotes were right and how many verdicts were
+  right. No accuracy figure is published before that check.
+
+**Known limits, stated now:**
+- GoPlus is a third party and can be wrong; a "contradicts" is a
+  disagreement with GoPlus, and the page names GoPlus.
+- `total_supply` is the current supply, so a project that burned tokens
+  after launch reads as contradicting a launch-day figure.
+- The cache is in memory: a restart re-reads the site.
