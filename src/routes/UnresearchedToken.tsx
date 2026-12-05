@@ -10,6 +10,7 @@ import { apiGet } from '../lib/api';
 import type { ProjectLiveResponse } from '../data/api';
 import { ProvChip } from '../components/primitives/Bits';
 import { RiskPanel } from '../components/live/RiskPanel';
+import { ClaimsPanel } from '../components/live/ClaimsPanel';
 import { Doubts } from '../components/live/Doubts';
 import { addWatch, fetchWatchlist, recordInvestigation, removeWatch } from '../lib/live/product';
 
@@ -237,6 +238,8 @@ export function UnresearchedToken() {
             )}
           </section>
 
+          <ClaimsPanel address={address} />
+
           <RiskPanel
             risk={v?.risk ?? null}
             unavailable={live.state === 'error' ? live.msg : undefined}
@@ -294,7 +297,8 @@ export function UnresearchedToken() {
       <p className="bl-page__foot meta">
         Market data: DexScreener. Holders, top-10 share and honeypot flag: GoPlus Security. Both
         are third-party readings at the moment of loading and can be wrong; neither is a BlockLens
-        finding. The model risk comes from the BlockLens live feed and is shown only for launches it
+        finding. Project claims are quoted from the token's own website by a language model and checked
+        against GoPlus by fixed rules; the model never decides a verdict. The model risk comes from the BlockLens live feed and is shown only for launches it
         scored at their own minute 5. A full investigation requires this project to be researched.
       </p>
     </div>
