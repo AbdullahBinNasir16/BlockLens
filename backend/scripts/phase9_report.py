@@ -36,6 +36,7 @@ def rows(s) -> list[dict]:
         from live_prediction
         where chain = :c and status = 'scored' and resolved_6h_at is not null
           and scored_at <= launch_ts + interval '6 hours' and {rv.VALID_SQL}
+          order by launch_ts, token_address, pool_key  -- fixed order: the bootstrap is seeded
     """), {"c": rv.CHAIN, **rv.VALID_PARAMS}).all()
     out = []
     for risk, kind, ratio, rc, r6, ts in q:

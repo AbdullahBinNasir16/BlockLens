@@ -1,8 +1,9 @@
 {
- "generated_at": "2026-11-25T08:03:58.116930+00:00",
+ "generated_at": "2026-11-26T15:57:54.588528+00:00",
  "post_hoc": true,
  "family_rule": "(dex = 'uniswap-v4' and reserve_cutoff between 1.49e27 and 1.50e27)",
  "eval_from": "2026-11-16T06:30:00+00:00",
+ "resolved_by": "2026-11-25T08:03:49.836280+00:00",
  "composition": {
   "fitting_set": {
    "family/launchpad": {
@@ -65,8 +66,8 @@
     "brier_constant": 0.2186,
     "brier_v1": 0.1501,
     "brier_minus_constant_ci": [
-     -0.0118,
-     -0.009
+     -0.0117,
+     -0.0091
     ],
     "mean_predicted": 0.0268,
     "observed": 0.2289,
@@ -102,14 +103,14 @@
     "pr_auc": 0.89,
     "pr_auc_launch_type": 0.7393,
     "pr_auc_minus_launch_type_ci": [
-     0.1363,
+     0.136,
      0.1671
     ],
     "brier": 0.2155,
     "brier_constant": 0.2547,
     "brier_minus_constant_ci": [
-     -0.0533,
-     -0.0262
+     -0.0523,
+     -0.0267
     ],
     "reliability": [
      {
@@ -191,7 +192,7 @@
     "brier_constant": 0.7771,
     "brier_v1": 0.4793,
     "brier_minus_constant_ci": [
-     -0.0419,
+     -0.0421,
      -0.035
     ],
     "mean_predicted": 0.0433,
@@ -217,13 +218,13 @@
     "pr_auc_launch_type": 0.8151,
     "pr_auc_minus_launch_type_ci": [
      0.107,
-     0.1647
+     0.1629
     ],
     "brier": 0.6296,
     "brier_constant": 0.2812,
     "brier_minus_constant_ci": [
-     0.3256,
-     0.3684
+     0.326,
+     0.3697
     ],
     "reliability": [
      {

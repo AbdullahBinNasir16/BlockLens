@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T08:03:49.836280+00:00",
+  "generated_at": "2026-11-26T15:57:46.102722+00:00",
   "params": {
     "A": {
       "coef": [
@@ -27,6 +27,7 @@
   },
   "eval_from": "2026-11-16T06:30:00+00:00",
   "eval_from_registered": "2026-11-04T00:00:00+05:00",
+  "resolved_by": "2026-11-25T08:03:49.836280+00:00",
   "evaluation": {
     "resolved": 2333,
     "losses": 534,
@@ -41,8 +42,8 @@
       "brier_constant": 0.2186,
       "brier_v1": 0.1501,
       "brier_minus_constant_ci": [
-        -0.0118,
-        -0.009
+        -0.0117,
+        -0.0091
       ],
       "mean_predicted": 0.0268,
       "observed": 0.2289,
@@ -78,14 +79,14 @@
       "pr_auc": 0.89,
       "pr_auc_launch_type": 0.7393,
       "pr_auc_minus_launch_type_ci": [
-        0.1363,
+        0.136,
         0.1671
       ],
       "brier": 0.2155,
       "brier_constant": 0.2547,
       "brier_minus_constant_ci": [
-        -0.0533,
-        -0.0262
+        -0.0523,
+        -0.0267
       ],
       "reliability": [
         {

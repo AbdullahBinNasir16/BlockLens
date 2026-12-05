@@ -2,8 +2,15 @@
 
     python -m scripts.phase11_shadow fit       # once -> data/models/shadow_v1.json
     python -m scripts.phase11_shadow report    # -> reports/shadow_scores.json
+    python -m scripts.phase11_shadow latest    # -> reports/shadow_scores_latest.json
 
 `fit` refuses to run twice: the parameters are fixed once, by protocol.
+
+`report` regenerates the reported result: only rows resolved by
+`REPORTED_AS_OF`, when it was first run. Without that bound a rerun picks
+up launches resolved since and the numbers move (2,333 launches on 25 Nov;
+3,062 by 26 Nov). `latest` runs the same evaluation on everything resolved
+so far, into a separate file, and is not the reported result.
 """
 from __future__ import annotations
 
@@ -27,16 +34,22 @@ FIT_BEFORE = "2026-11-03T12:00:00+05:00"
 # at 30 s and resolved at 36 min (DECISIONS.md, 2026-11-16).
 EVAL_FROM_REGISTERED = "2026-11-04T00:00:00+05:00"
 EVAL_FROM = rv.FIX_DEPLOYED_AT.isoformat()
+# When `report` was first run (25 Nov). The reported result is the rows
+# resolved by then: 2,333 launches, 534 buyer losses.
+REPORTED_AS_OF = "2026-11-25T08:03:49.836280+00:00"
 
 
-def load(s, where: str, ts: str) -> list[shadow.Row]:
+def load(s, where: str, ts: str, as_of: str | None = None) -> list[shadow.Row]:
+    resolved_by = "and resolved_6h_at <= cast(:a as timestamptz)" if as_of else ""
     q = s.execute(text(f"""
         select risk, launch_type, buyer_loss, reserve_cutoff, reserve_6h
         from live_prediction
         where chain = :c and status = 'scored' and buyer_loss is not null
           and scored_at <= launch_ts + interval '6 hours'
           and launch_ts {where} cast(:ts as timestamptz) and {rv.VALID_SQL}
-    """), {"c": rv.CHAIN, "ts": ts, **rv.VALID_PARAMS}).all()
+          {resolved_by}
+          order by launch_ts, token_address, pool_key  -- fixed order: the bootstrap is seeded
+    """), {"c": rv.CHAIN, "ts": ts, "a": as_of, **rv.VALID_PARAMS}).all()
     out = []
     for risk, kind, y, rc, r6 in q:
         ref = max(float(rc or 0), float(r6 or 0))
@@ -59,14 +72,14 @@ def fit() -> None:
     print(json.dumps(p, indent=2))
 
 
-def report() -> None:
+def report(as_of: str | None = REPORTED_AS_OF, out: Path = REPORT) -> None:
     p = json.loads(PARAMS.read_text(encoding="utf8"))
     with session_factory()() as s:
-        rows = load(s, ">=", EVAL_FROM)
+        rows = load(s, ">=", EVAL_FROM, as_of)
     doc = {"generated_at": datetime.now(timezone.utc).isoformat(), "params": p,
            "eval_from": EVAL_FROM, "eval_from_registered": EVAL_FROM_REGISTERED,
-           "evaluation": shadow.evaluate(p, rows)}
-    REPORT.write_text(json.dumps(doc, indent=2), encoding="utf8")
+           "resolved_by": as_of, "evaluation": shadow.evaluate(p, rows)}
+    out.write_text(json.dumps(doc, indent=2), encoding="utf8")
     e = doc["evaluation"]
     print({k: e[k] for k in ("resolved", "losses", "y_b_positives", "reportable")})
     if e["reportable"]:
@@ -77,4 +90,5 @@ def report() -> None:
 
 
 if __name__ == "__main__":
-    {"fit": fit, "report": report}[sys.argv[1]]()
+    {"fit": fit, "report": report,
+     "latest": lambda: report(None, ROOT / "reports" / "shadow_scores_latest.json")}[sys.argv[1]]()

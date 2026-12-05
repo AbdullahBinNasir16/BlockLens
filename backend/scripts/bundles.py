@@ -51,6 +51,7 @@ def detect() -> None:
             join token_label l on l.token_address = s.token_address and l.chain = s.chain
                                and l.rule_version = :rv
             where s.chain = 'base' and s.alive_at_cutoff and s.excluded_reason is null
+            order by s.token_address, s.pool_key  -- fixed order: the sample draw is seeded
         """), {"rv": RULE_VERSION}).all()
         per_launch = {tok: bd.candidate_recipients(s, ctx, token=tok, pool=pool, created_block=cb)
                       for tok, pool, cb, lt, lab in rows}
@@ -92,7 +93,11 @@ def detect() -> None:
     }
     OUT.write_text(json.dumps(summary, indent=1), encoding="utf8")
 
-    # the blind labelling sample: stratified by the detector's call
+    # the blind labelling sample: stratified by the detector's call. Drawn
+    # once; a rerun must not redraw it over labels or break the blind key.
+    if SHEET.exists() or KEY.exists():
+        print(f"{n} launches; {len(b)} bundled. Labelling sheet kept as drawn: {SHEET}")
+        return
     rng = np.random.default_rng(SEEDS.bundles)
     pick = []
     for group in (b, nb):

@@ -9,7 +9,16 @@ the block-time fix was deployed (16 Nov 06:30 UTC), not on 4 Nov.
   `python -m scripts.phase11_shadow report`.
 - Section 2: `reports/shadow_scores_posthoc.json`, from
   `python -m scripts.phase11_posthoc`.
-- Both were run on 25 Nov, back to back, on the same rows.
+- Both were first run on 25 Nov, back to back, on the same rows.
+- **Regenerated 26 Nov.** Both scripts now take only rows resolved by
+  25 Nov 08:03:49 UTC, when the result was first run. The set is the same
+  2,333 launches; without that bound a rerun had grown to 3,062.
+  The rows are also now read in a fixed order. Before, the seeded bootstrap
+  depended on the order the database returned rows in, which changes as
+  rows are updated.
+  Point estimates are unchanged. Some interval ends moved in the fourth
+  decimal place, none changed sign, and the values below are the
+  regenerated ones.
 
 **The two scores** are both computed from v1's `risk` and `launch_type`.
 Neither is shown in the product.
@@ -33,7 +42,7 @@ the difference below zero.
 |---|---|
 | Brier, score A | 0.2083 |
 | Brier, constant at 0.0236 | 0.2186 |
-| A minus constant, 95% interval | −0.0118 to −0.0090 |
+| A minus constant, 95% interval | −0.0117 to −0.0091 |
 | **Criterion** | **Pass** |
 
 Also reported:
@@ -109,7 +118,7 @@ on: 27 launches from before 3 Nov resolved after the fit on 3 Nov.
 | A minus constant, 95% interval | −0.012 to −0.009 | −0.042 to −0.035 | −0.0012 to +0.0002 |
 | v1 PR-AUC for buyer loss | 0.610 | 0.949 | 0.099 (base 0.021) |
 | B: PR-AUC / launch type | 0.890 / 0.739 | 0.949 / 0.815 | 0.911 / 0.878 |
-| B minus launch type, 95% interval | +0.136 to +0.167 | +0.107 to +0.165 | +0.016 to +0.053 |
+| B minus launch type, 95% interval | +0.136 to +0.167 | +0.107 to +0.163 | +0.016 to +0.053 |
 | B: Brier / constant | 0.216 / 0.255 | 0.630 / 0.281 | 0.069 / 0.245 |
 
 Facts from this table:
@@ -136,7 +145,7 @@ Facts from this table:
 - The evaluation covers about four days of launches, 16–20 Nov.
   Resolution runs behind; the backlog is in `honest_results.md` item 7.
 - The 6-hour buyer-loss label does not count pulls (`honest_results.md`
-  item 10). Score B exists for that reason.
+  item 11). Score B exists for that reason.
 
 > **[Ours to write]** What the pre-registered pass means, given section 2.
 > Whether A is the calibration slide 8 asked for. Whether either score

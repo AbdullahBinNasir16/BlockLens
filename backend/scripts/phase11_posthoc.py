@@ -26,21 +26,24 @@ from sqlalchemy import text
 from blocklens.live import resolver as rv
 from blocklens.live import shadow
 from blocklens.store.db import session_factory
-from scripts.phase11_shadow import EVAL_FROM, FIT_BEFORE, PARAMS
+from scripts.phase11_shadow import EVAL_FROM, FIT_BEFORE, PARAMS, REPORTED_AS_OF
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "shadow_scores_posthoc.json"
 FAMILY_SQL = "(dex = 'uniswap-v4' and reserve_cutoff between 1.49e27 and 1.50e27)"
 
 
-def load(s, where: str, ts: str) -> list[tuple[shadow.Row, bool, str]]:
+def load(s, where: str, ts: str, as_of: str = REPORTED_AS_OF) -> list[tuple[shadow.Row, bool, str]]:
+    """Rows resolved by `as_of`: the same rows as the reported result."""
     q = s.execute(text(f"""
         select risk, launch_type, buyer_loss, reserve_cutoff, reserve_6h, coalesce({FAMILY_SQL}, false)
         from live_prediction
         where chain = :c and status = 'scored' and buyer_loss is not null
           and scored_at <= launch_ts + interval '6 hours'
           and launch_ts {where} cast(:ts as timestamptz) and {rv.VALID_SQL}
-    """), {"c": rv.CHAIN, "ts": ts, **rv.VALID_PARAMS}).all()
+          and resolved_6h_at <= cast(:a as timestamptz)
+          order by launch_ts, token_address, pool_key  -- fixed order: the bootstrap is seeded
+    """), {"c": rv.CHAIN, "ts": ts, "a": as_of, **rv.VALID_PARAMS}).all()
     out = []
     for risk, kind, y, rc, r6, fam in q:
         ref = max(float(rc or 0), float(r6 or 0))
@@ -83,7 +86,7 @@ def main() -> None:
         e["v1_mean_risk"] = round(float(np.mean([r.risk for r in rs])), 4) if rs else None
         res[name] = e
     doc = {"generated_at": datetime.now(timezone.utc).isoformat(), "post_hoc": True,
-           "family_rule": FAMILY_SQL, "eval_from": EVAL_FROM,
+           "family_rule": FAMILY_SQL, "eval_from": EVAL_FROM, "resolved_by": REPORTED_AS_OF,
            "composition": {"fitting_set": describe(fit_rows), "evaluation_set": describe(ev)},
            "by_part": res}
     OUT.write_text(json.dumps(doc, indent=1), encoding="utf8")

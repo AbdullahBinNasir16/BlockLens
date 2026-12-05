@@ -240,6 +240,7 @@ def paper_agent(s: Session) -> dict:
         from live_prediction
         where chain = :c and status = 'scored' and resolved_6h_at is not null
           and scored_at <= launch_ts + interval '6 hours' and {VALID_SQL}
+          order by launch_ts, token_address, pool_key  -- fixed order: the bootstrap is seeded
     """), {"c": CHAIN, **VALID_PARAMS}).all()
     out: dict = {"protocol": "DECISIONS.md, Phase 9 (pre-registered 2026-10-19)",
                  "floor": AGENT_FLOOR, "cap": RETURN_CAP, "policies": {}}
