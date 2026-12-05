@@ -2072,3 +2072,112 @@ Full report: `backend/reports/coverage.md`.
 
 **Verdict:** the missingness is about timing, not outcome. The live record
 holds as a dataset. Live metrics are stated as conditional on being scored.
+
+# Phase 12b, Part B: the datasets and how each is used (2026-12-05)
+
+Card: `backend/reports/dataset_card_live.md`. The Phase 4 research card is
+unchanged, in `dataset_card.md`.
+
+## 1. The live record is the main dataset from now on
+
+As of 5 Dec 23:54 PKT, the labelled set is 14,326 resolved, valid and
+timely launches, from 19 Oct to 24 Nov:
+- 1,805 buyer losses;
+- 12,693 launches and 308 losses (2.43%) without the scam template.
+
+## 2. The research set is historical validation only
+
+Its 593 tokens (29.7% positive, case-control style, January to July) are
+not concatenated with live data. The two differ in prevalence, sampling
+design and period, so a mixed training set would match neither.
+
+**Considered and not proposed:** prior correction (King and Zeng 2001)
+could reweight the research positives to the live base rate. But it fixes
+only the prevalence, not the sampling design or the period. The research
+set predates the 2 Nov break, and the live set is 24 times larger.
+
+## 3. Recovered launches are training only
+
+They are missed launches, scored after the fact:
+- They live in their own table, `recovered_launch` (migration
+  `c8d9e0f1a2b3`), with `is_recovered` constrained true. Every forward
+  evaluation reads `live_prediction`, so none can include a recovered row
+  by accident.
+- Labels carry `label_source`: either `pool_price_proxy` or
+  `resolver_exact`.
+- **Rules:**
+  1. Test sets always use exact labels.
+  2. Recovered rows enter training only if a with-and-without comparison
+     on the same exactly labelled window shows they help.
+  3. A random subset is exact-resolved, so the noise of the proxy is
+     measured on recovered rows.
+- **The sample is drawn by hour,** because the training pool has 6.4% of
+  launches from 00:00 to 06:00 PKT against about 29.5% of the scoreable
+  population. It also includes the 2 to 5 Dec outage.
+- **2 to 5 Dec rows** can train only a model whose test window comes after
+  them.
+
+## 4. Growth is limited by resolution
+
+- The resolver handled 760 to 2,200 launches a week in recent weeks; the
+  scorer adds 3,500 to 4,300.
+- **Projection for late January:**
+  - about 28,000 labelled launches as now;
+  - about 75,000 with an always-on host and a resolver about four times
+    faster.
+
+# Phase 12b, Part C: gate for the full-dataset model, pre-registered (2026-12-05 18:56 UTC)
+
+Written before any Phase 12b model is fitted. Nothing below changes after a
+result is seen. The new model is named **`buyer-loss-live-1`**.
+`buyer-loss-v1` keeps serving, and any swap is a separate decision.
+
+**Boundary:** 20 Nov 2026 10:00 PKT (05:00 UTC). It sits inside an unbroken
+run of the scorer (08:01 to 13:56 PKT), not inside or at the edge of an
+outage.
+
+**Test window, fixed:**
+- Live launches that are valid (`resolver.VALID_SQL`), timely and scored.
+- Launched from the boundary to 24 Nov 2026 12:00 PKT.
+- Resolved by 5 Dec 2026 18:56 UTC, with **exact labels only**
+  (`live_prediction.buyer_loss`).
+- **Primary:** that window without the Phase 11 scam template
+  (`phase11_posthoc.FAMILY_SQL`).
+- **Secondary, reported but not gated:** the full window.
+- Recovered rows are never in the test window.
+
+**Metric:** lift, i.e. PR-AUC over the primary window's own base rate.
+- The window is fixed, so lift and PR-AUC rank models identically.
+- Lift is the reported unit.
+
+**Primary model, the one the gate judges:**
+- `phase5_model.boosting()` on v1's exact 23 features, as logged at
+  minute 5.
+- Fitted on every valid, timely, resolved live launch before the boundary,
+  template included.
+- Unweighted, with exact labels only.
+
+**Gate:**
+- the primary model's lift on the primary window is at least **+2.0** above
+  frozen v1's lift on the same launches;
+- and the paired bootstrap 95% interval of the PR-AUC difference is above
+  zero (2,000 resamples, seed `SEEDS.phase12`, rows in a fixed order).
+
+**Reported beside it, not gated, each against the same window:**
+- **Post-break:** trained only on launches from 2 Nov 00:00 UTC on.
+- **Class weights:** balanced weights.
+- **Recovered rows added**, but only those launched before the boundary.
+  They are kept only if their PR-AUC gain over the primary model is
+  positive with its paired interval above zero. Otherwise they are
+  reported and dropped.
+- **Train and test hour distributions,** printed side by side.
+
+**Calibration (C4):**
+- Fit on the training set without its last 72 hours.
+- Choose between Platt and isotonic scaling on those 72 hours.
+- Report the reliability curve and Brier score on the test window, before
+  and after.
+
+**Leak audit:** a primary-window lift above 30×, or a gain over frozen v1
+above 20×, is treated as a leak until the as-of logic is checked, before it
+is reported.

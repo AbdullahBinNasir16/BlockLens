@@ -36,6 +36,7 @@ class Seeds:
     chain_spotcheck: int = 20261125    # raw-chain reproduction spot check (REPRODUCE.md, Tier B)
     phase12: int = 20261205            # Phase 12 gate bootstrap (pre-registered 2026-12-05)
     coverage_sample: int = 20261206    # Phase 12b A1: scored-vs-missed replay sample
+    recover_sample: int = 20261207     # Phase 12b: hour-stratified recovery of missed launches
 
 
 SEEDS = Seeds()

@@ -25,7 +25,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
-    BigInteger, Boolean, DateTime, Float, Enum, Index, Integer, Numeric, String, Text, text,
+    BigInteger, Boolean, CheckConstraint, DateTime, Float, Enum, Index, Integer, Numeric, String, Text, text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import JSONB
@@ -451,6 +451,48 @@ class Investigation(Base):
     chain: Mapped[str] = mapped_column(String(16), nullable=False)
     outcome: Mapped[str] = mapped_column(String(24), nullable=False)
     opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class RecoveredLaunch(Base):
+    """Phase 12b: a launch the live feed missed during an outage, scored
+    after the fact from its immutable first five minutes. **Training only.**
+
+    A separate table so no forward evaluation (all of which read
+    `live_prediction`) can include one by accident; `is_recovered` is
+    constrained true. Labels carry their source: `pool_price_proxy` (pool
+    price at hour 6 / minute 5 <= 0.5; agrees with the resolver on 97.3%,
+    undercounts losses) or `resolver_exact`. Migration `c8d9e0f1a2b3`.
+    """
+    __tablename__ = "recovered_launch"
+    __table_args__ = (
+        Index("ix_recovered_launch_launch", "chain", "launch_ts"),
+        CheckConstraint("is_recovered", name="ck_recovered_launch_is_recovered"),
+        CheckConstraint("label_source is null or label_source in ('pool_price_proxy', 'resolver_exact')",
+                        name="ck_recovered_launch_label_source"),
+    )
+    token_address: Mapped[str] = mapped_column(String(66), primary_key=True)
+    chain: Mapped[str] = mapped_column(String(16), primary_key=True)
+    pool_key: Mapped[str] = mapped_column(String(66), nullable=False)
+    dex: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_block: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    launch_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    as_of_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    sample_stratum: Mapped[str] = mapped_column(String(32), nullable=False)
+    is_recovered: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    launch_type: Mapped[str | None] = mapped_column(String(16))
+    swaps_by_cutoff: Mapped[int | None] = mapped_column(Integer)
+    features: Mapped[dict | None] = mapped_column(JSONB)
+    reserve_cutoff: Mapped[float | None] = mapped_column(Numeric)
+    reserve_6h: Mapped[float | None] = mapped_column(Numeric)
+    label_source: Mapped[str | None] = mapped_column(String(24))
+    price_ratio_proxy: Mapped[float | None] = mapped_column(Float)
+    buyer_loss_proxy: Mapped[bool | None] = mapped_column(Boolean)
+    price_ratio_exact: Mapped[float | None] = mapped_column(Float)
+    buyer_loss_exact: Mapped[bool | None] = mapped_column(Boolean)
+    exact_resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    notes: Mapped[str | None] = mapped_column(Text)
+    recovered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
 class LivePrediction(Base):
