@@ -23,6 +23,6 @@ jobs:
           args: -pdf -interaction=nonstopmode -halt-on-error
       - uses: actions/upload-artifact@v4
         with:
-          name: BlockLens-FYP1-mid-report-${{ github.sha }}
+          name: BlockLens-FYP1-final-report-${{ github.sha }}
           path: report/main.pdf
           retention-days: 30

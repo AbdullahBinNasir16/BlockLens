@@ -44,7 +44,7 @@ Each tool is described by what it reads and how it decides, from its public docu
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{0.4\textwidth}cccccccc}
+\begin{tabular}{L{0.4\textwidth}cccccccc}
 \toprule
 Feature & \rotatebox{90}{GoPlus} & \rotatebox{90}{Token Sniffer} & \rotatebox{90}{DexScreener} & \rotatebox{90}{GeckoTerminal} & \rotatebox{90}{Bubblemaps} & \rotatebox{90}{Nansen / Arkham} & \rotatebox{90}{Academic} & \rotatebox{90}{\textbf{BlockLens}}\\
 \midrule
@@ -94,7 +94,7 @@ What this project adds, each with the artefact that proves it:
   \item \textbf{Chain-event discovery and a lookahead-proof ingestion store}, resumable, budgeted, idempotent: 159 complete windows at 44 calls each, re-ingest byte-identical. \code{blocklens/ingest}, \code{store/write.py}, \code{test_write_gate.py}.
   \item \textbf{An explicit, swept outcome label} with a method for Uniswap V4's singleton (token-side reserve, verified to the wei). \code{label/rules.py}, \code{reports/label_sensitivity.md}.
   \item \textbf{A leakage and censoring audit} that withdrew the project's own first model, and a sampling design (random cohort, case-control strata, operator families) that fixed it. \code{reports/leakage_audit.md}, \code{reports/sampling_design.md}.
-  \item \textbf{Two validated launch-time signals} on 1,066 launches: launch type (109/113 vs 0/74) and buyer-loss risk (PR-AUC 0.83 vs 0.37; 0.76 vs 0.33 out of time). \code{reports/model_card_v2.md}, \code{model_card_phase6.md}.
+  \item \textbf{Two validated launch-time signals} on 1,066 launches: launch type (109/113 vs 0/74) and buyer-loss risk (PR-AUC 0.83 vs 0.37; 0.80 vs 0.33 out of time). \code{reports/model_card_v2.md}, \code{model_card_phase6.md}.
   \item \textbf{A negative result on wallet-graph features}, tested at full power at token and wallet level, reported rather than hidden. \code{model_card_v2.md} Part D.
   \item \textbf{A live scorer and API} that judges every new Base pool within a minute of its five-minute mark and serves every score with its validation record. \code{live/scorer.py}, \code{api/app.py}.
   \item \textbf{Exact score explanations} by tree SHAP on the frozen model, asserted additive by test. \code{live/explain.py}, \code{test_explain.py}.
@@ -116,7 +116,7 @@ What this project adds, each with the artefact that proves it:
 \label{sec:findings}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.40\textwidth}p{0.47\textwidth}}
+\begin{tabular}{L{0.40\textwidth}L{0.47\textwidth}}
 \toprule
 Finding (measured) & Decision it drove\\
 \midrule
@@ -129,7 +129,7 @@ V4 singleton holds every quote reserve & Reserve criteria read the token side; v
 Launch type: 109/113 vs 0/74 & Launch type is a first-class signal, shown at minute 0\\
 Graph features add +0.0003 at token level, AUC 0.52 at wallet level & Graph module kept as a documented negative result, not a product feature\\
 FAILED splits 93\% decay / 4\% extraction & Buyer loss (price ratio at hour 6) is the product's second target\\
-Buyer-loss PR-AUC 0.83 vs 0.37; 0.76 vs 0.33 out of time & Judged good enough to ship with its validation beside it\\
+Buyer-loss PR-AUC 0.83 vs 0.37; 0.80 vs 0.33 out of time & Judged good enough to ship with its validation beside it\\
 Self-deployed share shifted 4--11\% $\to$ 63--69\% & Model Health page tracks the drift; calibration reported before and after\\
 Paper agent +49\% vs $-33\%$; LAUNCHPAD policy indistinguishable & The page states the edge is the launch-type filter\\
 \bottomrule

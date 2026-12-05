@@ -3,7 +3,7 @@
 \section{Where the project lives}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.2\textwidth}p{0.72\textwidth}}
+\begin{tabular}{L{0.2\textwidth}L{0.72\textwidth}}
 \toprule
 What & Where\\
 \midrule
@@ -19,7 +19,7 @@ Report source & \code{report/} in the repository, compiled by the \emph{Report} 
 \section{Pull requests}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.05\textwidth}p{0.47\textwidth}p{0.18\textwidth}p{0.18\textwidth}}
+\begin{tabular}{L{0.05\textwidth}L{0.47\textwidth}L{0.18\textwidth}L{0.18\textwidth}}
 \toprule
 \# & Title & Base & CI\\
 \midrule
@@ -27,9 +27,24 @@ Report source & \code{report/} in the repository, compiled by the \emph{Report} 
 2 & Phase 10 backend: score explanations, alerts, paper book, health, product state & \#1 & Frontend pass; Backend pass\\
 3 & Product rework: anatomy, push, paper book, model health, persistence; cuts per scope & \#2 & Frontend pass; Backend pass\\
 4 & CI hardening: end-to-end tests, audits, coverage floors, staging tag, image scan & \#3 & Frontend, Backend, End to end pass; Audit failed on Starlette 0.48, fixed by upgrade\\
+5 & FYP-1 mid report (LaTeX, compiled by CI) and scope update & \code{develop} & merged 22 Oct\\
+6 & Scoring guard for undecodable trades, health reason fix, hosting blueprints & \code{develop} & merged 22 Oct\\
+7 & Forward test result: passes its pre-registered floor, with caveats & \code{develop} & merged 15 Nov\\
+8 & Report: use Muhammad Abbas Raza's full name throughout & \code{develop} & merged 15 Nov\\
+9 & Phase 11: pre-registered shadow scores (calibrated and pull-aware) & \#7 & merged 15 Nov\\
+10 & Report: forward result and its limits & \code{develop} & merged 15 Nov\\
+11 & Phase 7: serving layer and the honest demo & \code{develop} & merged 14 Nov\\
+13 & Fix: Base moved to 0.2\,s blocks; durations in time; post-switch exclusion & \code{develop} & merged 16 Nov\\
+14 & Old-token guard, time-based research windows & \code{develop} & merged 16 Nov\\
+15 & Plausibility checks, honest landing coverage, named screener tokens & \code{develop} & merged 17 Nov\\
+16 & Resolve outcomes on their own thread; scoring back to minute 5 & \code{develop} & merged 21 Nov\\
+17 & Phase 8: FYP-1 evidence pack & \code{develop} & merged 21 Nov\\
+18 & Bundle detector (pre-registered) and a blind labelling sheet & \code{develop} & merged 21 Nov\\
+20 & AI text layer: website claims checked against the chain & \code{develop} & open; all checks pass except the dependency audit, which \#21 fixes\\
+21 & React Router 6 $\to$ 7.18.7 to clear the npm audit & \code{develop} & open; all checks pass\\
 \bottomrule
 \end{tabular}
-\caption{Pull requests at the time of writing.}
+\caption{Pull requests on 5 December 2026. \#12 was not used; \#19 duplicated \#20 against \codex{main}.}
 \end{table}
 \section{Branch model}
 \begin{lstlisting}
@@ -38,12 +53,13 @@ develop   <- squash-merged feature pull requests; CD publishes :develop (staging
 feature/* <- one piece of work each; CI on every push and pull request
 \end{lstlisting}
 \section{Screenshots}
-\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/portfolio.png}\caption{Paper Agent page (empty state on a fresh store; the live deployment showed 3,763 agent trades on 3 November 2026).}\end{figure}
+Retaken on 5 December 2026 from the running Docker stack (Chapter~\ref{ch:iter3}, setup manual), which started from an empty store on 4 December; the Paper Agent and Model Health pages wait for outcomes six hours after each launch.
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/portfolio.png}\caption{Paper Agent page. The forward record of the original deployment held 4,668 agent trades on 21 November 2026.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/model.png}\caption{Model Health page.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/new.png}\caption{New Investigation: any Base address; the three case studies offered as such.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/watchlist.png}\caption{Watchlist held by the API.}\end{figure}
 \section{Workflow runs}
-The latest run of each workflow per branch, from \codex{gh run list} on 22 October 2026. Every run is reachable at \code{github.com/AbdullahBinNasir16/BlockLens/actions/runs/<id>}.
+Selected runs, from \codex{gh run list}. Every run is reachable at \code{github.com/AbdullahBinNasir16/BlockLens/actions/runs/<id>}. At the mid evaluation (22 October 2026):
 \begin{table}[H]
 \centering\small
 \begin{tabular}{llllr}
@@ -58,5 +74,23 @@ When (UTC) & Workflow & Branch & Result & Run id\\
 2026-10-22 13:19 & CI & \code{feature/ci-cd-pipeline} & success & 39785882889\\
 \bottomrule
 \end{tabular}
-\caption{Workflow runs. The CI workflow on the hardening branch had failed once on the dependency audit (Starlette 0.48) and passed after the upgrade.}
+\caption{Workflow runs at the mid evaluation. The CI workflow on the hardening branch had failed once on the dependency audit (Starlette 0.48) and passed after the upgrade.}
+\end{table}
+
+For Iteration 3:
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llL{0.42\textwidth}r}
+\toprule
+When (UTC) & Workflow & Branch and result & Run id\\
+\midrule
+2026-11-21 11:29 & CD & \code{develop}, merge of \#18: success & 44899319930\\
+2026-11-21 10:27 & CD & \code{develop}, merge of \#17: success & 44894459387\\
+2026-11-21 08:59 & CD & \code{develop}, merge of \#16: success & 44887392037\\
+2026-12-04 16:16 & Report & \code{feature/ai-text-layer}: success & 47374094490\\
+2026-12-04 16:16 & CI & \code{feature/ai-text-layer}: backend 246 passed, end to end 13 passed, clean machine passed; dependency audit failed (React Router 6) & 47373909899\\
+2026-12-04 16:27 & CI & \code{fix/react-router-v7}: every job passed, including the audit & 47376134082\\
+\bottomrule
+\end{tabular}
+\caption{Workflow runs in Iteration 3.}
 \end{table}

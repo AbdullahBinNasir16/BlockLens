@@ -3,6 +3,8 @@
 % chapters, which is right for binding and wrong for a PDF. No content
 % is affected.
 \PassOptionsToClass{openany}{book}
+% \code{} is a url command: keep its spaces, and allow line breaks at them
+\PassOptionsToPackage{obeyspaces,spaces}{url}
 \documentclass{fast-nuces-bs}
 
 \usepackage{mathptmx}% Times Roman font
@@ -31,20 +33,23 @@
 \setlist{nosep}
 \setlength{\emergencystretch}{2em}
 \setlength{\tabcolsep}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % table text left-aligned, not stretched
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\raggedbottom % no stretched gaps above figures that move to the next page
 
 % Information about the project
 % -----------------------------------------------------------------------------
 \department{FAST School of Computing}
 \faculty{Computer Science}
 \degreeyear{2026}
-\degreemonth{October}
+\degreemonth{December}
 \degreename{Computer Science}
 \campuscity{Islamabad}
-\authorone{Shahmir Khan Lughmani}{i220556}
-\authortwo{Muhammad Abbas Raza}{i230803}
-\authorthree{Abdullah Bin Nasir}{i230733}
-\supervisor{Ms. Noshina Tariq}
+\authorone{Shahmir Khan Lughmani}{i22-0556}
+\authortwo{Muhammad Abbas Raza}{i23-0733}
+\authorthree{Abdullah Bin Nasir}{i23-0803}
+\supervisor{Dr. Noshina Tariq}
+\cosupervisor{Mr. Imran Khan}
 \sessionduration{2023-2027}
 \deanname{Dr. Dean Computing}
 \directorname{Dr. Director of the Campus}
@@ -73,13 +78,15 @@
 \input{chapters/chapter4_requirements}
 \input{chapters/chapter5_design}
 \input{chapters/chapter6_iteration1}
+\input{chapters/chapter7_iteration3}
 \input{chapters/chapter8_testing}
 \input{chapters/chapter9_development_evidence}
 \input{chapters/chapter10_fyp2_plan}
 \input{chapters/conclusion}
 
 \appendix
-\input{chapters/appendix_action_register}
+\input{chapters/appendix_form10}
+\input{chapters/appendix_form13}
 \input{chapters/appendix_requirements}
 \input{chapters/appendix_test_cases}
 \input{chapters/appendix_repository}

@@ -21,11 +21,12 @@ A trader opens BlockLens and sees every launch on Base judged within minutes of 
 \section{Project Objectives}
 \begin{enumerate}[label=\textbf{O\arabic*}]
   \item Build an ingestion and labelling pipeline for Base on free, keyless sources, capable of a random cohort of at least 450 alive launches with outcome labels at 90 days. \emph{Achieved: 458 random-cohort tokens, 1,066 alive tokens in total.}
-  \item Train and validate at least one launch-time signal that beats a pre-registered rule checker on a held-out, out-of-time set. \emph{Achieved: launch type, and buyer-loss PR-AUC 0.83 vs 0.37 in period, 0.76 vs 0.33 out of time.}
+  \item Train and validate at least one launch-time signal that beats a pre-registered rule checker on a held-out, out-of-time set. \emph{Achieved: launch type, and buyer-loss PR-AUC 0.83 vs 0.37 in period, 0.80 vs 0.33 out of time.}
   \item Score every new Base launch live, within one minute of its five-minute mark, and serve it through an API with its validation record. \emph{Achieved; median scoring delay is reported on the Model Health page.}
   \item Keep a pre-registered forward record and report nothing below a floor of 200 resolved predictions with 20 losses. \emph{Floor passed: 8,259 resolved, 191 losses as of 3 November 2026.}
   \item Explain every score exactly, as additive per-feature terms that sum to the model's own output. \emph{Achieved, asserted by a unit test to 1e-3.}
-  \item Deliver both halves through a CI/CD pipeline with automated unit, API and end-to-end tests, protected branches and published artefacts. \emph{Achieved: 161 backend, 33 frontend and 7 end-to-end tests; images on GHCR.}
+  \item Deliver both halves through a CI/CD pipeline with automated unit, API and end-to-end tests, protected branches and published artefacts. \emph{Achieved: 246 backend, 44 frontend and 13 end-to-end tests and a clean-machine install job on every pull request (5 December 2026); images on GHCR.}
+  \item Read what a project says about itself without letting a language model judge it: extract checkable claims with verbatim quotes and check each against the chain by a fixed rule. \emph{Built in Iteration 3 (pull request \#20), off unless a key is set; its first run on real tokens is pre-registered for FYP-2.}
 \end{enumerate}
 
 \section{Project Scope}
@@ -42,14 +43,16 @@ The agreed scope is recorded in the repository as \code{docs/FYP1_SCOPE.md} and 
   \item M6 Token page for any Base contract: live market and security data merged with the BlockLens signal; watchlist and history; model health.
 \end{itemize}
 
-\textbf{In scope, FYP-2.} M7 one investigation flow; M8 richer persistence; M9 an early-buyer wallet screener over stored transfers, replacing the generated corpus; M10 a model retrained on the forward record; M11 hosting.
+\textbf{Delivered early, in FYP-1 Iteration 3.} M7 one investigation flow (any Base address resolves to the live token page); M8 a watchlist and history held by the API; M9 the wallet screener on 70,480 real wallets from 771 labelled launches, replacing the generated corpus whenever the API is up; and M12, the AI text layer of the proposal, in narrow form (Chapter~\ref{ch:iter3}).
+
+\textbf{In scope, FYP-2.} M10 a model retrained on the forward record; M11 hosting; M13 bundle detection validated against blind labels; agent v2 with sizing, slippage, drawdown and risk limits; the accessibility audit; and the text layer's first run on real tokens (Chapter~\ref{ch:plan}).
 
 \textbf{Out of scope, and why.} KOL scoring is descoped. The X API has no free tier and charges per post read (about \$0.005 at its published price), and there is no keyless substitute. The cost was never measured on a paid call; at the measured rate of about 700 scored launches a day and an assumed 20 post reads per launch it would be about \$70 a day (\$2,100 a month) before any promoter's history is read, which the module's contribution did not justify. This removes the KOL directory, the KOL and social sections of the intelligence profile, and any social input to the model. The social signal is not replaced: the product's two signals are on-chain only (\code{SCOPE.md}). A simulated portfolio was removed because invented trades beside a real record invite the question ``which of these is real''. Hand-authored wallet, narrative and social sections of the three case-study profiles were removed for the same reason. Chains other than Base are unmeasured. Accounts and multi-user state are deferred: the product is single-user by design at this stage.
 
 \section{Project Modules}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.05\textwidth}p{0.3\textwidth}p{0.52\textwidth}}
+\begin{tabular}{L{0.05\textwidth}L{0.3\textwidth}L{0.52\textwidth}}
 \toprule
 \# & Module & Responsibility\\
 \midrule
@@ -58,7 +61,9 @@ M2 & Signals & Case-control sampling with operator families; 23 token-level feat
 M3 & Live scoring and API & A scorer loop that discovers, waits for minute 5, backfills, scores, explains (tree SHAP) and alerts; FastAPI endpoints for the feed, token lookup, explanations, stream and health.\\
 M4 & Forward record and paper agent & Append-only prediction log; outcomes resolved at hour 6 and days 1/7/30/90; pre-registered metrics and floors; four trading policies computed from the same rows.\\
 M5 & Delivery & CI (typecheck, unit, API, audit, end-to-end), CD (GHCR images, release, scan, deploy hook), Dockerfiles, compose, branch protection, PR template.\\
-M6 & Product surfaces & Fresh Launches, token page, Paper Agent, Model Health, Trending, Watchlist, History, three labelled case studies, a Sample-labelled wallet screener.\\
+M6 & Product surfaces & Fresh Launches, token page, Paper Agent, Model Health, Trending, Watchlist, History, three labelled case studies; since Iteration 3 a serving layer with per-section provenance, plausibility checks and the screener on real wallets.\\
+M12 & AI text layer (Iteration 3) & Read a token's website safely, extract checkable claims with verbatim quotes through an LLM, drop any claim not on the page, and check each against the chain by a fixed rule.\\
+M13 & Bundle detection (Iteration 3) & Detect launches whose first five minutes contain a transaction that buys and spreads the token to several wallets; validate against blind hand labels.\\
 \bottomrule
 \end{tabular}
 \caption{Project modules and their responsibilities.}

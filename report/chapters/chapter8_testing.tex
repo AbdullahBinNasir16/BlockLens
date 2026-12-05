@@ -7,14 +7,16 @@ Three layers, each with a rule that makes a passing test mean something. \textbf
 \section{Test Levels and Techniques}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.14\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\begin{tabular}{L{0.14\textwidth}L{0.36\textwidth}L{0.34\textwidth}}
 \toprule
 Level & Technique & Where\\
 \midrule
-Unit (backend) & recorded fixtures via \code{httpx.MockTransport}; property-style checks (additivity, idempotency, determinism) & \code{backend/tests/}, 158 functions\\
-Unit (frontend) & pure functions with fixed inputs; the README's acceptance query as a test & \code{src/**/*.test.ts}, 33 cases\\
+Unit (backend) & recorded fixtures via \code{httpx.MockTransport}; property-style checks (additivity, idempotency, determinism) & \code{backend/tests/}, 219 functions (246 cases)\\
+Unit (frontend) & pure functions with fixed inputs; the README's acceptance query as a test & \code{src/**/*.test.ts}, 44 cases\\
 API & FastAPI \code{TestClient} with a rolled-back session injected by dependency override & \code{test_api.py}, \code{test_product_api.py}\\
-End to end & Playwright, Chromium, real API & \code{e2e/smoke.spec.ts}, 7 cases\\
+End to end & Playwright, Chromium, production build, real API & \code{e2e/smoke.spec.ts}, \code{e2e/fallback.spec.ts}, 13 cases\\
+Contract & the API contract regenerated and compared on both sides & \code{test_serving.py}, \code{npm run contract -- --check}\\
+Installation & \code{docker compose up --build} on a fresh runner, then the health check & CI job ``Clean machine''\\
 Static & TypeScript strict mode, \code{noUnusedLocals}; \code{DeprecationWarning} as error in pytest & CI\\
 Security & \code{npm audit}, \code{pip-audit}, Trivy on images & CI, CD\\
 Data integrity & SQL checks on the stored rows: 0 transfers after \code{as_of_ts}, 0 before creation, byte-identical re-ingest & Phase 1 acceptance\\
@@ -28,7 +30,7 @@ Validation & held-out random cohort, out-of-time split, permutation nulls, famil
 Selected cases; the full list is in Appendix~\ref{app:tests}.
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.08\textwidth}p{0.46\textwidth}p{0.3\textwidth}p{0.08\textwidth}}
+\begin{tabular}{L{0.08\textwidth}L{0.46\textwidth}L{0.3\textwidth}L{0.08\textwidth}}
 \toprule
 ID & Case & Expected & Result\\
 \midrule
@@ -47,6 +49,19 @@ T-12 & Unknown check id in a screener query & zero matches (fails closed) & pass
 T-13 & Paper book stats on a four-trade fixture & mean, median, hit rate, pulled count as computed by hand & pass\\
 T-14 & Browser: paste an unknown address & lands on the live token page, not a profile & pass\\
 T-15 & Browser: watchlist round trip through the API & row visible, then removed & pass\\
+\midrule
+\multicolumn{4}{l}{\emph{Added in Iteration 3}}\\
+T-16 & A five-minute window that spans block 53,556,128 (the block-time switch) & counted as 300\,s, within 0.2\,s; after the switch five minutes is 1,500 blocks & pass\\
+T-17 & The clock read 1,800 blocks after the switch at the old 2\,s per block & flagged as drift beyond the 30\,s limit & pass\\
+T-18 & The walk-through case: a pool 45 minutes old, \$197.65M market cap, \$29.65M liquidity, 151 trades & doubted as ``under a day old'' and ``almost no trading''; figures unchanged & pass\\
+T-19 & Browser, API blocked: open Trending, the model screens, the screener and a real token page & dated Sample snapshots under a badge; the real token gets no sample score & pass\\
+T-20 & Browser: load the pages & no request to GeckoTerminal, DexScreener or GoPlus & pass\\
+T-21 & Browser: a token the live feed never saw & ``outside the model's scope'', no score & pass\\
+T-22 & Text layer: \code{file://}, \code{ftp://}, port 8080, a user and password in the URL, a host resolving to 10.0.0.7, a host that does not resolve; and 8 non-public addresses (127.0.0.1, 10.1.2.3, 192.168.0.1, 169.254.169.254, ::1, fc00::1, 100.64.0.1, 0.0.0.0) & each refused before any request, with the reason & pass\\
+T-23 & Text layer: seven raw claims, including a paraphrase, an unknown kind, an empty quote and a duplicate & 3 kept, 3 dropped; case, spacing and curly quotes tolerated & pass\\
+T-24 & Text layer rules: supply stated 1,009M and 1,011M against 1,000M on chain; sell tax stated 0 against 10 on chain & 1,009M matches (within 1\%), 1,011M contradicts; the tax contradicts & pass\\
+T-25 & Text layer with no API key & state \code{off} & pass\\
+T-26 & Bundle detector: a transaction reaching 3 wallets; 2 wallets; a buyer plus two collectors seen in 12 launches & bundled; not bundled; not bundled & pass\\
 \bottomrule
 \end{tabular}
 \caption{Selected test cases.}
@@ -59,26 +74,28 @@ T-15 & Browser: watchlist round trip through the API & row visible, then removed
 \toprule
 Suite & Cases & Result & Where\\
 \midrule
-Backend pytest (PostgreSQL service) & 161 & 161 passed & CI, PR \#2 and later\\
-Frontend vitest & 33 & 33 passed, coverage floor met & CI\\
-Playwright end to end & 7 & 7 passed & local and CI (PR \#4)\\
+Backend pytest (PostgreSQL service) & 246 & 246 passed & CI, PR \#20 (4 December 2026)\\
+Frontend vitest & 44 & 44 passed, coverage floor met & CI, PR \#20\\
+Playwright end to end & 13 & 13 passed & CI, PR \#20 and \#21\\
+Clean-machine install & 1 & passed & CI, PR \#20 and \#21\\
+Dependency audit & -- & passes after PR \#21 & CI, PR \#21\\
 TypeScript strict typecheck & -- & 0 errors & CI\\
 \bottomrule
 \end{tabular}
-\caption{Test results at the time of writing (22 October 2026).}
+\caption{Test results at the time of writing (5 December 2026). At the mid evaluation the suites were 161, 33 and 7 cases.}
 \end{table}
 
 \section{Acceptance Testing / Validation}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.3\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.22\textwidth}}
+\begin{tabular}{L{0.3\textwidth}L{0.2\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
 \toprule
 Measurement & BlockLens & Baseline & Set\\
 \midrule
 Liquidity-pull: self-deployed pulled & 109 of 113 & -- & EVAL random cohort\\
 Liquidity-pull: launchpad pulled & 0 of 74 & -- & EVAL random cohort\\
 Buyer-loss PR-AUC, in period & 0.833 & 0.370 (checker) & CAL, 179 tokens, base rate 0.36\\
-Buyer-loss PR-AUC, out of time & 0.758 & 0.331 & Mar--Apr, trained before Mar\\
+Buyer-loss PR-AUC, out of time & 0.796 & 0.331 & Mar--Apr, trained before Mar (the model card's 0.758 came from an uncommitted run)\\
 Regime check May--Jul & 5 flagged of 78, all 3 losses caught & -- & few examples\\
 Forward resolved predictions & 8,259 (191 losses) & floor 200 / 20 losses & 19 Oct--3 Nov\\
 Buyer-loss PR-AUC, forward & 0.108 & 0.023 base rate; 0.025 checker & CI of difference $+0.055$ to $+0.124$\\
@@ -87,6 +104,14 @@ Buyer-loss Brier, forward & 0.038 & 0.023 base rate & calibration fails\\
 Self-deployed pulled within 7 days (forward) & 89.2\% (2,480) & 0.63\% launchpad (2,370) & pre-registered\\
 Paper agent mean return & $+49.3\%$ (315 trades) & $-33.4\%$ control (832) & CI $+55\%$ to $+110\%$\\
 Self-deployed pulled within a day (forward) & 86\% & 0.4\% launchpad & forward\\
+\midrule
+\multicolumn{4}{l}{\emph{Forward record on 21 November 2026, valid predictions only (\codex{results/manifest.json})}}\\
+Resolved predictions & 10,246 (476 losses) & base rate 0.047 & 14,516 excluded by the block-time rule\\
+Buyer-loss PR-AUC, forward & 0.319 & 0.047 base rate & CI of difference $+0.237$ to $+0.317$\\
+Buyer-loss Brier, forward & 0.043 & 0.044 base rate & still not calibrated\\
+Self-deployed pulled within a day & 86.5\% (4,819) & 0.51\% launchpad (5,284) & forward\\
+Paper agent vs buy everything & 4,668 trades, mean $+47.8\%$ & $-19.0\%$ control & CI of difference $+59\%$ to $+74\%$\\
+Paper agent vs every launchpad launch & mean $+47.8\%$ & $+40.1\%$ & CI $-1\%$ to $+16\%$: not distinguishable\\
 \bottomrule
 \end{tabular}
 \caption{Validation results. Sources: \codex{model\_card\_v2.md}, \codex{model\_card\_phase6.md}, \codex{paper\_agent.md}.}
@@ -109,7 +134,7 @@ The paper agent's pre-registered success criterion is met, and so are both forwa
 \section{Defects and Corrective Actions}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{p{0.4\textwidth}p{0.51\textwidth}}
+\begin{tabular}{L{0.4\textwidth}L{0.51\textwidth}}
 \toprule
 Defect & Correction\\
 \midrule
@@ -124,10 +149,16 @@ Playwright strict-mode locator collisions (two ``Open Workspace'' links; name in
 \code{pip-audit} in CI flagged twelve known vulnerabilities in Starlette 0.48, pinned by FastAPI 0.118 & FastAPI upgraded to 0.159 (Starlette 1.9); suite unchanged; re-audit clean. The gate found a real issue on its first run\\
 Six launchpad V4 pools were scored from an all-zero feature row: their trades settle without ERC-20 transfers, which the transfer-based backfill cannot decode & guard in the scorer: trades seen but none decodable $\to$ not scored, with the reason shown; recorded in \code{DECISIONS.md}; a backfill change is left to the research pipeline\\
 Health page folded every status into ``scored'' because the word is a substring of every ``not scored'' status & exact match for ``scored''; a test now asserts every scorer status maps to a named reason\\
+Base moved to 0.2-second blocks on 5 November; every live duration was a block count (Iteration 3) & exclusion rule committed first; a two-regime clock with a drift alarm; 14,655 launch times recomputed; 14,516 predictions excluded, not rewritten\\
+Resolving outcomes inside the scoring loop delayed minute-5 scores by a median of 149 minutes (Iteration 3) & resolution on its own thread with shared RPC pacing\\
+A new pool for an old token could be scored as a launch (Iteration 3) & the old-token guard (FR-3.6)\\
+The out-of-time PR-AUC 0.758 in the model card came from an uncommitted run (Iteration 3) & every number regenerated by \code{scripts/make_figures.py}; the reproducible value 0.796 is reported\\
+The bundle detector's first run counted launchpad fee collectors as wallets: 111 of 983 ``bundled'' (Iteration 3) & collectors excluded before any label existed; 34 of 983; both versions reported\\
+React Router 6 advisories failed the dependency audit on every branch (Iteration 3) & upgrade to 7.18.7 (PR \#21)\\
 \bottomrule
 \end{tabular}
 \caption{Defects found and corrected.}
 \end{table}
 
 \section{Current Validation Status}
-All automated suites pass in CI. The model's held-out and out-of-time validation is complete and shipped with every score. The forward test is running; its liquidity-pull half is already decisive forward (86\% vs 0.4\% within a day), its buyer-loss half awaits its floor, and the paper agent has passed its floor with a positive, robust margin whose source the product names honestly.
+All automated suites pass in CI. The model's held-out and out-of-time validation is complete and shipped with every score. Both pre-registered forward criteria passed on 3 November 2026 and still hold on the valid record of 21 November; the probabilities are still not calibrated, so the product shows the observed rate of each score's band instead. The paper agent beats buying everything, but not buying every launchpad launch: its edge is the launch-type filter, and the page says so. Still open: the Phase 11 shadow scores wait on their floor; the bundle detector waits on its blind labels; and the text layer has been tested with recorded pages and a stand-in API but not yet run on real tokens with a key.
