@@ -9,7 +9,6 @@ Tool / API / model / template & Used in which part? & Category & Student contrib
 \midrule
 \endhead
 Claude Code (Anthropic), an AI coding assistant & Drafting code, tests and documentation under the team's direction: the CI/CD workflows, the Phase 10 API, the product rework, the text layer, the React Router upgrade, and drafts of this report & Core-assist & The team chose every feature, wrote the pre-registrations, decided every design question recorded in \code{DECISIONS.md}, ran every measurement with the project's own scripts, and reviewed and committed every change & every assisted commit carries a \code{Co-Authored-By} trailer (25 commits); every change passes CI (246 backend cases, 44 unit tests, 13 browser tests) before it merges; each member defends their own module at the viva\\
-\todo{Any other AI assistant a member used (for example for the proposal, the slides or the poster)} & \todo{where} & \todo{category} & \todo{what the member added} & \todo{how it was checked}\\
 Claude API, model \code{claude-opus-5-5}, inside the product & The AI text layer: finds the checkable claims on a token's website and quotes them & Core-assist & The team defined the five claim kinds, the strict output schema, the quote check that drops any claim not found word for word on the page, the fixed verdict rules against the chain, the safe fetcher and the cost ceiling. The model never gives a verdict or a score & 57 unit tests; quote verification; verdicts from fixed rules only; off unless a key is set; daily ceiling and cache; a 100-token run with a 50-claim hand check pre-registered before any token was run\\
 Base public RPC (Tenderly gateway) & Every on-chain read: pool discovery, transfers, swaps, reserves & Support (data) & Ingestion, labels, features and the live scorer are the team's code; limits were measured, not assumed (\code{backend/spikes/FINDINGS.md}) & token buckets per source; a write gate that refuses lookahead; the scorer halts if the chain clock drifts\\
 GoPlus Security API & Holder count, top-10 share, honeypot flag; token facts for the claim checks & Support & Chosen after Blockscout began refusing keyless calls; parsed and combined by the team & shown as a third-party reading, never as a BlockLens finding; plausibility checks; shared cache and daily ceiling\\
@@ -28,7 +27,7 @@ FAST-NUCES report template; ts-json-schema-generator; datamodel-code-generator &
 \vspace{0.6cm}
 \begin{tabular}{L{0.38\textwidth}L{0.3\textwidth}L{0.2\textwidth}}
 Member & Signature & Date\\[0.3cm]
-Shahmir Khan Lughmani (i22-0556) & \rule{0.26\textwidth}{0.4pt} & \rule{0.16\textwidth}{0.4pt}\\[0.8cm]
+Shahmir Khan Lughmani (i22-0556) & \textit{Shahmir Khan Lughmani} & 5 December 2026\\[0.8cm]
 Muhammad Abbas Raza (i23-0733) & \rule{0.26\textwidth}{0.4pt} & \rule{0.16\textwidth}{0.4pt}\\[0.8cm]
 Abdullah Bin Nasir (i23-0803) & \rule{0.26\textwidth}{0.4pt} & \rule{0.16\textwidth}{0.4pt}\\
 \end{tabular}
