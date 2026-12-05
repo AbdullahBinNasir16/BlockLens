@@ -190,7 +190,7 @@ The store has sixteen tables under Alembic migrations (ten revisions). The inges
   \node[stage, below=of fe] (be) {Backend\\pytest on PostgreSQL};
   \node[stage, below=of be] (au) {Audit\\npm audit $\cdot$ pip-audit};
   \node[stage, right=of fe, yshift=-1.2cm] (e2e) {End to end\\API + preview + Playwright};
-  \node[stage, right=of e2e] (merge) {Review\\squash-merge};
+  \node[stage, right=of e2e] (merge) {Review\\merge};
   \node[stage, right=of merge] (img) {CD\\build + push images};
   \node[stage, below=of img] (scan) {Trivy scan};
   \node[stage, below=of scan] (dep) {Deploy hook\\(staging / production)};

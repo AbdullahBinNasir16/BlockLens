@@ -29,7 +29,7 @@ The team also audited itself after the mid evaluation: every claim on the propos
 \section{Iteration Strategy}
 Development is phase-gated and evidence-driven rather than time-boxed. Each phase states what it will measure before it runs, records its decisions and deviations in \code{DECISIONS.md} as they happen, and ends with a report in \code{backend/reports/} that a later phase can cite. Two practices from research methodology are applied to the product: \emph{pre-registration} (the forward test's metrics, floors and success criteria, and the paper agent's rules, were written down on 19 October 2026 before any outcome existed) and \emph{withdrawal} (the Phase 4 model card is marked withdrawn and its numbers may not be quoted).
 
-On the engineering side the loop is the one in \code{CONTRIBUTING.md}: a feature branch from \code{develop}, small conventional commits, a pull request that CI must pass and a reviewer must approve, squash-merged; a release is a pull request from \code{develop} into \code{main} plus a version tag.
+On the engineering side the loop is the one in \code{CONTRIBUTING.md}: a feature branch from \code{develop}, small conventional commits, a pull request that CI must pass and a reviewer must approve, merged with a merge commit; a release is a pull request from \code{develop} into \code{main} plus a version tag.
 
 \section{Iteration 1 Plan}
 \textbf{Dates:} 9 September to 19 October 2026. \textbf{Objective:} prove the data path and the signals, and build the interface the proposal showed.

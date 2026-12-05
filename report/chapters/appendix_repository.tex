@@ -49,7 +49,7 @@ Report source & \code{report/} in the repository, compiled by the \emph{Report} 
 \section{Branch model}
 \begin{lstlisting}
 main      <- release pull requests from develop; CD publishes :latest and releases on v* tags
-develop   <- squash-merged feature pull requests; CD publishes :develop (staging)
+develop   <- feature pull requests, merge commits; CD publishes :develop (staging)
 feature/* <- one piece of work each; CI on every push and pull request
 \end{lstlisting}
 \section{Screenshots}

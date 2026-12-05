@@ -120,7 +120,7 @@ export function Portfolio() {
       {sample && (
         <p className="bl-samplebar" role="alert">
           <strong>Sample data.</strong> The BlockLens API could not be reached, so this is the latest 400 paper trades as they stood when captured on{' '}
-          {SNAP_DAY}. Nothing on this page is live until the API answers; the page keeps retrying.
+          {SNAP_DAY}. Nothing on this page is live until the API answers; reload the page once it is back.
         </p>
       )}
 
