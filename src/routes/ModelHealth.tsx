@@ -74,7 +74,7 @@ export function ModelHealth() {
     <div className="bl-page bl-health">
       <header className="bl-page__head">
         <div>
-          <p className="eyebrow">Monitoring · Base · Live</p>
+          <p className="eyebrow">Monitoring · Base · {sample ? 'Sample snapshot, not live' : 'Live'}</p>
           <h1 className="display d2">Model Health</h1>
           <p className="bl-page__sub">
             Is the scorer running, what is it seeing, and has the launch population moved since the model was

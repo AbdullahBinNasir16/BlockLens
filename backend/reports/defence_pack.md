@@ -38,7 +38,12 @@ caveat 2).
 | 10 | Launch type alone, research split | Research (**57; 20**) | same as 9 | 0.351 | 1.0× | same |
 | 11 | Refit + Track D (gate) | Primary (3,054; 78) | Live (9,641; 359) | 0.377 | 14.8× | `track_d.json` |
 | 12 | v1 features, fitted 16 to 19 Nov (post hoc) | Primary, 20 to 23 Nov (1,478; 45) | Live (2,074; 462) | 0.744 | 24.5× (base 0.030) | `track_d_in_period.json` |
-| 13 | Paper agent against buy-everything (Phase 9, pre-registered) | Live, timely, resolved (5,624 agent trades, as captured on 25 Nov; the record has grown since) | n/a | mean +57.2% against −13.2%, after costs | n/a | `/api/forward`, `paper_agent`; re-read before the viva |
+| 13 | Paper agent against buy-everything (Phase 9, pre-registered) | Live, timely, resolved, on 5 Dec (6,261 agent trades; 14,180 control trades) | n/a | mean +59.0% against −17.6% after costs; difference +0.70 to +0.84 (95%); agent median −3%, hit rate 10%, 397 trades at the +1000% cap | n/a | `/api/forward`, `paper_agent` |
+| 14 | Frozen v1, as shown in the app (Launches page, "Frozen model, live PR-AUC") | Whole live record since 19 Oct, scam template included (14,165; 1,696, on 5 Dec) | Research sample | 0.507 | 4.2× (base 0.120) | `/api/forward` |
+
+**Row 14 is not the refit.** It is a coincidence that 0.507 sits next to
+row 4's 0.509. The app labels it as the frozen model with its n and its
+set, and states row 3 beside it.
 
 **Headline claim (row 3).** The model served since 19 October, never
 retrained, ranks unseen live launches at **5.7× random**: PR-AUC 0.145 on
@@ -127,8 +132,11 @@ See caveat 3 (§3). The gate failed both before and after the fix.
 
 - **The live log:** 100,667 launches since 19 Oct, 16,139 with an outcome
   (5 Dec).
-- **The paper agent** (Phase 9, pre-registered): +57.2% mean return after
-  costs, against −13.2% for buying everything (row 13).
+- **The paper agent** (Phase 9, pre-registered), on 5 Dec: +59.0% mean
+  return after costs over 6,261 trades, against −17.6% for buying
+  everything (14,180 trades; row 13).
+  - The mean rests on a few large winners: the agent's median trade is
+    −3%, its hit rate is 10%, and 397 trades hit the +1000% cap.
 - **The rest of the product:**
   - a ten-screen web app, with an automated WCAG 2.1 AA audit;
   - a raw-chain reproduction spot check: 38 tokens, 0 differing readings.

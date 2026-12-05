@@ -148,7 +148,7 @@ export function Launches() {
     <div className="bl-page">
       <header className="bl-page__head">
         <div>
-          <p className="eyebrow">Discovery · Base · Live</p>
+          <p className="eyebrow">Discovery · Base · {sample ? 'Sample snapshot, not live' : 'Live'}</p>
           <h1 className="display d2">Fresh Launches</h1>
           <p className="bl-page__sub">
             Every new Base Uniswap pool, judged once at its five-minute mark by the two signals
@@ -216,18 +216,21 @@ export function Launches() {
             <p className="bl-launch__q">
               Will a buy at the minute-5 price be worth half or less six hours after launch?
             </p>
+            <p className="meta">
+              <b>Before going live, research sample</b> (small sets; the live record below is the real test):
+            </p>
             <ul className="bl-launch__val meta">
               <li>
-                PR-AUC <b className="num">{v!.in_period.pr_auc.toFixed(2)}</b> on {v!.in_period.tokens}{' '}
-                launches, Jan–Apr 2026 (base rate {Math.round(v!.in_period.base_rate * 100)}%; a fixed
-                rule checker scores {v!.in_period.rule_checker_pr_auc.toFixed(2)})
+                Research sample, in period: PR-AUC <b className="num">{v!.in_period.pr_auc.toFixed(2)}</b>, n ={' '}
+                {v!.in_period.tokens} launches, Jan–Apr 2026 (base rate {Math.round(v!.in_period.base_rate * 100)}%;
+                a fixed rule checker scores {v!.in_period.rule_checker_pr_auc.toFixed(2)})
               </li>
               <li>
-                Out of time:{' '}
+                Research sample, out of time: PR-AUC{' '}
                 <b className="num">
                   {(v!.out_of_time.reproduced_pr_auc ?? v!.out_of_time.pr_auc).toFixed(2)}
-                </b>{' '}
-                on {v!.out_of_time.tokens} launches, Mar–Apr, trained before March
+                </b>
+                , n = {v!.out_of_time.tokens} launches only, Mar–Apr, trained before March: too few to claim much
                 {v!.out_of_time.reproduced_pr_auc != null && (
                   <> (the model card's {v!.out_of_time.pr_auc.toFixed(2)} could not be reproduced)</>
                 )}
@@ -477,11 +480,15 @@ function ForwardPanel({ f }: { f: ForwardRecord }) {
           </span>
         </div>
         <div className="bl-stat">
-          <span className="bl-stat__l eyebrow">Forward PR-AUC</span>
+          <span className="bl-stat__l eyebrow">Frozen model, live PR-AUC</span>
           <span className="bl-stat__v num">{ready && b.pr_auc != null ? b.pr_auc.toFixed(2) : '—'}</span>
           <span className="bl-stat__s meta">
             {ready
-              ? `base rate ${Math.round((b.base_rate ?? 0) * 100)}%; margin ${b.pr_auc_minus_base_rate_ci
+              ? `n = ${int(b.resolved)} launches, ${int(b.losses)} losses, all since ${
+                  f.since ? new Date(f.since).toISOString().slice(0, 10) : 'launch'
+                }, scam template included · base rate ${Math.round((b.base_rate ?? 0) * 100)}%, so ${(
+                  (b.pr_auc ?? 0) / Math.max(b.base_rate ?? 1, 1e-9)
+                ).toFixed(1)}× random · margin over base rate ${b.pr_auc_minus_base_rate_ci
                   ? `${b.pr_auc_minus_base_rate_ci[0].toFixed(2)} to ${b.pr_auc_minus_base_rate_ci[1].toFixed(2)}`
                   : '—'}`
               : 'too early: below the pre-registered floor'}
@@ -501,6 +508,11 @@ function ForwardPanel({ f }: { f: ForwardRecord }) {
         </div>
       </div>
       <AgentRow f={f} />
+      <p className="meta" style={{ marginTop: 12 }}>
+        Fixed evaluation, 16–23 Nov, scam template excluded: the same frozen model scores PR-AUC{' '}
+        <b className="num">0.145</b> on n = 3,054 launches with 78 losses (base rate 2.6%, so 5.7× random). The
+        figure above includes the template, which is easy to rank. Source: reports/dominance_check.md.
+      </p>
       {ready && (
         <p className="meta" style={{ marginTop: 12 }}>
           {b.pr_auc_minus_base_rate_ci && b.pr_auc_minus_base_rate_ci[0] > 0

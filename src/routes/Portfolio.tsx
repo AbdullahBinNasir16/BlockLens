@@ -107,7 +107,7 @@ export function Portfolio() {
     <div className="bl-page bl-paper">
       <header className="bl-page__head">
         <div>
-          <p className="eyebrow">Forward record · Base · Live</p>
+          <p className="eyebrow">Forward record · Base · {sample ? 'Sample snapshot, not live' : 'Live'}</p>
           <h1 className="display d2">Paper Agent</h1>
           <p className="bl-page__sub">
             BlockLens puts its own signal on the line. The agent buys a launch at minute 5 only when it is a
@@ -168,7 +168,13 @@ export function Portfolio() {
             <Stat
               label="Agent − control"
               value={headline?.agent_minus_control_ci ? `${pct(headline.agent_minus_control_ci[0], 0)} to ${pct(headline.agent_minus_control_ci[1], 0)}` : '—'}
-              sub={reportable ? '95% bootstrap interval · pre-registered test' : `too early · floor ${pa?.floor ?? 100} trades`}
+              sub={
+                reportable
+                  ? `95% bootstrap interval · pre-registered test${
+                      fullA && fullC ? ` · n = ${int(fullA.trades)} agent vs ${int(fullC.trades)} control trades` : ''
+                    }`
+                  : `too early · floor ${pa?.floor ?? 100} trades`
+              }
               tone={headline?.agent_minus_control_ci && headline.agent_minus_control_ci[0] > 0 ? 'var(--pos)' : undefined}
             />
             <Stat

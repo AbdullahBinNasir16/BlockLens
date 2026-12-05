@@ -223,7 +223,7 @@ export function Landing() {
         <Logo size={19} />
         <div className="bl-foot__cols">
           <span className="meta">Blockchain project intelligence</span>
-          <span className="meta">Prototype · Front-end only · Data is illustrative</span>
+          <span className="meta">Prototype · Live figures come from the BlockLens API; the illustrations on this page are not data</span>
         </div>
       </footer>
     </div>
