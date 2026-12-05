@@ -2042,3 +2042,33 @@ Written after the Track D gate result. None of this changes it.
 
 **Recommendation for v2:** retrain when monitoring detects a change, with a
 backstop of at most 14 days. A fixed weekly cadence is not supported.
+
+# Phase 12b, Part A: the live record's coverage (2026-12-05)
+
+Full report: `backend/reports/coverage.md`.
+
+**Coverage:** 23,672 of 100,980 logged launches were scored.
+- **53,783 were missed in 58 outages**, mostly overnight. They total 559
+  hours, including one of 84 hours on 2 to 5 Dec.
+- **The cause is operational:** the host was asleep or stopped. It is not
+  the model and not the code.
+- The catch-up fix on `develop` (043ca4f) cannot recover launches already
+  past their 6-hour mark.
+- About 47% of missed launches had no trades by minute 5.
+- The **scoreable population** is defined in `coverage.md` §4. It holds
+  about 52,000 launches to 5 Dec, of which the scorer covered about 45%.
+
+**Scored against missed (replayed sample, post hoc):**
+- Missed launches are skewed overnight (45% against 9% from 18 to 24 UTC).
+- Among launches that traded, launch type and early activity match.
+- The raw outcome gap (28.5% against 7.3%, by the pool-price proxy) is a
+  period effect. The 2 to 5 Dec outage fell when the scam template was
+  about a third of launches.
+- Holding period, hour and launch type fixed, the outcomes do not differ:
+  - template included: 11.1% against 12.4% standardised;
+  - template excluded: 4.5% against 2.2%.
+
+  n = 72, so small differences would not show.
+
+**Verdict:** the missingness is about timing, not outcome. The live record
+holds as a dataset. Live metrics are stated as conditional on being scored.

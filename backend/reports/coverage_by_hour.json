@@ -1,0 +1,307 @@
+{
+ "generated_at": "2026-12-05T18:10:07.397216+00:00",
+ "missed_traded_sample": 158,
+ "missed_traded_in_scored_period": 72,
+ "scored_period_ends": "2026-11-24T10:32:06.800000+05:00",
+ "scored_population": 14249,
+ "by_week": {
+  "2026-W43": {
+   "missed": {
+    "n": 21,
+    "template": 0,
+    "losses": 3
+   },
+   "scored": {
+    "n": 3755,
+    "template": 1,
+    "losses": 67
+   }
+  },
+  "2026-W44": {
+   "missed": {
+    "n": 24,
+    "template": 0,
+    "losses": 0
+   },
+   "scored": {
+    "n": 3617,
+    "template": 9,
+    "losses": 93
+   }
+  },
+  "2026-W45": {
+   "missed": {
+    "n": 12,
+    "template": 0,
+    "losses": 0
+   },
+   "scored": {
+    "n": 2256,
+    "template": 136,
+    "losses": 190
+   }
+  },
+  "2026-W47": {
+   "missed": {
+    "n": 15,
+    "template": 5,
+    "losses": 5
+   },
+   "scored": {
+    "n": 3753,
+    "template": 1132,
+    "losses": 1077
+   }
+  },
+  "2026-W48": {
+   "missed": {
+    "n": 19,
+    "template": 10,
+    "losses": 11
+   },
+   "scored": {
+    "n": 868,
+    "template": 300,
+    "losses": 321
+   }
+  },
+  "2026-W49": {
+   "missed": {
+    "n": 67,
+    "template": 24,
+    "losses": 26
+   },
+   "scored": {
+    "n": 0,
+    "template": 0,
+    "losses": 0
+   }
+  }
+ },
+ "with_template": {
+  "by_block": {
+   "00-06": {
+    "missed": {
+     "n": 44,
+     "losses": 5,
+     "rate": 0.1136,
+     "ci": [
+      0.0199,
+      0.2074
+     ]
+    },
+    "scored": {
+     "n": 912,
+     "losses": 117,
+     "rate": 0.1283,
+     "ci": [
+      0.1066,
+      0.15
+     ]
+    }
+   },
+   "06-12": {
+    "missed": {
+     "n": 5,
+     "losses": 0,
+     "rate": 0.0,
+     "ci": [
+      0,
+      0.0
+     ]
+    },
+    "scored": {
+     "n": 3739,
+     "losses": 554,
+     "rate": 0.1482,
+     "ci": [
+      0.1368,
+      0.1596
+     ]
+    }
+   },
+   "12-18": {
+    "missed": {
+     "n": 3,
+     "losses": 0,
+     "rate": 0.0,
+     "ci": [
+      0,
+      0.0
+     ]
+    },
+    "scored": {
+     "n": 4405,
+     "losses": 529,
+     "rate": 0.1201,
+     "ci": [
+      0.1105,
+      0.1297
+     ]
+    }
+   },
+   "18-24": {
+    "missed": {
+     "n": 20,
+     "losses": 3,
+     "rate": 0.15,
+     "ci": [
+      0,
+      0.3065
+     ]
+    },
+    "scored": {
+     "n": 5193,
+     "losses": 548,
+     "rate": 0.1055,
+     "ci": [
+      0.0972,
+      0.1139
+     ]
+    }
+   }
+  },
+  "missed_overall": {
+   "n": 72,
+   "losses": 8,
+   "rate": 0.1111,
+   "ci": [
+    0.0385,
+    0.1837
+   ]
+  },
+  "scored_overall": {
+   "n": 14249,
+   "losses": 1748,
+   "rate": 0.1227,
+   "ci": [
+    0.1173,
+    0.1281
+   ]
+  },
+  "scored_standardised_to_missed_mix": 0.1235,
+  "missed_minus_standardised": -0.0124,
+  "missed_mix": {
+   "00-06 launchpad": 25,
+   "00-06 self-deployed": 19,
+   "06-12 launchpad": 2,
+   "06-12 self-deployed": 3,
+   "12-18 launchpad": 3,
+   "18-24 launchpad": 13,
+   "18-24 self-deployed": 7
+  }
+ },
+ "without_template": {
+  "by_block": {
+   "00-06": {
+    "missed": {
+     "n": 41,
+     "losses": 2,
+     "rate": 0.0488,
+     "ci": [
+      0,
+      0.1147
+     ]
+    },
+    "scored": {
+     "n": 762,
+     "losses": 12,
+     "rate": 0.0157,
+     "ci": [
+      0.0069,
+      0.0246
+     ]
+    }
+   },
+   "06-12": {
+    "missed": {
+     "n": 5,
+     "losses": 0,
+     "rate": 0.0,
+     "ci": [
+      0,
+      0.0
+     ]
+    },
+    "scored": {
+     "n": 3216,
+     "losses": 60,
+     "rate": 0.0187,
+     "ci": [
+      0.014,
+      0.0233
+     ]
+    }
+   },
+   "12-18": {
+    "missed": {
+     "n": 3,
+     "losses": 0,
+     "rate": 0.0,
+     "ci": [
+      0,
+      0.0
+     ]
+    },
+    "scored": {
+     "n": 3905,
+     "losses": 70,
+     "rate": 0.0179,
+     "ci": [
+      0.0138,
+      0.0221
+     ]
+    }
+   },
+   "18-24": {
+    "missed": {
+     "n": 18,
+     "losses": 1,
+     "rate": 0.0556,
+     "ci": [
+      0,
+      0.1614
+     ]
+    },
+    "scored": {
+     "n": 4788,
+     "losses": 164,
+     "rate": 0.0343,
+     "ci": [
+      0.0291,
+      0.0394
+     ]
+    }
+   }
+  },
+  "missed_overall": {
+   "n": 67,
+   "losses": 3,
+   "rate": 0.0448,
+   "ci": [
+    0,
+    0.0943
+   ]
+  },
+  "scored_overall": {
+   "n": 12671,
+   "losses": 306,
+   "rate": 0.0241,
+   "ci": [
+    0.0215,
+    0.0268
+   ]
+  },
+  "scored_standardised_to_missed_mix": 0.0224,
+  "missed_minus_standardised": 0.0224,
+  "missed_mix": {
+   "00-06 launchpad": 22,
+   "00-06 self-deployed": 19,
+   "06-12 launchpad": 2,
+   "06-12 self-deployed": 3,
+   "12-18 launchpad": 3,
+   "18-24 launchpad": 11,
+   "18-24 self-deployed": 7
+  }
+ }
+}

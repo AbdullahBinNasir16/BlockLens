@@ -35,6 +35,7 @@ class Seeds:
     bundles: int = 20261121            # bundle-detection labelling sample (pre-registered)
     chain_spotcheck: int = 20261125    # raw-chain reproduction spot check (REPRODUCE.md, Tier B)
     phase12: int = 20261205            # Phase 12 gate bootstrap (pre-registered 2026-12-05)
+    coverage_sample: int = 20261206    # Phase 12b A1: scored-vs-missed replay sample
 
 
 SEEDS = Seeds()
