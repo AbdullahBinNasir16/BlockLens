@@ -18,11 +18,14 @@ are in the primary window.
 "template excluded", is not template-free.
 - 32 of its 57 losses are a drifted variant of the template, which the
   registered tag misses.
-- The headline PR-AUC (0.801) depends on them.
-- The lift comparison survives without them: frozen v1 4.0× against
-  `buyer-loss-live-1` 23.2×.
+- **In lift, the new model is unaffected and frozen v1 is not.**
+  - Without the variant, `buyer-loss-live-1` goes from 22.5× to 23.2×,
+    and frozen v1 from 7.7× to 4.0×.
+  - On the registered mechanism definition, 21.7× against 3.1×.
+- The PR-AUC falls only because the base rate falls by more than half.
 
-See §7.
+See §7, and the mechanism definition and its sensitivity analysis in
+`family_v2.md`.
 
 ## 1. No overlap: pass
 
@@ -56,6 +59,26 @@ See §7.
   context carries no label information, applies equally to training and
   test, and is how the product behaves when serving.
 
+**The reproducibility defect, and its fix** (`reports/recompute_check.json`,
+`REPRODUCE.md`):
+- The current store cannot reproduce the logged features exactly. The
+  scorer's hourly context was never versioned, and graph history has grown
+  since.
+
+  | Context | Own-window feature differs | Any feature differs |
+  |---|---:|---:|
+  | Today's store | 9 of 150 | 84 of 150 |
+  | Rebuilt as of each scoring hour | 2 of 150 | 136 of 150 |
+
+  `g_prior_tokens_mean` differs on 84 of the 150 in both.
+- **Every model result reads the logged features,** so all of them
+  reproduce exactly from `live_prediction.features` or the export.
+- **The infrastructure list is now versioned and can be pinned**
+  (`write_infra_snapshot`, and `Context(infra_snapshot=...)`). Today's
+  version, `04de672a5fc8`, is pinned for any Phase 12b recomputation.
+- **Recording the version on each live row** would change the live scorer,
+  and is left as a decision.
+
 ## 3. No recovered rows: pass
 
 - No training or test token is in `recovered_launch` (10,329 rows).
@@ -72,15 +95,20 @@ See §7.
   primary window. Before the test window it was much weaker: 2.5× lift in
   October, 7.7× in the week of 16 Nov. Tracing that led to §7.
 
-## 5. Boundary and outages: pass, with a deviation from the rule as written
+## 5. Boundary and outages: pass
 
-- **The registered boundary** (20 Nov 10:00 PKT) sits inside a 13.5-hour
-  scorer outage, from 06:50 to 20:18 PKT.
-- **My earlier write-up called this "a backlog". That was wrong:** it was
-  an outage.
-- **No timely row exists inside the outage.** The partition is identical,
-  row for row, to one with the boundary at the outage's start (06:50),
-  which is outside it. The deviation changes no row.
+- **The registered boundary** (20 Nov 10:00 PKT) sat inside a 13.5-hour
+  scorer outage, from 06:50 to 20:18 PKT. My earlier write-up called this
+  "a backlog". That was wrong: it was an outage.
+- **The fix:** the boundary was moved to 06:50 PKT, before the outage
+  begins, and C2 was re-run.
+  - The split is identical, row for row.
+  - Every C2 number is identical (`live_model_c2.json`).
+- **The check now tests the moved boundary directly:** it is not inside any
+  scorer gap, and its split equals the registered one.
+- **One downstream change:** 5 recovered rows that fall inside the outage
+  no longer count as before the boundary. The recovered-rows result is
+  −0.009 (interval −0.037 to +0.020), still not used.
 
 ## 6. Nothing written after the test began: pass
 
@@ -113,19 +141,28 @@ See §7.
 | As registered | 1,601 | 57 | 3.56% | 0.273 (7.7×) | 0.801 (22.5×) | +0.528 [+0.430, +0.594] |
 | Without the variant | 1,569 | 25 | 1.59% | 0.064 (4.0×) | 0.370 (23.2×) | +0.306 [+0.149, +0.445] |
 
-- **The gate still passes on the cleaned window.** The lift gain is +19.2×,
-  and the interval of the PR-AUC difference is above zero.
-- **The PR-AUC gain is still above the +0.15 audit threshold,** so this
-  audit covers it too.
-- **But 0.801 is not a "without the template" figure.** It is 0.370 on the
-  launches that are actually free of the template, with an interval of
-  0.197 to 0.554 on 25 losses.
+**Reading, in lift (the project's rule for different base rates):**
+- `buyer-loss-live-1` is unchanged: 22.5× against 23.2×. The registered
+  value sits inside the cleaned window's lift interval of 12.3× to 34.8×.
+- Frozen v1 roughly halves, 7.7× to 4.0×. It was leaning on the variant;
+  the new model is not.
+- The PR-AUC falls (0.801 to 0.370) because the base rate falls by more
+  than half, from 3.56% to 1.59%. Neither PR-AUC is quoted without its base
+  rate and n.
+- **Caveat:** 25 losses make the cleaned interval wide.
+- **The gate still passes** on the cleaned window. The PR-AUC difference
+  (+0.306) is still above the +0.15 audit threshold, so this audit covers
+  it too.
+- **The mechanism definition** (registered later, `family_v2.md`) gives the
+  same picture: 21.7× against 3.1×, on 1,568 launches and 24 losses.
 
 **Other figures it reaches:**
 - **Phase 12 dominance window** (16 to 23 Nov, template excluded): 26 of 78
-  losses are the variant. Frozen v1's 5.7× and the refit's 19.9× there
-  include them.
+  losses are the variant. On the mechanism definition, frozen v1's 5.7×
+  becomes 4.1×, and the refit's 19.9× becomes 12.7× (`family_v2.md` §2).
 - **The day-and-night table:** 2 of the 4 night losses, and 8 of the 9
-  losses in 12:00 to 18:00, are the variant. The 52.5× lift in 12 to 18
-  is mostly the variant.
-- **C4's "without the template" calibration numbers** use the same tag.
+  losses in 12:00 to 18:00, are the variant. With it removed, no block
+  has enough losses for a comparison (`family_v2.md` §4).
+- **C4's "without the template" calibration numbers** used the same tag.
+  On the mechanism definition, the conclusion is unchanged
+  (`family_v2.md` §3).

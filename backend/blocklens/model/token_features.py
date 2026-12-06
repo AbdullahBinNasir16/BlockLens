@@ -25,10 +25,12 @@ Groups, so Part C can run its three-way comparison:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import statistics
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import text
@@ -63,20 +65,84 @@ def _known_infra() -> set[str]:
     return out
 
 
-class Context:
-    """Store-wide facts computed once: which addresses are pools, which are
-    infrastructure."""
+INFRA_SNAPSHOTS = Path(__file__).resolve().parent.parent / "graph" / "known_addresses" / "infra_snapshots"
 
-    def __init__(self, session: Session, chain: str):
-        self.chain = chain
-        self.pools = {r[0] for r in session.execute(text("""
-            select distinct lower(address) from pair where chain = :c and length(address) = 42
-        """), {"c": chain}).all()} | {PM}
-        fan = session.execute(text("""
+
+def fanout_infra(session: Session, chain: str, *, as_of: datetime | None = None) -> set[str]:
+    """Senders with more than `INFRA_FANOUT` distinct recipients.
+
+    Without `as_of`: over the whole store, as the live scorer computes it.
+    With `as_of`: over the store as it stood then, as closely as it can be
+    rebuilt. Only blocks up to `as_of` count. Transfers of a sampled token
+    count only if its `token_sample` row was added by `as_of`; transfers of
+    other tokens (funding in ETH, WETH or stablecoins) count by block alone. Store rows carry no ingestion time, so
+    this is an approximation: a token added before `as_of` but backfilled
+    further afterwards still contributes those later rows if their blocks
+    are early enough.
+    """
+    if as_of is None:
+        q = session.execute(text("""
             select from_address from transfer where chain = :c
             group by from_address having count(distinct to_address) > :n
-        """), {"c": chain, "n": INFRA_FANOUT}).all()
-        self.infra = _known_infra() | {r[0] for r in fan} | {ZERO}
+        """), {"c": chain, "n": INFRA_FANOUT})
+    else:
+        q = session.execute(text("""
+            select t.from_address from transfer t
+            left join token_sample s on s.chain = t.chain and s.token_address = t.token_address
+            where t.chain = :c and t.block_number <= :b
+              and (s.token_address is null or s.added_at <= :a)
+            group by t.from_address having count(distinct t.to_address) > :n
+        """), {"c": chain, "a": as_of, "b": chain_time.block_at(as_of.timestamp()), "n": INFRA_FANOUT})
+    return {r[0] for r in q.all()}
+
+
+def write_infra_snapshot(session: Session, chain: str, *, as_of: datetime | None = None,
+                         note: str = "") -> dict:
+    """Freeze the fan-out infrastructure list to a versioned file.
+
+    The version is the first 12 hex digits of the sha256 of the sorted
+    address list, so the same list always gets the same version.
+    """
+    addrs = sorted(fanout_infra(session, chain, as_of=as_of))
+    version = hashlib.sha256("\n".join(addrs).encode()).hexdigest()[:12]
+    INFRA_SNAPSHOTS.mkdir(parents=True, exist_ok=True)
+    path = INFRA_SNAPSHOTS / f"infra_{version}.json"
+    doc = {"version": version, "chain": chain, "fanout_threshold": INFRA_FANOUT,
+           "as_of": as_of.isoformat() if as_of else None,
+           "written_at": datetime.now(timezone.utc).isoformat(), "note": note,
+           "count": len(addrs), "addresses": addrs}
+    path.write_text(json.dumps(doc, indent=0), encoding="utf8")
+    return {"version": version, "path": str(path), "count": len(addrs)}
+
+
+def load_infra_snapshot(version: str) -> set[str]:
+    doc = json.loads((INFRA_SNAPSHOTS / f"infra_{version}.json").read_text(encoding="utf8"))
+    assert doc["version"] == version
+    return set(doc["addresses"])
+
+
+class Context:
+    """Store-wide facts computed once: which addresses are pools, which are
+    infrastructure.
+
+    By default both are read from the store as it is now, as the live scorer
+    does. For a reproducible recompute:
+    - pass `infra_snapshot`, a pinned version from `write_infra_snapshot`;
+    - pass `pools_as_of` to count only pools created by then.
+    """
+
+    def __init__(self, session: Session, chain: str, *, infra_snapshot: str | None = None,
+                 pools_as_of: datetime | None = None):
+        self.chain = chain
+        self.infra_version = infra_snapshot
+        pools_sql = "select distinct lower(address) from pair where chain = :c and length(address) = 42"
+        params: dict = {"c": chain}
+        if pools_as_of is not None:
+            pools_sql += " and created_ts <= :a"
+            params["a"] = pools_as_of
+        self.pools = {r[0] for r in session.execute(text(pools_sql), params).all()} | {PM}
+        fan = load_infra_snapshot(infra_snapshot) if infra_snapshot else fanout_infra(session, chain)
+        self.infra = _known_infra() | fan | {ZERO}
 
     def is_wallet(self, a: str) -> bool:
         return bool(a) and a not in self.pools and a not in self.infra

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05T18:59:04.156425+00:00",
+ "generated_at": "2026-12-06T11:45:22.021875+00:00",
  "model": "buyer-loss-live-1",
  "registered": "DECISIONS.md, Phase 12b, Part C, 2026-12-05 18:56 UTC",
- "boundary": "2026-11-20T10:00:00+05:00",
+ "boundary": "2026-11-20T06:50:00+05:00",
  "test_end": "2026-11-24T12:00:00+05:00",
  "resolved_by": "2026-12-05T18:56:00+00:00",
  "test_primary": {

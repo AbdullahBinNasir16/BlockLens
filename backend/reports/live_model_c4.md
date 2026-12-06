@@ -77,37 +77,43 @@ it. The most recent three days are worth about 0.05 PR-AUC.
 
 ## Recovered rows: final result
 
-**Numbers:** `reports/recovered_gate.json`, from
-`python -m scripts.phase12b_recovered_gate`, after the recovery finished.
+> **The test could not detect a night effect, because the test window is
+> 94% daytime.** It does not show that night coverage fails to help; that
+> is a different claim, and it is not supported. The night test is
+> scheduled: see `family_v2.md` §4 for the trigger (50 exactly labelled
+> night losses; about three weeks of always-on logging; about 3 Jan 2027 if
+> the host runs from 8 Dec).
 
-- **Rows used:** 2,947 recovered launches before the boundary, 203 losses.
-  - Labels: 2,829 from the pool-price proxy, 118 exact.
-  - Strata: night 1,986; evening 574; morning 387. The 2 to 5 Dec rows
-    come after the test window and are not used here.
+**Numbers:** `reports/recovered_gate.json`, from
+`python -m scripts.phase12b_recovered_gate`. The run uses the moved boundary
+(20 Nov 06:50 PKT, before the outage; `leak_audit.md` check 5).
+
+- **Rows used:** 2,942 recovered launches before the boundary, 203 losses.
+  - Labels: from the pool-price proxy, plus the exact subsample.
+  - 5 rows that fall inside the outage, between 06:50 and 10:00, left
+    with the boundary move.
 - **Night share of training** (00:00 to 06:00 PKT): 6.4% without them,
   18.6% with.
-- **Result on the primary window** (1,601 launches, 57 losses):
+- **Result on the primary window** (1,601 launches, 57 losses, base rate
+  3.56%):
 
-  | Training | PR-AUC | Lift |
-  |---|---:|---:|
-  | Live rows only | 0.801 | 22.5× |
-  | Plus recovered rows | 0.797 | 22.4× |
+  | Training | Lift |
+  |---|---:|
+  | Live rows only | 22.5× |
+  | Plus recovered rows | 22.2× |
 
-  Gain −0.004, paired interval −0.035 to +0.029.
-- **Decision, by the registered rule: dropped.** The gain is not positive
-  with its interval above zero. They neither help nor measurably hurt.
+  The PR-AUC difference is −0.009, with an interval of −0.037 to +0.020.
+- **Decision, by the registered rule: not used.** The gain is not positive
+  with its interval above zero.
 - **The interim run** (1,979 rows) had shown −0.035 with an interval below
-  zero. With the full sample the harm disappeared, so the interim result
-  was a small-sample effect. The final run is the one that counts.
+  zero. That did not hold up on the full sample.
 
 **Proxy noise, measured on 200 exactly resolved recovered rows:**
 - Agreement 96.0%.
 - Loss recall 85.7% (48 of 56).
 - No false losses.
 
-So the training rows it labels carry about one missed loss in seven, and
-no invented ones.
-
-**Caveat, unchanged:** the test window is 94% daytime. It cannot reward
-better night coverage, which was the reason for recovering the rows. A
-night-heavy test window would need the always-on host.
+**Status:** stored in `recovered_launch`, flagged training only, currently
+unused. They get used when the night test above is answerable, and then
+only if they pass the same with-and-without gate on a window with enough
+night launches.

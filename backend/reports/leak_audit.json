@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T11:08:48.439495+00:00",
+ "generated_at": "2026-12-06T12:40:31.357607+00:00",
  "rows": {
   "train": 11770,
   "test": 2556,
@@ -307,7 +307,8 @@
    "pass": true
   },
   "5_boundary": {
-   "boundary": "2026-11-20T10:00:00+05:00",
+   "boundary": "2026-11-20T06:50:00+05:00",
+   "registered_boundary": "2026-11-20T10:00:00+05:00",
    "last_train_launch": "2026-11-20T06:21:58.800000+05:00",
    "first_test_launch": "2026-11-20T14:58:55.800000+05:00",
    "scorer_gaps_over_1h_within_a_day": [
@@ -332,22 +333,10 @@
      "hours": 13.5
     }
    ],
-   "boundary_inside_a_gap": true,
-   "reading": "The registered boundary (10:00 PKT) sits inside a 13.5-hour scorer outage, which breaks the rule as written. No timely row exists inside it, so the partition is identical to one with the boundary at the outage's start, outside it. The deviation changes no row.",
-   "partition_if_boundary_moved_to_gap_edge": {
-    "at_outage_start": {
-     "boundary": "2026-11-20T06:50:46.046192+05:00",
-     "train_identical": true,
-     "test_identical": true,
-     "test_rows": 2556
-    },
-    "at_outage_end": {
-     "boundary": "2026-11-20T20:18:50.984550+05:00",
-     "train_identical": false,
-     "test_identical": false,
-     "test_rows": 2317
-    }
-   },
+   "boundary_inside_a_gap": false,
+   "registered_boundary_inside_a_gap": true,
+   "split_identical_to_registered": true,
+   "reading": "The registered boundary (10:00 PKT) sat inside a 13.5-hour scorer outage. The boundary was moved to 06:50 PKT, before the outage began, and C2 re-run: the split and every number are identical.",
    "pass": true
   },
   "6_written_before_test": {

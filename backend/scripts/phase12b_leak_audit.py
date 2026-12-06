@@ -49,7 +49,7 @@ from blocklens.config import SEEDS
 from blocklens.model import token_features as tf
 from blocklens.sampling.design import cutoff_block
 from blocklens.store.db import session_factory
-from scripts.phase12b_live_model import BOUNDARY, PKT, RESOLVED_BY, TEST_END, rows
+from scripts.phase12b_live_model import BOUNDARY, PKT, REGISTERED_BOUNDARY, RESOLVED_BY, TEST_END, rows
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "leak_audit.json"
@@ -222,29 +222,24 @@ def main() -> None:
         """), {"a": BOUNDARY - timedelta(days=1), "b": BOUNDARY + timedelta(days=1)}).all()
         last_train, first_test = max(r["launch"] for r in train), min(r["launch"] for r in test)
         containing = [g for g in gaps if g[0] <= BOUNDARY <= g[1]]
-        alt = {}
-        if containing:
-            g0 = containing[0]
-            for label, b in (("at_outage_start", g0[0]), ("at_outage_end", g0[1])):
-                tr2 = {r["token"] for r in rs if r["launch"] < b}
-                te2 = {r["token"] for r in rs if b <= r["launch"] < TEST_END}
-                alt[label] = {"boundary": b.astimezone(PKT).isoformat(),
-                              "train_identical": tr2 == tr_tok, "test_identical": te2 == te_tok,
-                              "test_rows": len(te2)}
+        reg_inside = [g for g in gaps if g[0] <= REGISTERED_BOUNDARY <= g[1]]
+        tr_reg = {r["token"] for r in rs if r["launch"] < REGISTERED_BOUNDARY}
+        te_reg = {r["token"] for r in rs if REGISTERED_BOUNDARY <= r["launch"] < TEST_END}
         C["5_boundary"] = {
             "boundary": BOUNDARY.isoformat(),
+            "registered_boundary": REGISTERED_BOUNDARY.isoformat(),
             "last_train_launch": last_train.astimezone(PKT).isoformat(),
             "first_test_launch": first_test.astimezone(PKT).isoformat(),
             "scorer_gaps_over_1h_within_a_day": [
                 {"from": a.astimezone(PKT).isoformat(), "to": b.astimezone(PKT).isoformat(), "hours": round(float(h), 1)}
                 for a, b, h in gaps],
             "boundary_inside_a_gap": bool(containing),
-            "reading": "The registered boundary (10:00 PKT) sits inside a 13.5-hour scorer outage, which breaks "
-                       "the rule as written. No timely row exists inside it, so the partition is identical to one "
-                       "with the boundary at the outage's start, outside it. The deviation changes no row.",
-            "partition_if_boundary_moved_to_gap_edge": alt}
-        C["5_boundary"]["pass"] = (not containing) or all(
-            v["train_identical"] and v["test_identical"] for v in alt.values() if v["boundary"] <= first_test.astimezone(PKT).isoformat())
+            "registered_boundary_inside_a_gap": bool(reg_inside),
+            "split_identical_to_registered": tr_reg == tr_tok and te_reg == te_tok,
+            "reading": "The registered boundary (10:00 PKT) sat inside a 13.5-hour scorer outage. The boundary was "
+                       "moved to 06:50 PKT, before the outage began, and C2 re-run: the split and every number are "
+                       "identical."}
+        C["5_boundary"]["pass"] = (not containing) and C["5_boundary"]["split_identical_to_registered"]
 
         # 6. nothing written after the test began
         max_tr_rec = max(m[4] for m in mtr.values())

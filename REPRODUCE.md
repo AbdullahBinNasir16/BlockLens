@@ -142,6 +142,40 @@ point. It can be audited instead. `live_prediction` is append-only, every
 row holds its score time, and the exclusion rules are in
 `resolver.VALID_SQL`.
 
+**Live features are logged, not recomputed (found in the Phase 12b leak
+audit).** Every model trained or tested on the live record (C2, C4, the
+recovered-rows gate, the dominance check) reads the features logged at
+scoring time in `live_prediction.features`. Those results reproduce exactly
+from the logged values, or from the exported CSV.
+
+**Recomputing features from the store does not give the same values:**
+- **Infrastructure list:** the scorer's address context (which senders
+  count as infrastructure, over 500 recipients) is rebuilt hourly from the
+  store, and its version was not recorded. Later backfills of earlier
+  blocks have grown it since.
+- **Graph history:** `g_prior_tokens_mean` and the other graph features read
+  other wallets' history, which has also grown.
+- **Measured on 150 test launches** (`reports/recompute_check.json`):
+
+  | Context | Launches with a differing own-window feature (`t_`, `r_`) | Launches with any differing feature |
+  |---|---:|---:|
+  | Today's store | 9 | 84 |
+  | Rebuilt as of each scoring hour (approximate) | 2 | 136 |
+
+  In both, the graph feature `g_prior_tokens_mean` differs on 84 of the 150.
+
+**From now on, the infrastructure list is versioned:**
+- `token_features.write_infra_snapshot` freezes it to
+  `blocklens/graph/known_addresses/infra_snapshots/infra_<version>.json`.
+  The version is the sha256 of the sorted list.
+- `Context(..., infra_snapshot=<version>)` uses a pinned version, and
+  `pools_as_of` limits pools to those created by a date.
+- The snapshot of the store on 6 Dec 2026 is version `04de672a5fc8` (439
+  addresses). Any recomputation for the Phase 12b report pins it.
+- The live scorer still builds its context from the current store. Making
+  it record the version on each row would change the scorer, and is a
+  separate decision.
+
 ---
 
 ## Verification record

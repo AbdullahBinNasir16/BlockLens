@@ -37,7 +37,12 @@ from scripts.phase12_track_d import matrix
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "live_model_c2.json"
 PKT = timezone(timedelta(hours=5))
-BOUNDARY = datetime(2026, 11, 20, 10, 0, tzinfo=PKT)
+# Registered at 10:00 PKT, which the leak audit found inside a scorer outage
+# (20 Nov 06:50:46 to 20:18:50 PKT). Moved to just before the outage begins, so
+# the boundary sits outside it. No timely launch falls between the two, and the
+# re-run is checked to give an identical split (reports/leak_audit.json, check 5).
+REGISTERED_BOUNDARY = datetime(2026, 11, 20, 10, 0, tzinfo=PKT)
+BOUNDARY = datetime(2026, 11, 20, 6, 50, tzinfo=PKT)
 TEST_END = datetime(2026, 11, 24, 12, 0, tzinfo=PKT)
 RESOLVED_BY = "2026-12-05T18:56:00+00:00"
 BREAK = datetime(2026, 11, 2, tzinfo=timezone.utc)

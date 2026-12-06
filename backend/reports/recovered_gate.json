@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-06T10:23:10.176725+00:00",
- "recovered_rows_used": 2947,
+ "generated_at": "2026-12-06T11:50:39.096791+00:00",
+ "recovered_rows_used": 2942,
  "recovered_losses": 203,
  "label_sources": {
-  "pool_price_proxy": 2829,
+  "pool_price_proxy": 2824,
   "resolver_exact": 118
  },
  "strata": {
   "evening_18_24": 574,
   "night_00_06": 1986,
-  "morning_06_12": 387
+  "morning_06_12": 382
  },
  "train_hours_without": {
   "00-06 PKT": 0.064,
@@ -23,7 +23,7 @@
   "06-12 PKT": 0.233,
   "12-18 PKT": 0.248,
   "18-24 PKT": 0.332,
-  "n": 14717
+  "n": 14712
  },
  "test_primary": {
   "launches": 1601,
@@ -36,18 +36,18 @@
    "lift": 22.49
   },
   "with_recovered": {
-   "pr_auc": 0.7966,
-   "lift": 22.37
+   "pr_auc": 0.7918,
+   "lift": 22.24
   },
-  "gain_pr_auc": -0.0041,
+  "gain_pr_auc": -0.0088,
   "ci": [
-   -0.0352,
-   0.0289
+   -0.0366,
+   0.0197
   ]
  },
  "full_window": {
   "without_recovered": 0.9942,
-  "with_recovered": 0.9951
+  "with_recovered": 0.9953
  },
  "keep_recovered": false,
  "proxy_noise_on_recovered": {

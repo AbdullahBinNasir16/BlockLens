@@ -82,7 +82,7 @@ Missed during outages, scored after the fact from their first five minutes
   liquidity already pulled by minute 5, 342; a new pool for an older token,
   112; first five minutes unreadable, 24. These are the scorer's own
   exclusions.
-- **Before the C2 boundary** (usable for the gate): 2,947 rows, 203 losses.
+- **Before the C2 boundary** (usable for the gate): 2,942 rows, 203 losses.
   The 2 to 5 Dec rows fall after the test window and are kept for later
   training.
 
@@ -94,8 +94,11 @@ exactly):
 - The proxy errs in one direction only: about one real loss in seven is
   labelled safe.
 
-**Gate result:** dropped. Adding them changes PR-AUC by −0.004 (interval
-−0.035 to +0.029); see `live_model_c4.md`.
+**Status:** stored, flagged training only, currently unused. Adding the
+2,942 before the boundary changed PR-AUC by −0.009 (interval −0.037 to
++0.020), so they failed the gate (`live_model_c4.md`). They get used only if
+they pass the same gate on a test window with enough night launches. The
+trigger is 50 exactly labelled night losses (`family_v2.md` §4).
 
 ## 3. The research set: historical validation only
 

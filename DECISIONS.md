@@ -2275,3 +2275,49 @@ refinement, not part of this definition.
 - **The mechanism definition is the sensitivity analysis.** The two are
   always reported together, in lift.
 - Downstream "template excluded" figures are recomputed on it.
+
+## Phase 12b: leak audit follow-ups (2026-12-06)
+
+**Night, stated first:** the test could not detect a night effect, because
+the test window is 94% daytime. Night coverage is not shown to fail to
+help; that claim is not supported.
+- **Trigger for the night test:** 50 exactly labelled, template-free night
+  losses (00:00 to 06:00 PKT).
+- At about 17 a week on an always-on host, that is three weeks of stable
+  overnight logging plus about five days of resolution.
+- **If the host runs from 8 Dec 2026, the test is answerable from about
+  3 Jan 2027.**
+- The recovered rows stay stored, flagged training only, and unused until
+  then.
+
+**Primary and sensitivity:**
+- **Primary: the registered C2 window, in lift.** Frozen v1 is 7.7× and
+  `buyer-loss-live-1` 22.5× (1,601 launches, 57 losses, base rate 3.56%).
+- **Sensitivity: the registered mechanism family excluded** (post hoc,
+  `reports/family_v2.md`). Frozen v1 is 3.1× and `buyer-loss-live-1`
+  21.7× (1,568 launches, 24 losses, base rate 1.53%).
+- They are always reported together. The new model's lift is unchanged and
+  v1's falls by more than half.
+
+**Disclosed changes to reported figures** (Phase 12 dominance window, the
+mechanism family excluded):
+
+| Figure | Reported | Now |
+|---|---:|---:|
+| Frozen v1 | 5.7× | **4.1×** [1.3, 8.1] |
+| The live-data refit | 19.9× | **12.7×** [7.4, 20.8] |
+
+**Check 5:** the boundary moved from 20 Nov 10:00 PKT, which was inside a
+13.5-hour scorer outage, to 06:50 PKT, before it.
+- C2 is identical.
+- The recovered-rows result is now −0.009 (interval −0.037 to +0.020):
+  still not used.
+
+**Check 2, reproducibility:**
+- Logged live features cannot be recomputed exactly from today's store
+  (`reports/recompute_check.json`). Model results reproduce exactly from
+  the logged features.
+- The infrastructure list is now versioned. `04de672a5fc8` is pinned for
+  Phase 12b recomputation.
+- **[Decision needed]** whether the live scorer should record the version
+  on each row.
