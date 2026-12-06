@@ -151,7 +151,7 @@ def main() -> None:
         ax.set_ylabel("% of launches", fontsize=6.8)
     axes[0].plot([], [], color=INK, label="all launches")
     axes[0].plot([], [], color="#0072B2", linestyle=(0, (4, 2)), label="template names removed")
-    fig.legend(loc="upper right", fontsize=6.8, ncol=2, bbox_to_anchor=(0.99, 0.965))
+    fig.legend(loc="lower right", fontsize=7.4, ncol=1, bbox_to_anchor=(0.97, 0.12), frameon=False)
     fig.suptitle(f"Hype on the full record: share of launches whose name claims each narrative, 7-day rolling\n"
                  f"n = {len(rows):,} logged launches with a fetched name, "
                  f"{days[0] - timedelta(days=6):%d %b} to {days[-1]:%d %b %Y} (UTC); y-axes differ by panel",

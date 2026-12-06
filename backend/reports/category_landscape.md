@@ -135,11 +135,48 @@ to say something.
   heavier resolver coverage weigh more. Shares within a week are still
   comparable.
 
-**What the hype panels show:**
-- **The RWA wave is the template.** With the template, RWA's share rises
-  from 12% to 25% of launches across November. Without it, RWA's share stays
-  between 11% and 16%. The narrative wave in "oil and state funds" is one
-  operation's launch rate, not a market-wide narrative.
+**Two versions of the hype series. Say which is shown:**
+
+| Version | Built from | Files |
+|---|---|---|
+| **Full record (use this one)** | Every logged launch, scored or not: 101,634, from 19 Oct to 5 Dec 2026. It does not depend on resolver coverage. | `category_hype_full_record.{pdf,svg}`, `category_rwa_test_full_record.{pdf,svg}`; `reports/category_hype_full.json` (`python -m scripts.category_hype_full`) |
+| Resolved only | Resolved launches only, 26 Oct to 25 Nov. Weeks with heavier resolver coverage carry more weight. | `category_hype_all`, `category_hype_template_free` |
+
+**The template on the full record.** Unscored launches have no minute-5
+reserve, so the template cannot be flagged on them directly.
+- **The full record uses a measured proxy:** an exact match on a template
+  launch's name and symbol (105 distinct names).
+- **On scored launches,** the proxy is 93% template (precision) and catches
+  100% of template launches (recall).
+- **Its limit:** new template names never seen among scored launches are
+  missed.
+
+**The RWA re-test on the full record (2026-12-07): the finding survives
+only in part.** The resolved-only claim was that the RWA wave is one
+operation. On the full record:
+- **From about 25 Nov,** RWA's high share (about 19 to 22% of launches) is
+  template-named launches. With them removed, RWA falls to about 7%.
+- **But from about 13 to 25 Nov, RWA rose without them too,** from about 8%
+  to 16%.
+  - Of the 471 of those launches that were scored, **none** are template.
+  - They are fund and stock lookalikes: "National Oil Truts Fund", "Seal
+    Fund", "United States Energy Fund", "SPX6900", "ArcStocks".
+- **So "the RWA wave is one operation" is too strong.** A real RWA
+  narrative rise in mid-November came first. The template then made up most
+  of RWA launches from late November.
+- **What the resolved-only panel showed** (template-free RWA flat at 11 to
+  16%) came from its coverage weighting.
+
+**New on the full record:**
+- **A quantum wave in December:** from about 0.2% to 1.8% of launches in
+  the first week of December, 478 launches ("Post-Quantum BIPS", "Quantum
+  Resistant Ledger", "Quantum Cat").
+  - 24 of the 45 that were scored are template launches.
+  - Most have not resolved, so their loss rate is not known.
+- **The Gaming bump in mid-November** (GTA 6) is confirmed.
+- **AI's share fell** from about 6% to 3% in early December.
+
+**Earlier readings from the resolved-only panels:**
 - **Majors names fell out of fashion:** 9% of launches in late October, 2 to
   3.5% by late November, with or without the template.
 - **Meme's apparent decline is dilution.** It falls from 11% to 7% with the
@@ -147,6 +184,13 @@ to say something.
 - **Privacy faded:** 1.8% to under 0.5%.
 - **Gaming had a mid-November bump:** 1% to 3 to 4%, with GTA 6 names.
 - **AI is steady:** 6 to 8% throughout.
+
+**These resolved-only readings are superseded where the full record
+differs:**
+- **Meme falls even with template names removed** (about 10% to 5% by
+  early December), so it is not only dilution.
+- **Majors is uneven** (7% to 4%, back to 9%, then 4%), not a steady fall.
+- **AI** is steady until late November, then falls (see above).
 
 ## 5. The as-of prior (built, leak-tested, not used)
 
