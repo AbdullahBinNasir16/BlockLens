@@ -1,0 +1,2323 @@
+{
+ "generated_at": "2026-12-06T17:35:37.077067+00:00",
+ "taxonomy": "taxonomy_v1",
+ "taxonomy_written_at": "2026-12-06T17:40:00Z",
+ "fetch": {
+  "fetched": 17114,
+  "fetched_by_status": {
+   "failed": 3,
+   "partial": 23,
+   "ok": 17088
+  },
+  "resolved_in_record": 14690
+ },
+ "launches_with_name": 14965,
+ "resolved_with_name": 14690,
+ "all": {
+  "resolved": 14690,
+  "losses": 2005,
+  "base_rate": 0.1365,
+  "coverage_resolved": 0.4628,
+  "coverage_resolved_without_generic": 0.4163,
+  "unclassified": {
+   "resolved": 7891,
+   "loss_rate": 0.1409
+  },
+  "invisible_chars": {
+   "invisible": {
+    "launches": 482,
+    "resolved": 482,
+    "losses": 437,
+    "loss_rate": 0.9066,
+    "loss_rate_ci": [
+     0.8774,
+     0.9295
+    ],
+    "insufficient": false,
+    "template_share": 0.963
+   }
+  },
+  "categories": {
+   "RWA": {
+    "launches": 2472,
+    "resolved": 2358,
+    "losses": 774,
+    "loss_rate": 0.3282,
+    "loss_rate_ci": [
+     0.3096,
+     0.3475
+    ],
+    "insufficient": false,
+    "template_share": 0.313
+   },
+   "Meme": {
+    "launches": 1427,
+    "resolved": 1417,
+    "losses": 11,
+    "loss_rate": 0.0078,
+    "loss_rate_ci": [
+     0.0043,
+     0.0138
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Infra": {
+    "launches": 1094,
+    "resolved": 1070,
+    "losses": 21,
+    "loss_rate": 0.0196,
+    "loss_rate_ci": [
+     0.0129,
+     0.0298
+    ],
+    "insufficient": false,
+    "template_share": 0.012
+   },
+   "Majors": {
+    "launches": 1015,
+    "resolved": 995,
+    "losses": 12,
+    "loss_rate": 0.0121,
+    "loss_rate_ci": [
+     0.0069,
+     0.021
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI": {
+    "launches": 963,
+    "resolved": 952,
+    "losses": 64,
+    "loss_rate": 0.0672,
+    "loss_rate_ci": [
+     0.053,
+     0.0849
+    ],
+    "insufficient": false,
+    "template_share": 0.053
+   },
+   "DeFi": {
+    "launches": 275,
+    "resolved": 258,
+    "losses": 9,
+    "loss_rate": 0.0349,
+    "loss_rate_ci": [
+     0.0185,
+     0.065
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Gaming": {
+    "launches": 253,
+    "resolved": 248,
+    "losses": 11,
+    "loss_rate": 0.0444,
+    "loss_rate_ci": [
+     0.0249,
+     0.0777
+    ],
+    "insufficient": false,
+    "template_share": 0.032
+   },
+   "Self-declared test or rug": {
+    "launches": 159,
+    "resolved": 153,
+    "losses": 2,
+    "loss_rate": 0.0131,
+    "loss_rate_ci": [
+     0.0036,
+     0.0464
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Privacy": {
+    "launches": 132,
+    "resolved": 132,
+    "losses": 14,
+    "loss_rate": 0.1061,
+    "loss_rate_ci": [
+     0.0642,
+     0.1702
+    ],
+    "insufficient": false,
+    "template_share": 0.068
+   },
+   "Get rich": {
+    "launches": 113,
+    "resolved": 112,
+    "losses": 4,
+    "loss_rate": 0.0357,
+    "loss_rate_ci": [
+     0.014,
+     0.0882
+    ],
+    "insufficient": false,
+    "template_share": 0.009
+   },
+   "Social": {
+    "launches": 82,
+    "resolved": 80,
+    "losses": 2,
+    "loss_rate": 0.025,
+    "loss_rate_ci": [
+     0.0069,
+     0.0866
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Quantum": {
+    "launches": 36,
+    "resolved": 36,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.0964
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "ZK": {
+    "launches": 31,
+    "resolved": 31,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.1103
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "DePIN": {
+    "launches": 11,
+    "resolved": 11,
+    "losses": 0,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   }
+  },
+  "subcategories": {
+   "RWA/Oil and state funds": {
+    "launches": 2108,
+    "resolved": 1995,
+    "losses": 744,
+    "loss_rate": 0.3729,
+    "loss_rate_ci": [
+     0.352,
+     0.3944
+    ],
+    "insufficient": false,
+    "template_share": 0.354
+   },
+   "Meme/Animals": {
+    "launches": 851,
+    "resolved": 845,
+    "losses": 9,
+    "loss_rate": 0.0107,
+    "loss_rate_ci": [
+     0.0056,
+     0.0201
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "RWA/Equities and ETFs": {
+    "launches": 446,
+    "resolved": 445,
+    "losses": 91,
+    "loss_rate": 0.2045,
+    "loss_rate_ci": [
+     0.1696,
+     0.2444
+    ],
+    "insufficient": false,
+    "template_share": 0.22
+   },
+   "Majors/Stablecoin names": {
+    "launches": 381,
+    "resolved": 368,
+    "losses": 2,
+    "loss_rate": 0.0054,
+    "loss_rate_ci": [
+     0.0015,
+     0.0196
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Agents": {
+    "launches": 330,
+    "resolved": 328,
+    "losses": 8,
+    "loss_rate": 0.0244,
+    "loss_rate_ci": [
+     0.0124,
+     0.0474
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Model brands": {
+    "launches": 311,
+    "resolved": 309,
+    "losses": 52,
+    "loss_rate": 0.1683,
+    "loss_rate_ci": [
+     0.1307,
+     0.214
+    ],
+    "insufficient": false,
+    "template_share": 0.164
+   },
+   "Infra/Launchpads": {
+    "launches": 289,
+    "resolved": 286,
+    "losses": 8,
+    "loss_rate": 0.028,
+    "loss_rate_ci": [
+     0.0142,
+     0.0542
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Meme/Celebrity and politics": {
+    "launches": 185,
+    "resolved": 184,
+    "losses": 2,
+    "loss_rate": 0.0109,
+    "loss_rate_ci": [
+     0.003,
+     0.0388
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Majors/Wrapped": {
+    "launches": 124,
+    "resolved": 122,
+    "losses": 2,
+    "loss_rate": 0.0164,
+    "loss_rate_ci": [
+     0.0045,
+     0.0578
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Gaming/Gambling": {
+    "launches": 66,
+    "resolved": 66,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.055
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "RWA/Metals": {
+    "launches": 36,
+    "resolved": 36,
+    "losses": 1,
+    "loss_rate": 0.0278,
+    "loss_rate_ci": [
+     0.0049,
+     0.1417
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Robotics": {
+    "launches": 27,
+    "resolved": 26,
+    "losses": 0,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   },
+   "RWA/Bonds": {
+    "launches": 11,
+    "resolved": 11,
+    "losses": 1,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   }
+  },
+  "cooccurrence": {
+   "Infra|Majors": 191,
+   "Majors|RWA": 181,
+   "DeFi|RWA": 84,
+   "AI|Infra": 56,
+   "Majors|Meme": 55,
+   "Infra|Meme": 53,
+   "Infra|RWA": 48,
+   "AI|Meme": 40,
+   "Gaming|Infra": 39,
+   "DeFi|Majors": 34,
+   "Meme|RWA": 32,
+   "Majors|Privacy": 30,
+   "Privacy|RWA": 27,
+   "AI|Majors": 25,
+   "DeFi|Infra": 25,
+   "Self-declared test or rug|ZK": 24,
+   "Meme|Quantum": 23,
+   "Get rich|RWA": 21,
+   "AI|RWA": 19,
+   "Get rich|Meme": 19,
+   "Get rich|Majors": 19,
+   "Gaming|Meme": 17,
+   "AI|DeFi": 15,
+   "AI|Gaming": 12,
+   "Meme|Privacy": 10,
+   "Gaming|Majors": 8,
+   "Infra|Social": 7,
+   "AI|Privacy": 5,
+   "Get rich|Infra": 5,
+   "DeFi|Meme": 5,
+   "Meme|Self-declared test or rug": 5,
+   "AI|Social": 5,
+   "Infra|Privacy": 4,
+   "Majors|Self-declared test or rug": 4,
+   "AI|DePIN": 4,
+   "DeFi|Privacy": 3,
+   "Majors|Quantum": 3,
+   "RWA|Self-declared test or rug": 3,
+   "Get rich|Privacy": 2,
+   "AI|Get rich": 2,
+   "Gaming|RWA": 2,
+   "DeFi|Get rich": 2,
+   "DeFi|Quantum": 1,
+   "DePIN|Majors": 1,
+   "AI|Self-declared test or rug": 1,
+   "DeFi|Self-declared test or rug": 1,
+   "DeFi|Gaming": 1,
+   "Get rich|Quantum": 1,
+   "Privacy|Quantum": 1,
+   "Meme|Social": 1,
+   "Infra|Self-declared test or rug": 1,
+   "Majors|Social": 1,
+   "Gaming|Social": 1,
+   "Infra|Quantum": 1,
+   "RWA|ZK": 1
+  },
+  "hype_weekly": {
+   "2026-W43": {
+    "launches": 3842,
+    "AI": {
+     "n": 233,
+     "share": 0.0606
+    },
+    "DePIN": {
+     "n": 4,
+     "share": 0.001
+    },
+    "Privacy": {
+     "n": 54,
+     "share": 0.0141
+    },
+    "ZK": {
+     "n": 5,
+     "share": 0.0013
+    },
+    "Quantum": {
+     "n": 14,
+     "share": 0.0036
+    },
+    "RWA": {
+     "n": 467,
+     "share": 0.1216
+    },
+    "Majors": {
+     "n": 360,
+     "share": 0.0937
+    },
+    "Meme": {
+     "n": 454,
+     "share": 0.1182
+    },
+    "Gaming": {
+     "n": 73,
+     "share": 0.019
+    },
+    "DeFi": {
+     "n": 106,
+     "share": 0.0276
+    },
+    "Infra": {
+     "n": 291,
+     "share": 0.0757
+    },
+    "Social": {
+     "n": 20,
+     "share": 0.0052
+    },
+    "Get rich": {
+     "n": 50,
+     "share": 0.013
+    },
+    "Self-declared test or rug": {
+     "n": 45,
+     "share": 0.0117
+    }
+   },
+   "2026-W44": {
+    "launches": 3772,
+    "AI": {
+     "n": 264,
+     "share": 0.07
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0003
+    },
+    "Privacy": {
+     "n": 53,
+     "share": 0.0141
+    },
+    "ZK": {
+     "n": 9,
+     "share": 0.0024
+    },
+    "Quantum": {
+     "n": 10,
+     "share": 0.0027
+    },
+    "RWA": {
+     "n": 502,
+     "share": 0.1331
+    },
+    "Majors": {
+     "n": 322,
+     "share": 0.0854
+    },
+    "Meme": {
+     "n": 377,
+     "share": 0.0999
+    },
+    "Gaming": {
+     "n": 37,
+     "share": 0.0098
+    },
+    "DeFi": {
+     "n": 82,
+     "share": 0.0217
+    },
+    "Infra": {
+     "n": 337,
+     "share": 0.0893
+    },
+    "Social": {
+     "n": 42,
+     "share": 0.0111
+    },
+    "Get rich": {
+     "n": 26,
+     "share": 0.0069
+    },
+    "Self-declared test or rug": {
+     "n": 36,
+     "share": 0.0095
+    }
+   },
+   "2026-W45": {
+    "launches": 2287,
+    "AI": {
+     "n": 144,
+     "share": 0.063
+    },
+    "DePIN": {
+     "n": 4,
+     "share": 0.0017
+    },
+    "Privacy": {
+     "n": 16,
+     "share": 0.007
+    },
+    "ZK": {
+     "n": 5,
+     "share": 0.0022
+    },
+    "Quantum": {
+     "n": 4,
+     "share": 0.0017
+    },
+    "RWA": {
+     "n": 333,
+     "share": 0.1456
+    },
+    "Majors": {
+     "n": 174,
+     "share": 0.0761
+    },
+    "Meme": {
+     "n": 224,
+     "share": 0.0979
+    },
+    "Gaming": {
+     "n": 28,
+     "share": 0.0122
+    },
+    "DeFi": {
+     "n": 35,
+     "share": 0.0153
+    },
+    "Infra": {
+     "n": 223,
+     "share": 0.0975
+    },
+    "Social": {
+     "n": 8,
+     "share": 0.0035
+    },
+    "Get rich": {
+     "n": 11,
+     "share": 0.0048
+    },
+    "Self-declared test or rug": {
+     "n": 18,
+     "share": 0.0079
+    }
+   },
+   "2026-W47": {
+    "launches": 3768,
+    "AI": {
+     "n": 237,
+     "share": 0.0629
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0003
+    },
+    "Privacy": {
+     "n": 5,
+     "share": 0.0013
+    },
+    "ZK": {
+     "n": 10,
+     "share": 0.0027
+    },
+    "Quantum": {
+     "n": 7,
+     "share": 0.0019
+    },
+    "RWA": {
+     "n": 841,
+     "share": 0.2232
+    },
+    "Majors": {
+     "n": 106,
+     "share": 0.0281
+    },
+    "Meme": {
+     "n": 283,
+     "share": 0.0751
+    },
+    "Gaming": {
+     "n": 103,
+     "share": 0.0273
+    },
+    "DeFi": {
+     "n": 40,
+     "share": 0.0106
+    },
+    "Infra": {
+     "n": 190,
+     "share": 0.0504
+    },
+    "Social": {
+     "n": 4,
+     "share": 0.0011
+    },
+    "Get rich": {
+     "n": 13,
+     "share": 0.0035
+    },
+    "Self-declared test or rug": {
+     "n": 51,
+     "share": 0.0135
+    }
+   },
+   "2026-W48": {
+    "launches": 1296,
+    "AI": {
+     "n": 85,
+     "share": 0.0656
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0008
+    },
+    "Privacy": {
+     "n": 4,
+     "share": 0.0031
+    },
+    "ZK": {
+     "n": 2,
+     "share": 0.0015
+    },
+    "Quantum": {
+     "n": 1,
+     "share": 0.0008
+    },
+    "RWA": {
+     "n": 329,
+     "share": 0.2539
+    },
+    "Majors": {
+     "n": 53,
+     "share": 0.0409
+    },
+    "Meme": {
+     "n": 89,
+     "share": 0.0687
+    },
+    "Gaming": {
+     "n": 12,
+     "share": 0.0093
+    },
+    "DeFi": {
+     "n": 12,
+     "share": 0.0093
+    },
+    "Infra": {
+     "n": 53,
+     "share": 0.0409
+    },
+    "Social": {
+     "n": 8,
+     "share": 0.0062
+    },
+    "Get rich": {
+     "n": 13,
+     "share": 0.01
+    },
+    "Self-declared test or rug": {
+     "n": 9,
+     "share": 0.0069
+    }
+   }
+  },
+  "asof_prior": {
+   "K": 30,
+   "leakage_test": {
+    "checked": 500,
+    "mismatches": 0,
+    "rule": "contributors to the prior at t are exactly the category's launches with resolved_at < t; brute-force recompute agrees on every sampled (launch, category); no launch contributes to its own prior"
+   },
+   "at_latest_launch": {
+    "Meme": {
+     "t": "2026-11-25T07:34:07.200000+05:00",
+     "members_resolved_before": 1221,
+     "losses": 7,
+     "prior": 0.0074,
+     "global_base_before": 0.0741
+    },
+    "Infra": {
+     "t": "2026-11-24T19:07:21.200000+05:00",
+     "members_resolved_before": 944,
+     "losses": 20,
+     "prior": 0.0228,
+     "global_base_before": 0.0737
+    },
+    "Privacy": {
+     "t": "2026-11-23T23:58:27+05:00",
+     "members_resolved_before": 123,
+     "losses": 12,
+     "prior": 0.0921,
+     "global_base_before": 0.0698
+    },
+    "Majors": {
+     "t": "2026-11-25T07:09:37.400000+05:00",
+     "members_resolved_before": 923,
+     "losses": 12,
+     "prior": 0.0149,
+     "global_base_before": 0.0741
+    },
+    "RWA": {
+     "t": "2026-11-25T07:51:17.200000+05:00",
+     "members_resolved_before": 1652,
+     "losses": 278,
+     "prior": 0.1666,
+     "global_base_before": 0.0741
+    },
+    "Self-declared test or rug": {
+     "t": "2026-11-25T07:31:57.800000+05:00",
+     "members_resolved_before": 138,
+     "losses": 2,
+     "prior": 0.0251,
+     "global_base_before": 0.0741
+    },
+    "Gaming": {
+     "t": "2026-11-25T07:40:12+05:00",
+     "members_resolved_before": 223,
+     "losses": 10,
+     "prior": 0.0483,
+     "global_base_before": 0.0741
+    },
+    "DeFi": {
+     "t": "2026-11-24T18:53:55.400000+05:00",
+     "members_resolved_before": 234,
+     "losses": 9,
+     "prior": 0.0425,
+     "global_base_before": 0.0737
+    },
+    "AI": {
+     "t": "2026-11-25T07:51:06.400000+05:00",
+     "members_resolved_before": 753,
+     "losses": 16,
+     "prior": 0.0233,
+     "global_base_before": 0.0741
+    },
+    "Get rich": {
+     "t": "2026-11-24T17:19:06.600000+05:00",
+     "members_resolved_before": 94,
+     "losses": 3,
+     "prior": 0.0419,
+     "global_base_before": 0.0731
+    },
+    "Social": {
+     "t": "2026-11-23T17:23:20+05:00",
+     "members_resolved_before": 71,
+     "losses": 2,
+     "prior": 0.0405,
+     "global_base_before": 0.0695
+    },
+    "Quantum": {
+     "t": "2026-11-23T09:12:00.800000+05:00",
+     "members_resolved_before": 31,
+     "losses": 0,
+     "prior": 0.0317,
+     "global_base_before": 0.0645
+    },
+    "ZK": {
+     "t": "2026-11-24T18:38:33+05:00",
+     "members_resolved_before": 25,
+     "losses": 0,
+     "prior": 0.0402,
+     "global_base_before": 0.0737
+    },
+    "DePIN": {
+     "t": "2026-11-23T21:41:19+05:00",
+     "members_resolved_before": 9,
+     "losses": 0,
+     "prior": 0.0537,
+     "global_base_before": 0.0698
+    }
+   }
+  },
+  "hype_daily_7d": {
+   "days": [
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25"
+   ],
+   "share_pct_7d": {
+    "AI": [
+     6.172,
+     6.606,
+     6.42,
+     6.93,
+     7.152,
+     6.772,
+     6.999,
+     6.789,
+     7.165,
+     6.437,
+     6.424,
+     6.296,
+     6.466,
+     6.314,
+     5.899,
+     5.473,
+     6.096,
+     6.29,
+     6.613,
+     6.426,
+     6.364
+    ],
+    "DePIN": [
+     0.088,
+     0.085,
+     0.062,
+     0.045,
+     0.051,
+     0.054,
+     0.027,
+     0.026,
+     0.085,
+     0.056,
+     0.116,
+     0.117,
+     0.112,
+     0.111,
+     0.116,
+     0.059,
+     0.089,
+     0.027,
+     0.047,
+     0.049,
+     0.053
+    ],
+    "Privacy": [
+     1.795,
+     1.292,
+     1.205,
+     1.159,
+     1.158,
+     1.263,
+     1.405,
+     0.763,
+     0.733,
+     0.756,
+     0.872,
+     0.874,
+     0.618,
+     0.443,
+     0.347,
+     0.263,
+     0.149,
+     0.133,
+     0.213,
+     0.222,
+     0.241
+    ],
+    "ZK": [
+     0.131,
+     0.127,
+     0.208,
+     0.25,
+     0.232,
+     0.215,
+     0.239,
+     0.237,
+     0.254,
+     0.196,
+     0.203,
+     0.233,
+     0.225,
+     0.222,
+     0.231,
+     0.293,
+     0.268,
+     0.265,
+     0.236,
+     0.247,
+     0.241
+    ],
+    "Quantum": [
+     0.394,
+     0.36,
+     0.332,
+     0.273,
+     0.309,
+     0.269,
+     0.265,
+     0.211,
+     0.226,
+     0.224,
+     0.203,
+     0.146,
+     0.169,
+     0.166,
+     0.145,
+     0.176,
+     0.178,
+     0.186,
+     0.189,
+     0.173,
+     0.16
+    ],
+    "RWA": [
+     12.06,
+     11.687,
+     12.238,
+     12.361,
+     12.76,
+     12.739,
+     13.309,
+     13.553,
+     15.12,
+     15.757,
+     14.709,
+     14.719,
+     15.491,
+     16.062,
+     17.582,
+     18.174,
+     20.309,
+     22.32,
+     22.721,
+     24.296,
+     24.679
+    ],
+    "Majors": [
+     8.733,
+     8.49,
+     8.976,
+     9.021,
+     9.39,
+     9.164,
+     8.537,
+     8.789,
+     8.942,
+     8.312,
+     7.907,
+     7.345,
+     6.55,
+     7.006,
+     5.957,
+     4.829,
+     3.152,
+     2.813,
+     3.094,
+     3.04,
+     2.139
+    ],
+    "Meme": [
+     11.381,
+     11.306,
+     11.781,
+     11.611,
+     10.548,
+     10.185,
+     9.995,
+     10.053,
+     9.817,
+     9.292,
+     9.477,
+     9.735,
+     9.277,
+     9.416,
+     8.676,
+     8.692,
+     7.791,
+     7.511,
+     7.581,
+     6.995,
+     6.845
+    ],
+    "Gaming": [
+     1.817,
+     1.694,
+     1.517,
+     1.25,
+     1.029,
+     0.914,
+     0.981,
+     1.263,
+     1.269,
+     1.147,
+     1.134,
+     1.341,
+     1.884,
+     2.409,
+     2.429,
+     2.897,
+     2.944,
+     2.734,
+     2.409,
+     2.027,
+     1.497
+    ],
+    "DeFi": [
+     2.561,
+     2.477,
+     2.369,
+     2.477,
+     2.444,
+     2.123,
+     2.174,
+     2.289,
+     2.2,
+     2.071,
+     1.86,
+     1.953,
+     1.574,
+     1.662,
+     1.359,
+     1.171,
+     1.041,
+     1.062,
+     0.945,
+     0.989,
+     0.722
+    ],
+    "Infra": [
+     7.923,
+     8.617,
+     9.433,
+     9.316,
+     10.214,
+     9.755,
+     8.934,
+     9.737,
+     9.111,
+     8.2,
+     8.43,
+     8.19,
+     8.49,
+     8.474,
+     6.536,
+     6.38,
+     5.561,
+     5.042,
+     5.054,
+     4.375,
+     4.278
+    ],
+    "Social": [
+     0.591,
+     0.953,
+     0.935,
+     1.068,
+     1.183,
+     1.182,
+     1.113,
+     1.079,
+     0.621,
+     0.504,
+     0.378,
+     0.379,
+     0.281,
+     0.277,
+     0.145,
+     0.146,
+     0.149,
+     0.106,
+     0.283,
+     0.247,
+     0.267
+    ],
+    "Get rich": [
+     1.335,
+     1.101,
+     0.935,
+     1.068,
+     1.106,
+     0.672,
+     0.689,
+     0.447,
+     0.508,
+     0.588,
+     0.436,
+     0.525,
+     0.506,
+     0.526,
+     0.492,
+     0.41,
+     0.297,
+     0.345,
+     0.496,
+     0.519,
+     0.481
+    ],
+    "Self-declared test or rug": [
+     1.029,
+     1.037,
+     1.08,
+     1.159,
+     1.029,
+     1.021,
+     0.954,
+     1.079,
+     0.931,
+     0.756,
+     0.698,
+     0.845,
+     1.406,
+     1.44,
+     1.562,
+     1.551,
+     1.457,
+     1.354,
+     1.181,
+     0.667,
+     0.695
+    ]
+   }
+  }
+ },
+ "template_free": {
+  "resolved": 12830,
+  "losses": 288,
+  "base_rate": 0.0224,
+  "coverage_resolved": 0.4645,
+  "coverage_resolved_without_generic": 0.4111,
+  "unclassified": {
+   "resolved": 6871,
+   "loss_rate": 0.0226
+  },
+  "invisible_chars": {
+   "invisible": {
+    "launches": 18,
+    "resolved": 18,
+    "losses": 1,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   }
+  },
+  "categories": {
+   "RWA": {
+    "launches": 1698,
+    "resolved": 1584,
+    "losses": 74,
+    "loss_rate": 0.0467,
+    "loss_rate_ci": [
+     0.0374,
+     0.0583
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Meme": {
+    "launches": 1427,
+    "resolved": 1417,
+    "losses": 11,
+    "loss_rate": 0.0078,
+    "loss_rate_ci": [
+     0.0043,
+     0.0138
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Infra": {
+    "launches": 1081,
+    "resolved": 1057,
+    "losses": 12,
+    "loss_rate": 0.0114,
+    "loss_rate_ci": [
+     0.0065,
+     0.0197
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Majors": {
+    "launches": 1015,
+    "resolved": 995,
+    "losses": 12,
+    "loss_rate": 0.0121,
+    "loss_rate_ci": [
+     0.0069,
+     0.021
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI": {
+    "launches": 912,
+    "resolved": 901,
+    "losses": 17,
+    "loss_rate": 0.0189,
+    "loss_rate_ci": [
+     0.0118,
+     0.03
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "DeFi": {
+    "launches": 275,
+    "resolved": 258,
+    "losses": 9,
+    "loss_rate": 0.0349,
+    "loss_rate_ci": [
+     0.0185,
+     0.065
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Gaming": {
+    "launches": 245,
+    "resolved": 240,
+    "losses": 5,
+    "loss_rate": 0.0208,
+    "loss_rate_ci": [
+     0.0089,
+     0.0478
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Self-declared test or rug": {
+    "launches": 159,
+    "resolved": 153,
+    "losses": 2,
+    "loss_rate": 0.0131,
+    "loss_rate_ci": [
+     0.0036,
+     0.0464
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Privacy": {
+    "launches": 123,
+    "resolved": 123,
+    "losses": 6,
+    "loss_rate": 0.0488,
+    "loss_rate_ci": [
+     0.0225,
+     0.1023
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Get rich": {
+    "launches": 112,
+    "resolved": 111,
+    "losses": 4,
+    "loss_rate": 0.036,
+    "loss_rate_ci": [
+     0.0141,
+     0.089
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Social": {
+    "launches": 82,
+    "resolved": 80,
+    "losses": 2,
+    "loss_rate": 0.025,
+    "loss_rate_ci": [
+     0.0069,
+     0.0866
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Quantum": {
+    "launches": 36,
+    "resolved": 36,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.0964
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "ZK": {
+    "launches": 31,
+    "resolved": 31,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.1103
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "DePIN": {
+    "launches": 11,
+    "resolved": 11,
+    "losses": 0,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   }
+  },
+  "subcategories": {
+   "RWA/Oil and state funds": {
+    "launches": 1362,
+    "resolved": 1249,
+    "losses": 71,
+    "loss_rate": 0.0568,
+    "loss_rate_ci": [
+     0.0453,
+     0.0711
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Meme/Animals": {
+    "launches": 851,
+    "resolved": 845,
+    "losses": 9,
+    "loss_rate": 0.0107,
+    "loss_rate_ci": [
+     0.0056,
+     0.0201
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Majors/Stablecoin names": {
+    "launches": 381,
+    "resolved": 368,
+    "losses": 2,
+    "loss_rate": 0.0054,
+    "loss_rate_ci": [
+     0.0015,
+     0.0196
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "RWA/Equities and ETFs": {
+    "launches": 348,
+    "resolved": 347,
+    "losses": 4,
+    "loss_rate": 0.0115,
+    "loss_rate_ci": [
+     0.0045,
+     0.0293
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Agents": {
+    "launches": 330,
+    "resolved": 328,
+    "losses": 8,
+    "loss_rate": 0.0244,
+    "loss_rate_ci": [
+     0.0124,
+     0.0474
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Infra/Launchpads": {
+    "launches": 289,
+    "resolved": 286,
+    "losses": 8,
+    "loss_rate": 0.028,
+    "loss_rate_ci": [
+     0.0142,
+     0.0542
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Model brands": {
+    "launches": 260,
+    "resolved": 258,
+    "losses": 5,
+    "loss_rate": 0.0194,
+    "loss_rate_ci": [
+     0.0083,
+     0.0446
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Meme/Celebrity and politics": {
+    "launches": 185,
+    "resolved": 184,
+    "losses": 2,
+    "loss_rate": 0.0109,
+    "loss_rate_ci": [
+     0.003,
+     0.0388
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Majors/Wrapped": {
+    "launches": 124,
+    "resolved": 122,
+    "losses": 2,
+    "loss_rate": 0.0164,
+    "loss_rate_ci": [
+     0.0045,
+     0.0578
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "Gaming/Gambling": {
+    "launches": 66,
+    "resolved": 66,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "loss_rate_ci": [
+     0.0,
+     0.055
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "RWA/Metals": {
+    "launches": 36,
+    "resolved": 36,
+    "losses": 1,
+    "loss_rate": 0.0278,
+    "loss_rate_ci": [
+     0.0049,
+     0.1417
+    ],
+    "insufficient": false,
+    "template_share": 0.0
+   },
+   "AI/Robotics": {
+    "launches": 27,
+    "resolved": 26,
+    "losses": 0,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   },
+   "RWA/Bonds": {
+    "launches": 11,
+    "resolved": 11,
+    "losses": 1,
+    "loss_rate": null,
+    "loss_rate_ci": null,
+    "insufficient": true,
+    "template_share": 0.0
+   }
+  },
+  "cooccurrence": {
+   "Infra|Majors": 191,
+   "Majors|RWA": 181,
+   "DeFi|RWA": 84,
+   "AI|Infra": 56,
+   "Majors|Meme": 55,
+   "Infra|Meme": 53,
+   "AI|Meme": 40,
+   "Infra|RWA": 38,
+   "Gaming|Infra": 36,
+   "DeFi|Majors": 34,
+   "Meme|RWA": 32,
+   "Majors|Privacy": 30,
+   "Privacy|RWA": 26,
+   "AI|Majors": 25,
+   "DeFi|Infra": 25,
+   "Self-declared test or rug|ZK": 24,
+   "Meme|Quantum": 23,
+   "Get rich|RWA": 20,
+   "Get rich|Meme": 19,
+   "Get rich|Majors": 19,
+   "AI|RWA": 18,
+   "Gaming|Meme": 17,
+   "AI|DeFi": 15,
+   "AI|Gaming": 12,
+   "Meme|Privacy": 10,
+   "Gaming|Majors": 8,
+   "Infra|Social": 7,
+   "AI|Privacy": 5,
+   "Get rich|Infra": 5,
+   "DeFi|Meme": 5,
+   "Meme|Self-declared test or rug": 5,
+   "AI|Social": 5,
+   "Infra|Privacy": 4,
+   "Majors|Self-declared test or rug": 4,
+   "AI|DePIN": 4,
+   "DeFi|Privacy": 3,
+   "Majors|Quantum": 3,
+   "RWA|Self-declared test or rug": 3,
+   "Get rich|Privacy": 2,
+   "AI|Get rich": 2,
+   "Gaming|RWA": 2,
+   "DeFi|Get rich": 2,
+   "DeFi|Quantum": 1,
+   "DePIN|Majors": 1,
+   "AI|Self-declared test or rug": 1,
+   "DeFi|Self-declared test or rug": 1,
+   "DeFi|Gaming": 1,
+   "Get rich|Quantum": 1,
+   "Privacy|Quantum": 1,
+   "Meme|Social": 1,
+   "Infra|Self-declared test or rug": 1,
+   "Majors|Social": 1,
+   "Gaming|Social": 1,
+   "Infra|Quantum": 1,
+   "RWA|ZK": 1
+  },
+  "hype_weekly": {
+   "2026-W43": {
+    "launches": 3830,
+    "AI": {
+     "n": 233,
+     "share": 0.0608
+    },
+    "DePIN": {
+     "n": 4,
+     "share": 0.001
+    },
+    "Privacy": {
+     "n": 53,
+     "share": 0.0138
+    },
+    "ZK": {
+     "n": 5,
+     "share": 0.0013
+    },
+    "Quantum": {
+     "n": 14,
+     "share": 0.0037
+    },
+    "RWA": {
+     "n": 458,
+     "share": 0.1196
+    },
+    "Majors": {
+     "n": 360,
+     "share": 0.094
+    },
+    "Meme": {
+     "n": 454,
+     "share": 0.1185
+    },
+    "Gaming": {
+     "n": 73,
+     "share": 0.0191
+    },
+    "DeFi": {
+     "n": 106,
+     "share": 0.0277
+    },
+    "Infra": {
+     "n": 291,
+     "share": 0.076
+    },
+    "Social": {
+     "n": 20,
+     "share": 0.0052
+    },
+    "Get rich": {
+     "n": 49,
+     "share": 0.0128
+    },
+    "Self-declared test or rug": {
+     "n": 45,
+     "share": 0.0117
+    }
+   },
+   "2026-W44": {
+    "launches": 3759,
+    "AI": {
+     "n": 264,
+     "share": 0.0702
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0003
+    },
+    "Privacy": {
+     "n": 53,
+     "share": 0.0141
+    },
+    "ZK": {
+     "n": 9,
+     "share": 0.0024
+    },
+    "Quantum": {
+     "n": 10,
+     "share": 0.0027
+    },
+    "RWA": {
+     "n": 501,
+     "share": 0.1333
+    },
+    "Majors": {
+     "n": 322,
+     "share": 0.0857
+    },
+    "Meme": {
+     "n": 377,
+     "share": 0.1003
+    },
+    "Gaming": {
+     "n": 37,
+     "share": 0.0098
+    },
+    "DeFi": {
+     "n": 82,
+     "share": 0.0218
+    },
+    "Infra": {
+     "n": 337,
+     "share": 0.0897
+    },
+    "Social": {
+     "n": 42,
+     "share": 0.0112
+    },
+    "Get rich": {
+     "n": 26,
+     "share": 0.0069
+    },
+    "Self-declared test or rug": {
+     "n": 36,
+     "share": 0.0096
+    }
+   },
+   "2026-W45": {
+    "launches": 2152,
+    "AI": {
+     "n": 144,
+     "share": 0.0669
+    },
+    "DePIN": {
+     "n": 4,
+     "share": 0.0019
+    },
+    "Privacy": {
+     "n": 8,
+     "share": 0.0037
+    },
+    "ZK": {
+     "n": 5,
+     "share": 0.0023
+    },
+    "Quantum": {
+     "n": 4,
+     "share": 0.0019
+    },
+    "RWA": {
+     "n": 317,
+     "share": 0.1473
+    },
+    "Majors": {
+     "n": 174,
+     "share": 0.0809
+    },
+    "Meme": {
+     "n": 224,
+     "share": 0.1041
+    },
+    "Gaming": {
+     "n": 25,
+     "share": 0.0116
+    },
+    "DeFi": {
+     "n": 35,
+     "share": 0.0163
+    },
+    "Infra": {
+     "n": 210,
+     "share": 0.0976
+    },
+    "Social": {
+     "n": 8,
+     "share": 0.0037
+    },
+    "Get rich": {
+     "n": 11,
+     "share": 0.0051
+    },
+    "Self-declared test or rug": {
+     "n": 18,
+     "share": 0.0084
+    }
+   },
+   "2026-W47": {
+    "launches": 2608,
+    "AI": {
+     "n": 208,
+     "share": 0.0798
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0004
+    },
+    "Privacy": {
+     "n": 5,
+     "share": 0.0019
+    },
+    "ZK": {
+     "n": 10,
+     "share": 0.0038
+    },
+    "Quantum": {
+     "n": 7,
+     "share": 0.0027
+    },
+    "RWA": {
+     "n": 338,
+     "share": 0.1296
+    },
+    "Majors": {
+     "n": 106,
+     "share": 0.0406
+    },
+    "Meme": {
+     "n": 283,
+     "share": 0.1085
+    },
+    "Gaming": {
+     "n": 98,
+     "share": 0.0376
+    },
+    "DeFi": {
+     "n": 40,
+     "share": 0.0153
+    },
+    "Infra": {
+     "n": 190,
+     "share": 0.0729
+    },
+    "Social": {
+     "n": 4,
+     "share": 0.0015
+    },
+    "Get rich": {
+     "n": 13,
+     "share": 0.005
+    },
+    "Self-declared test or rug": {
+     "n": 51,
+     "share": 0.0196
+    }
+   },
+   "2026-W48": {
+    "launches": 756,
+    "AI": {
+     "n": 63,
+     "share": 0.0833
+    },
+    "DePIN": {
+     "n": 1,
+     "share": 0.0013
+    },
+    "Privacy": {
+     "n": 4,
+     "share": 0.0053
+    },
+    "ZK": {
+     "n": 2,
+     "share": 0.0026
+    },
+    "Quantum": {
+     "n": 1,
+     "share": 0.0013
+    },
+    "RWA": {
+     "n": 84,
+     "share": 0.1111
+    },
+    "Majors": {
+     "n": 53,
+     "share": 0.0701
+    },
+    "Meme": {
+     "n": 89,
+     "share": 0.1177
+    },
+    "Gaming": {
+     "n": 12,
+     "share": 0.0159
+    },
+    "DeFi": {
+     "n": 12,
+     "share": 0.0159
+    },
+    "Infra": {
+     "n": 53,
+     "share": 0.0701
+    },
+    "Social": {
+     "n": 8,
+     "share": 0.0106
+    },
+    "Get rich": {
+     "n": 13,
+     "share": 0.0172
+    },
+    "Self-declared test or rug": {
+     "n": 9,
+     "share": 0.0119
+    }
+   }
+  },
+  "asof_prior": {
+   "K": 30,
+   "leakage_test": {
+    "checked": 500,
+    "mismatches": 0,
+    "rule": "contributors to the prior at t are exactly the category's launches with resolved_at < t; brute-force recompute agrees on every sampled (launch, category); no launch contributes to its own prior"
+   },
+   "at_latest_launch": {
+    "Meme": {
+     "t": "2026-11-25T07:34:07.200000+05:00",
+     "members_resolved_before": 1221,
+     "losses": 7,
+     "prior": 0.0061,
+     "global_base_before": 0.0219
+    },
+    "Infra": {
+     "t": "2026-11-24T19:07:21.200000+05:00",
+     "members_resolved_before": 931,
+     "losses": 11,
+     "prior": 0.0121,
+     "global_base_before": 0.0219
+    },
+    "Privacy": {
+     "t": "2026-11-23T23:58:27+05:00",
+     "members_resolved_before": 114,
+     "losses": 4,
+     "prior": 0.0323,
+     "global_base_before": 0.0219
+    },
+    "Majors": {
+     "t": "2026-11-25T07:09:37.400000+05:00",
+     "members_resolved_before": 923,
+     "losses": 12,
+     "prior": 0.0133,
+     "global_base_before": 0.0219
+    },
+    "RWA": {
+     "t": "2026-11-24T18:38:38.200000+05:00",
+     "members_resolved_before": 1374,
+     "losses": 68,
+     "prior": 0.0489,
+     "global_base_before": 0.0219
+    },
+    "Self-declared test or rug": {
+     "t": "2026-11-25T07:31:57.800000+05:00",
+     "members_resolved_before": 138,
+     "losses": 2,
+     "prior": 0.0158,
+     "global_base_before": 0.0219
+    },
+    "Gaming": {
+     "t": "2026-11-25T07:40:12+05:00",
+     "members_resolved_before": 215,
+     "losses": 4,
+     "prior": 0.019,
+     "global_base_before": 0.0219
+    },
+    "DeFi": {
+     "t": "2026-11-24T18:53:55.400000+05:00",
+     "members_resolved_before": 234,
+     "losses": 9,
+     "prior": 0.0366,
+     "global_base_before": 0.0219
+    },
+    "AI": {
+     "t": "2026-11-25T07:51:06.400000+05:00",
+     "members_resolved_before": 748,
+     "losses": 13,
+     "prior": 0.0176,
+     "global_base_before": 0.0219
+    },
+    "Get rich": {
+     "t": "2026-11-24T17:19:06.600000+05:00",
+     "members_resolved_before": 93,
+     "losses": 3,
+     "prior": 0.0297,
+     "global_base_before": 0.0219
+    },
+    "Social": {
+     "t": "2026-11-23T17:23:20+05:00",
+     "members_resolved_before": 71,
+     "losses": 2,
+     "prior": 0.0263,
+     "global_base_before": 0.022
+    },
+    "Quantum": {
+     "t": "2026-11-23T09:12:00.800000+05:00",
+     "members_resolved_before": 31,
+     "losses": 0,
+     "prior": 0.0106,
+     "global_base_before": 0.0217
+    },
+    "ZK": {
+     "t": "2026-11-24T18:38:33+05:00",
+     "members_resolved_before": 25,
+     "losses": 0,
+     "prior": 0.0119,
+     "global_base_before": 0.0219
+    },
+    "DePIN": {
+     "t": "2026-11-23T21:41:19+05:00",
+     "members_resolved_before": 9,
+     "losses": 0,
+     "prior": 0.0169,
+     "global_base_before": 0.022
+    }
+   }
+  },
+  "hype_daily_7d": {
+   "days": [
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25"
+   ],
+   "share_pct_7d": {
+    "AI": [
+     6.188,
+     6.616,
+     6.429,
+     6.941,
+     7.17,
+     6.789,
+     7.023,
+     6.84,
+     7.301,
+     6.661,
+     6.713,
+     6.663,
+     7.086,
+     7.085,
+     7.076,
+     6.726,
+     7.793,
+     7.975,
+     8.377,
+     8.204,
+     8.138
+    ],
+    "DePIN": [
+     0.088,
+     0.085,
+     0.062,
+     0.046,
+     0.052,
+     0.054,
+     0.027,
+     0.027,
+     0.086,
+     0.058,
+     0.122,
+     0.123,
+     0.123,
+     0.124,
+     0.139,
+     0.074,
+     0.127,
+     0.038,
+     0.07,
+     0.078,
+     0.087
+    ],
+    "Privacy": [
+     1.777,
+     1.272,
+     1.186,
+     1.138,
+     1.135,
+     1.266,
+     1.41,
+     0.769,
+     0.747,
+     0.666,
+     0.668,
+     0.679,
+     0.431,
+     0.249,
+     0.139,
+     0.037,
+     0.042,
+     0.192,
+     0.313,
+     0.35,
+     0.392
+    ],
+    "ZK": [
+     0.132,
+     0.127,
+     0.208,
+     0.25,
+     0.232,
+     0.216,
+     0.239,
+     0.239,
+     0.259,
+     0.203,
+     0.213,
+     0.247,
+     0.246,
+     0.249,
+     0.277,
+     0.372,
+     0.381,
+     0.383,
+     0.348,
+     0.389,
+     0.392
+    ],
+    "Quantum": [
+     0.395,
+     0.36,
+     0.333,
+     0.273,
+     0.31,
+     0.269,
+     0.266,
+     0.212,
+     0.23,
+     0.232,
+     0.213,
+     0.154,
+     0.185,
+     0.186,
+     0.173,
+     0.223,
+     0.254,
+     0.268,
+     0.278,
+     0.272,
+     0.261
+    ],
+    "RWA": [
+     11.894,
+     11.62,
+     12.172,
+     12.289,
+     12.664,
+     12.742,
+     13.328,
+     13.388,
+     14.918,
+     15.812,
+     14.854,
+     14.682,
+     14.633,
+     14.543,
+     14.742,
+     13.118,
+     11.224,
+     12.96,
+     12.548,
+     12.325,
+     11.793
+    ],
+    "Majors": [
+     8.756,
+     8.503,
+     8.989,
+     9.035,
+     9.414,
+     9.186,
+     8.566,
+     8.855,
+     9.112,
+     8.601,
+     8.262,
+     7.773,
+     7.178,
+     7.862,
+     7.145,
+     6.132,
+     4.49,
+     4.064,
+     4.553,
+     4.782,
+     3.481
+    ],
+    "Meme": [
+     11.411,
+     11.323,
+     11.798,
+     11.629,
+     10.575,
+     10.21,
+     10.029,
+     10.127,
+     10.003,
+     9.615,
+     9.903,
+     10.302,
+     10.166,
+     10.566,
+     10.406,
+     11.037,
+     11.097,
+     10.851,
+     11.157,
+     11.003,
+     11.14
+    ],
+    "Gaming": [
+     1.821,
+     1.696,
+     1.519,
+     1.252,
+     1.032,
+     0.916,
+     0.984,
+     1.193,
+     1.207,
+     1.1,
+     1.094,
+     1.326,
+     1.972,
+     2.455,
+     2.74,
+     3.493,
+     3.981,
+     3.758,
+     3.372,
+     2.994,
+     2.437
+    ],
+    "DeFi": [
+     2.567,
+     2.481,
+     2.372,
+     2.481,
+     2.45,
+     2.128,
+     2.181,
+     2.306,
+     2.242,
+     2.143,
+     1.944,
+     2.067,
+     1.725,
+     1.865,
+     1.63,
+     1.486,
+     1.482,
+     1.534,
+     1.39,
+     1.555,
+     1.175
+    ],
+    "Infra": [
+     7.944,
+     8.63,
+     9.447,
+     9.331,
+     10.24,
+     9.779,
+     8.965,
+     9.65,
+     8.911,
+     8.109,
+     8.414,
+     8.267,
+     8.903,
+     9.105,
+     7.596,
+     8.101,
+     7.92,
+     7.285,
+     7.438,
+     6.882,
+     6.963
+    ],
+    "Social": [
+     0.592,
+     0.954,
+     0.936,
+     1.07,
+     1.186,
+     1.185,
+     1.117,
+     1.087,
+     0.632,
+     0.521,
+     0.395,
+     0.401,
+     0.308,
+     0.311,
+     0.173,
+     0.186,
+     0.212,
+     0.153,
+     0.417,
+     0.389,
+     0.435
+    ],
+    "Get rich": [
+     1.317,
+     1.081,
+     0.916,
+     1.047,
+     1.083,
+     0.673,
+     0.692,
+     0.451,
+     0.517,
+     0.608,
+     0.456,
+     0.555,
+     0.555,
+     0.59,
+     0.59,
+     0.52,
+     0.424,
+     0.498,
+     0.73,
+     0.816,
+     0.783
+    ],
+    "Self-declared test or rug": [
+     1.031,
+     1.039,
+     1.082,
+     1.161,
+     1.032,
+     1.024,
+     0.958,
+     1.087,
+     0.949,
+     0.782,
+     0.729,
+     0.895,
+     1.54,
+     1.616,
+     1.873,
+     1.97,
+     2.075,
+     1.956,
+     1.738,
+     1.05,
+     1.131
+    ]
+   }
+  }
+ }
+}

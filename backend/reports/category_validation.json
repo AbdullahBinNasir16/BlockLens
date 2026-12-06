@@ -1,0 +1,409 @@
+{
+ "n": 150,
+ "exact_set_agreement": 0.74,
+ "any_category_agreement": 0.82,
+ "per_category": {
+  "AI": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 5
+  },
+  "Privacy": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1
+  },
+  "Quantum": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "RWA": {
+   "tp": 17,
+   "fp": 4,
+   "fn": 0
+  },
+  "Majors": {
+   "tp": 7,
+   "fp": 2,
+   "fn": 6
+  },
+  "Meme": {
+   "tp": 15,
+   "fp": 0,
+   "fn": 12
+  },
+  "Gaming": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 3
+  },
+  "DeFi": {
+   "tp": 1,
+   "fp": 1,
+   "fn": 4
+  },
+  "Infra": {
+   "tp": 8,
+   "fp": 3,
+   "fn": 3
+  },
+  "Social": {
+   "tp": 0,
+   "fp": 1,
+   "fn": 0
+  },
+  "Self-declared test or rug": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "disagreements": [
+  {
+   "name": "AITrandModels",
+   "symbol": "AITrandModels",
+   "labeller": [
+    "AI"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "PrxvtAI",
+   "symbol": "PRXVT",
+   "labeller": [
+    "AI",
+    "Privacy"
+   ],
+   "classifier": [
+    "AI"
+   ]
+  },
+  {
+   "name": "Sock and Pussy 500",
+   "symbol": "SNP500",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": [
+    "RWA"
+   ]
+  },
+  {
+   "name": "can the devs do something",
+   "symbol": "devs",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Cronos Network-CNO",
+   "symbol": "CNO",
+   "labeller": [
+    "Infra",
+    "Majors"
+   ],
+   "classifier": [
+    "Infra"
+   ]
+  },
+  {
+   "name": "UselessCROW",
+   "symbol": "CRW",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Catfood4Basecat",
+   "symbol": "CATFOOD",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Bloxpad",
+   "symbol": "Bloxpad",
+   "labeller": [
+    "Infra"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Comet Portfolio",
+   "symbol": "COMET",
+   "labeller": [],
+   "classifier": [
+    "RWA"
+   ]
+  },
+  {
+   "name": "Nemotron Crescent",
+   "symbol": "CRESCENT",
+   "labeller": [
+    "AI"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "p(doom)",
+   "symbol": "PDOOM",
+   "labeller": [
+    "AI"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Mugent Clank",
+   "symbol": "MUCLANK",
+   "labeller": [
+    "AI"
+   ],
+   "classifier": [
+    "Infra"
+   ]
+  },
+  {
+   "name": "Public American Dividend🔥",
+   "symbol": "PAD",
+   "labeller": [
+    "RWA"
+   ],
+   "classifier": [
+    "Infra",
+    "RWA"
+   ]
+  },
+  {
+   "name": "CHATTRADE",
+   "symbol": "CHATTRADE",
+   "labeller": [
+    "DeFi"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Terminal Cancer Sim",
+   "symbol": "TERMSIM",
+   "labeller": [
+    "Gaming"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Trust in Trump",
+   "symbol": "TRUST",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": [
+    "Meme",
+    "RWA"
+   ]
+  },
+  {
+   "name": "Music Box BDOG",
+   "symbol": "BARKINGHOTDOG",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "USDK",
+   "symbol": "USDK",
+   "labeller": [
+    "Majors"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Injective",
+   "symbol": "INJ",
+   "labeller": [
+    "Majors"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Terra Bloom Token",
+   "symbol": "TERRA",
+   "labeller": [
+    "Majors"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "ETHGas",
+   "symbol": "GWEI",
+   "labeller": [
+    "Majors"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "catwifmask",
+   "symbol": "MASK",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "bnkrbots",
+   "symbol": "BB",
+   "labeller": [
+    "Infra"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "clankerboss",
+   "symbol": "CLANKBOSS",
+   "labeller": [
+    "Infra"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Grand Theft Muse VI",
+   "symbol": "GTMVI",
+   "labeller": [
+    "Gaming"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "STONK",
+   "symbol": "STONK",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "luckynumber7",
+   "symbol": "777",
+   "labeller": [
+    "Gaming"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Sonic LP Experiment",
+   "symbol": "SLPX",
+   "labeller": [
+    "DeFi"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "cobiecoin",
+   "symbol": "cobiecoin",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Singularity dot Com",
+   "symbol": "SINDOTCOM",
+   "labeller": [
+    "AI"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "CoinMarketCap 20 Index DTF",
+   "symbol": "CMC20",
+   "labeller": [
+    "DeFi"
+   ],
+   "classifier": [
+    "RWA"
+   ]
+  },
+  {
+   "name": "Gangster Spongebob",
+   "symbol": "GBOB",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "Lista            DAO",
+   "symbol": "LISTA",
+   "labeller": [
+    "DeFi"
+   ],
+   "classifier": [
+    "Social"
+   ]
+  },
+  {
+   "name": "United States Oil Exchange",
+   "symbol": "USOE",
+   "labeller": [
+    "RWA"
+   ],
+   "classifier": [
+    "DeFi",
+    "RWA"
+   ]
+  },
+  {
+   "name": "Zcash",
+   "symbol": "ZEC",
+   "labeller": [
+    "Majors",
+    "Privacy"
+   ],
+   "classifier": [
+    "Privacy"
+   ]
+  },
+  {
+   "name": "LikelyDOVE",
+   "symbol": "LDOV",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "snoop",
+   "symbol": "snoop",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": []
+  },
+  {
+   "name": "GTA VI USD",
+   "symbol": "GTA6",
+   "labeller": [
+    "Gaming"
+   ],
+   "classifier": [
+    "Gaming",
+    "Majors"
+   ]
+  },
+  {
+   "name": "KABOSU — The USD NETWORK",
+   "symbol": "KABOSU",
+   "labeller": [
+    "Meme"
+   ],
+   "classifier": [
+    "Infra",
+    "Majors"
+   ]
+  }
+ ],
+ "labeller": "Claude (the coding assistant), blind to the classifier output; not a human annotator"
+}

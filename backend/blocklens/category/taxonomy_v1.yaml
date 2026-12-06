@@ -1,0 +1,84 @@
+# Declared-narrative taxonomy, version 1.
+# Written 2026-12-06 (Phase 12b category landscape), before any loss rate was
+# computed. Derived from the most frequent words in the names and symbols of
+# the first 2,400 resolved live launches fetched (uniform hashed sample), seeded
+# with the obvious narratives. A category is what the launch CLAIMS, not what
+# it is. Matching rules: blocklens/category/classify.py.
+#
+# words:        whole-word match on name + symbol words
+# prefix:       also matches the start of a word (4+ letters, or compounds seen in the data)
+# symbol_affix: also matches the start/end of an all-caps symbol of 3+ letters
+version: taxonomy_v1
+written_at: "2026-12-06T17:40:00Z"
+categories:
+  AI:
+    words: [ai, agi, llm, inference, neural, intelligence, ml, gpt]
+    prefix: [neural]
+    symbol_affix: [ai]
+    subcategories:
+      Agents:
+        words: [agent, agents, virtuals, companion, assistant, bot, bots, autonomous]
+        prefix: [agent]
+      Model brands:
+        words: [grok, gork, claude, anthropic, antropic, openai, chatgpt, gemini, gemma, supergemma, llama, deepseek, sora, codex, copilot, mistral]
+        prefix: [anthropic, chatgpt, deepseek]
+      Robotics:
+        words: [robot, robo, robotics, android, humanoid]
+        prefix: [robot]
+  DePIN:
+    words: [depin, node, nodes, compute, gpu, gpus, bandwidth, sensor, sensors, storage, wireless, hotspot]
+  Privacy:
+    words: [privacy, private, anon, anonymous, stealth, stlth, shadow, mixer, zec, zcash, monero, xmr, hush, incognito]
+    prefix: [stealth]
+  ZK:
+    words: [zk, zkp, zkevm, proof, proofs, snark, snarks, stark, starks]
+    symbol_affix: [zk]
+  Quantum:
+    words: [quantum, qubit, qubits, pqc, lattice, entanglement]
+    prefix: [quantum]
+  RWA:
+    words: [rwa, tokenized, tokenised, asset, assets]
+    subcategories:
+      Oil and state funds:
+        words: [oil, gas, petroleum, crude, fund, funds, trust, dividend, dividen, reserve, reserves, sovereign, federal, treasury, nuclear, uranium]
+      Equities and ETFs:
+        words: [stock, stocks, equity, etf, index, snp500, spx, nasdaq, dow, tesla, robinhood, vanguard, portfolio, shares]
+      Metals:
+        words: [gold, silver, platinum, bullion]
+      Bonds:
+        words: [bond, bonds, tbill, tbills, yield]
+  Majors:
+    # names that borrow a major coin or chain
+    words: [btc, bitcoin, eth, ethereum, xrp, bnb, sol, solana, xdc, hbar, hedera, ltc, doge, dogecoin, ada, tron, trx, ton, sui, avax, hype, hyperliquid]
+    subcategories:
+      Stablecoin names:
+        words: [usd, usdt, usdc, usdp, usdf, pyusd, tether, stable, stablecoin, dai]
+      Wrapped:
+        words: [wrapped, staked, wbtc, weth, cbbtc, cbltc]
+  Meme:
+    words: [meme, memes, pepe, wojak, troll, chad, normie, fart, lol, rot, bonk, moon, ape, degen, cope, copium, based]
+    subcategories:
+      Animals:
+        words: [cat, cats, dog, dogs, inu, shib, shiba, frog, bear, bull, duck, whale, cow, snake, bird, deer, mouse, wolf, hippo, monkey, penguin, fish, goat, pig, rabbit, bunny, fox, horse, lion, tiger, panda, hamster]
+        prefix: [catsweater]
+      Celebrity and politics:
+        words: [trump, elon, musk, pope, francis, jensen, huang, ansem, kanye, biden, obama, saylor, vitalik, cz, maga]
+  Gaming:
+    words: [game, games, gaming, play, gta, gta6, pokemon, mario, arena, quest, rpg, metaverse, overwatch, nft, nfts, pixel]
+    subcategories:
+      Gambling:
+        words: [bet, bets, casino, lottery, powerball, poker, dice, jackpot, slots, lotto]
+  DeFi:
+    words: [defi, swap, dex, lend, lending, vault, liquidity, exchange, perp, perps, finance, fi, stake, staking, farm, amm]
+  Infra:
+    words: [network, chain, protocol, layer, l2, l3, bridge, oracle, blockchain, rpc, labs, sdk, hub, infra, infrastructure]
+    subcategories:
+      Launchpads:
+        words: [clanker, clank, bankr, launchpad, pad, zora, pump, launch]
+  Social:
+    words: [social, friend, friends, frens, community, dao, fan, fans, creator, creators, chat, tip, farcaster, warpcast, club, sociality]
+  Get rich:
+    words: [ponzi, pyramid, rich, money, cash, profit, millionaire, lambo, wealth, income, 100x, 1000x, x100, x1000]
+  Self-declared test or rug:
+    words: [test, testing, rug, rugpull, scam, honeypot, dontbuy, fake]
+    prefix: [dontbuy]
