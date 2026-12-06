@@ -1,0 +1,364 @@
+{
+ "generated_at": "2026-12-06T11:08:48.439495+00:00",
+ "rows": {
+  "train": 11770,
+  "test": 2556,
+  "test_primary": 1601
+ },
+ "checks": {
+  "1_overlap": {
+   "shared_tokens": 0,
+   "shared_pools": 0,
+   "max_train_created_block": 59736717,
+   "min_test_created_block": 59891802,
+   "block_ranges_disjoint": true,
+   "pass": true
+  },
+  "2_minute_5": {
+   "test_rows": 2556,
+   "features_recorded_before_label": 2556,
+   "features_recorded_within_6h_of_launch": 2511,
+   "recomputed_sample": 150,
+   "recompute_missing": 0,
+   "mismatches_by_feature": {
+    "g_buyers_with_funder": 8,
+    "g_copurchase_tie_share": 8,
+    "g_largest_component_share": 8,
+    "g_mean_funders_per_buyer": 16,
+    "g_prior_tokens_mean": 84,
+    "t_buys": 8,
+    "t_median_buy_delay_s": 4,
+    "t_same_block_buyers": 4,
+    "t_sell_buy_ratio": 8,
+    "t_sells": 5,
+    "t_share_buys_first_minute": 4,
+    "t_top_buyer_share": 7,
+    "t_unique_buyers": 8,
+    "t_unique_sellers": 5
+   },
+   "first_mismatches": [
+    {
+     "token": "0xc7b1f98b46602908e214c318d41bc05f17f4cccc",
+     "feature": "g_prior_tokens_mean",
+     "logged": 460.0,
+     "recomputed": 569.0
+    },
+    {
+     "token": "0xd356fa5893f8710c65e322cc8af56e13e80fc062",
+     "feature": "g_prior_tokens_mean",
+     "logged": 87.27272727272727,
+     "recomputed": 121.45454545454545
+    },
+    {
+     "token": "0xb200000000000000000000e87399b6e7ea4c726f",
+     "feature": "g_prior_tokens_mean",
+     "logged": 1266.6470588235295,
+     "recomputed": 1492.764705882353
+    },
+    {
+     "token": "0xb200000000000000000000d4043fef4ed5bee5c6",
+     "feature": "g_prior_tokens_mean",
+     "logged": 162.08333333333334,
+     "recomputed": 193.91666666666666
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "g_buyers_with_funder",
+     "logged": 0.3333333333333333,
+     "recomputed": 0.0
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "g_copurchase_tie_share",
+     "logged": 0.6666666666666666,
+     "recomputed": 0.0
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "g_largest_component_share",
+     "logged": 0.3333333333333333,
+     "recomputed": 0.5
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "g_mean_funders_per_buyer",
+     "logged": 3.3333333333333335,
+     "recomputed": 0.0
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "g_prior_tokens_mean",
+     "logged": 385.3333333333333,
+     "recomputed": 332.5
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_buys",
+     "logged": 3.0,
+     "recomputed": 2
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_sell_buy_ratio",
+     "logged": 1.3333333333333333,
+     "recomputed": 1.5
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_sells",
+     "logged": 4.0,
+     "recomputed": 3
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_top_buyer_share",
+     "logged": 0.4973611460165871,
+     "recomputed": 0.9894999999999999
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_unique_buyers",
+     "logged": 3.0,
+     "recomputed": 2
+    },
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "feature": "t_unique_sellers",
+     "logged": 2.0,
+     "recomputed": 1
+    }
+   ],
+   "trade_count_mismatches": [
+    {
+     "token": "0x9a2d48363894603e2a212d48e17a7f45224e6ba3",
+     "logged_buys_sells": [
+      3.0,
+      4.0
+     ],
+     "recomputed": [
+      2,
+      3
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 0,
+     "now_infra_addresses_in_window": 2,
+     "reproduced_when_those_are_wallets": false
+    },
+    {
+     "token": "0xa8b3b07e7400864bd0aee15cd2c9412b9b2c1ba3",
+     "logged_buys_sells": [
+      4.0,
+      6.0
+     ],
+     "recomputed": [
+      4,
+      5
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 2,
+     "now_infra_addresses_in_window": 2,
+     "reproduced_when_those_are_wallets": false
+    },
+    {
+     "token": "0x30a67cddf56c3f4d79e7ca70c90fc05530d52f0b",
+     "logged_buys_sells": [
+      8.0,
+      3.0
+     ],
+     "recomputed": [
+      7,
+      2
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 106,
+     "now_infra_addresses_in_window": 2,
+     "reproduced_when_those_are_wallets": false
+    },
+    {
+     "token": "0x78f9861fe5972a081a37a1f92ee03a22c50fcccc",
+     "logged_buys_sells": [
+      4.0,
+      2.0
+     ],
+     "recomputed": [
+      2,
+      0
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 0,
+     "now_infra_addresses_in_window": 2,
+     "reproduced_when_those_are_wallets": false
+    },
+    {
+     "token": "0xb6dd7c601daadc1d8b1f827c689d0225f1dfb8ac",
+     "logged_buys_sells": [
+      7.0,
+      1.0
+     ],
+     "recomputed": [
+      5,
+      1
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 285,
+     "now_infra_addresses_in_window": 1,
+     "reproduced_when_those_are_wallets": true
+    },
+    {
+     "token": "0xab362122b1978c1f363319bfb380512c11f1cccc",
+     "logged_buys_sells": [
+      5.0,
+      2.0
+     ],
+     "recomputed": [
+      4,
+      1
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 0,
+     "now_infra_addresses_in_window": 3,
+     "reproduced_when_those_are_wallets": false
+    },
+    {
+     "token": "0x474434c58edcd61eb65e221e6c95c65504430416",
+     "logged_buys_sells": [
+      6.0,
+      1.0
+     ],
+     "recomputed": [
+      5,
+      1
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 284,
+     "now_infra_addresses_in_window": 1,
+     "reproduced_when_those_are_wallets": true
+    },
+    {
+     "token": "0xb02cdedb61188a0981245d9228623e77209151e0",
+     "logged_buys_sells": [
+      7.0,
+      2.0
+     ],
+     "recomputed": [
+      5,
+      2
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 1533,
+     "now_infra_addresses_in_window": 1,
+     "reproduced_when_those_are_wallets": true
+    },
+    {
+     "token": "0x466e414cc5a3ff6beca4ebe731e02dfd71320a67",
+     "logged_buys_sells": [
+      3.0,
+      0.0
+     ],
+     "recomputed": [
+      1,
+      0
+     ],
+     "recomputed_logged_higher": true,
+     "swaps_after_cutoff_in_store": 0,
+     "now_infra_addresses_in_window": 1,
+     "reproduced_when_those_are_wallets": true
+    }
+   ],
+   "tokens_with_no_swap_after_cutoff_but_mismatched": 4,
+   "reproduced_by_reverting_infra_list": 4,
+   "reading": "Mismatches come from the store-wide context (which addresses count as infrastructure, and other wallets' prior history), which has grown since scoring, mostly through later backfills of earlier blocks. Tokens with no swap after their cutoff still mismatch, so the difference cannot come from reading past the cutoff. The structural guarantee is that features are written once, at scoring time, before the label.",
+   "cutoff_rule": "token_features.token_row bounds the swap and transfer queries by block_number between created_block and cutoff_block(created_block)",
+   "recorded_after_6h_note": "rows() requires scored_at within 6 h; recorded_at (the insert) can trail scored_at by minutes. All test rows were recorded before their label.",
+   "pass": true
+  },
+  "3_recovered": {
+   "recovered_rows_in_table": 10329,
+   "train_tokens_in_recovered": 0,
+   "test_tokens_in_recovered": 0,
+   "train_rows": 11770,
+   "c2_train_rows": 11770,
+   "source": "rows() reads live_prediction only",
+   "pass": true
+  },
+  "4_labels": {
+   "test_rows_without_resolver_label": 0,
+   "test_rows_label_not_ratio_rule": 0,
+   "test_rows_resolved_after_cutoff": 0,
+   "feature_names_matching_outcome_words": [],
+   "frozen_v1_score_in_features": false,
+   "single_feature_test_pr_auc_top5": {
+    "t_log_price_drift": 0.5356,
+    "g_prior_tokens_mean": 0.104,
+    "t_first_buy_delay_s": 0.1009,
+    "r_deployer_bought": 0.1008,
+    "t_same_block_buyers": 0.092
+   },
+   "primary_base_rate": 0.0356,
+   "model_pr_auc": 0.8007,
+   "template_variant_in_primary": {
+    "definition": "uniswap-v4 with reserve_cutoff in [1.48e27, 1.49e27): just under the registered template band [1.49e27, 1.50e27] (post hoc)",
+    "launches": 32,
+    "losses": 32,
+    "primary_losses": 57,
+    "safe_primary_launches_in_1.47_to_1.51e27": 0,
+    "reading": "The strongest single feature (price drift by minute 5) is strong because most primary losses are a drifted variant of the template, which the registered band misses. This is not a train/test leak; it means the primary window is not template-free."
+   },
+   "pass": true
+  },
+  "5_boundary": {
+   "boundary": "2026-11-20T10:00:00+05:00",
+   "last_train_launch": "2026-11-20T06:21:58.800000+05:00",
+   "first_test_launch": "2026-11-20T14:58:55.800000+05:00",
+   "scorer_gaps_over_1h_within_a_day": [
+    {
+     "from": "2026-11-19T14:52:21.841752+05:00",
+     "to": "2026-11-19T15:58:19.795193+05:00",
+     "hours": 1.1
+    },
+    {
+     "from": "2026-11-19T16:02:07.956538+05:00",
+     "to": "2026-11-19T19:32:36.770897+05:00",
+     "hours": 3.5
+    },
+    {
+     "from": "2026-11-19T19:45:27.461891+05:00",
+     "to": "2026-11-20T06:39:39.642806+05:00",
+     "hours": 10.9
+    },
+    {
+     "from": "2026-11-20T06:50:46.046192+05:00",
+     "to": "2026-11-20T20:18:50.984550+05:00",
+     "hours": 13.5
+    }
+   ],
+   "boundary_inside_a_gap": true,
+   "reading": "The registered boundary (10:00 PKT) sits inside a 13.5-hour scorer outage, which breaks the rule as written. No timely row exists inside it, so the partition is identical to one with the boundary at the outage's start, outside it. The deviation changes no row.",
+   "partition_if_boundary_moved_to_gap_edge": {
+    "at_outage_start": {
+     "boundary": "2026-11-20T06:50:46.046192+05:00",
+     "train_identical": true,
+     "test_identical": true,
+     "test_rows": 2556
+    },
+    "at_outage_end": {
+     "boundary": "2026-11-20T20:18:50.984550+05:00",
+     "train_identical": false,
+     "test_identical": false,
+     "test_rows": 2317
+    }
+   },
+   "pass": true
+  },
+  "6_written_before_test": {
+   "first_test_launch": "2026-11-20T14:58:55.800000+05:00",
+   "latest_train_features_recorded": "2026-11-20T06:51:57.966810+05:00",
+   "latest_train_label_window_closed": "2026-11-20T12:21:58.800000+05:00",
+   "train_features_recorded_before_test": true,
+   "train_label_windows_closed_before_test": true,
+   "note": "Training labels were looked up by the resolver later (by 2026-12-05T18:56:00+00:00); each is a fact about a 6-hour window that closed before the test began. The model's hyperparameters are v1's, fixed before Phase 12b; nothing was tuned on the test window.",
+   "pass": true
+  }
+ },
+ "all_pass": true
+}

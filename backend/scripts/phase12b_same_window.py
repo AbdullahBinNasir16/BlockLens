@@ -14,6 +14,8 @@
    (resampled within the group). Small groups are reported, not dropped.
    With very few losses the bootstrap degenerates, so the ranks of the
    night losses are recorded as well.
+3. **Post hoc, from the leak audit:** the primary window again, without the
+   drifted template variant the registered band misses.
 """
 from __future__ import annotations
 
@@ -25,11 +27,14 @@ import numpy as np
 from sklearn.metrics import average_precision_score
 
 from blocklens.config import SEEDS
+from blocklens.store.db import session_factory
+from sqlalchemy import text
 from scripts.phase12_track_d import matrix
 from scripts.phase12b_live_model import BOOT, BOUNDARY, PKT, TEST_END, fit, paired_ci, rows
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "same_window.json"
+VARIANT = (1.48e27, 1.49e27)
 
 
 def boot_ci(y, p, rng) -> list[float] | None:
@@ -67,7 +72,15 @@ def main() -> None:
            "window": {"from": min(r["launch"] for r in test).isoformat(),
                       "to": max(r["launch"] for r in test).isoformat()},
            "frozen_v1_missing_scores": missing_v1, "same_window": {}, "by_hour": {}}
-    for part, sel in (("primary", [r for r in test if not r["family"]]), ("full", test)):
+    with session_factory()() as s:
+        rc = {k: float(v) for k, v in s.execute(text(
+            "select token_address, reserve_cutoff from live_prediction where chain = 'base' "
+            "and dex = 'uniswap-v4' and reserve_cutoff is not null")).all()}
+    variant = lambda r: rc.get(r["token"]) is not None and VARIANT[0] <= rc[r["token"]] < VARIANT[1]
+    doc["variant_definition"] = ("post hoc (leak audit): uniswap-v4 with reserve_cutoff in [1.48e27, 1.49e27), "
+                                 "just under the registered template band")
+    for part, sel in (("primary", [r for r in test if not r["family"]]), ("full", test),
+                      ("primary_minus_variant_posthoc", [r for r in test if not r["family"] and not variant(r)])):
         y = np.array([r["t2"] for r in sel])
         p_live = m.predict_proba(matrix(sel, names))[:, 1]
         p_v1 = np.array([r["risk"] for r in sel], dtype=float)
@@ -79,6 +92,8 @@ def main() -> None:
                   "00-06": lambda h: h < 6, "06-12": lambda h: 6 <= h < 12,
                   "12-18": lambda h: 12 <= h < 18, "18-24": lambda h: h >= 18}
         hrs = np.array([r["launch"].astimezone(PKT).hour for r in sel])
+        if part == "primary_minus_variant_posthoc":
+            continue
         doc["by_hour"][part] = {}
         night = hrs < 6
         doc.setdefault("night_loss_ranks", {})[part] = {

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T10:39:31.915178+00:00",
+ "generated_at": "2026-12-06T11:11:40.199533+00:00",
  "window": {
   "from": "2026-11-20T14:58:55.800000+05:00",
   "to": "2026-11-24T11:53:04.600000+05:00"
@@ -54,6 +54,31 @@
    "diff_ci_live_minus_v1": [
     0.0981,
     0.1529
+   ]
+  },
+  "primary_minus_variant_posthoc": {
+   "launches": 1569,
+   "losses": 25,
+   "base_rate": 0.0159,
+   "frozen_v1": {
+    "pr_auc": 0.0638,
+    "lift": 4.0,
+    "ci": [
+     0.0249,
+     0.1704
+    ]
+   },
+   "live_1": {
+    "pr_auc": 0.3704,
+    "lift": 23.24,
+    "ci": [
+     0.1967,
+     0.5543
+    ]
+   },
+   "diff_ci_live_minus_v1": [
+    0.1488,
+    0.4447
    ]
   }
  },
@@ -315,6 +340,7 @@
    }
   }
  },
+ "variant_definition": "post hoc (leak audit): uniswap-v4 with reserve_cutoff in [1.48e27, 1.49e27), just under the registered template band",
  "night_loss_ranks": {
   "primary": {
    "frozen_v1": {
