@@ -31,6 +31,13 @@ from scripts.phase11_shadow import EVAL_FROM, FIT_BEFORE, PARAMS, REPORTED_AS_OF
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "shadow_scores_posthoc.json"
 FAMILY_SQL = "(dex = 'uniswap-v4' and reserve_cutoff between 1.49e27 and 1.50e27)"
+# Phase 12b (DECISIONS, registered 2026-12-06 11:45 UTC): the same family by its
+# mechanism, a v4 pool seeded with exactly 2.0e27 raw units (within 0.1%). The
+# seed is the reserve's peak in the first five minutes, reserve_cutoff /
+# t_reserve_vs_peak, both known at minute 5. Catches the band and its variant.
+FAMILY_V2_SQL = ("(dex = 'uniswap-v4' and reserve_cutoff is not null "
+                 "and (features->>'t_reserve_vs_peak')::numeric > 0 "
+                 "and abs(reserve_cutoff / (features->>'t_reserve_vs_peak')::numeric / 2e27 - 1) < 0.001)")
 
 
 def load(s, where: str, ts: str, as_of: str = REPORTED_AS_OF) -> list[tuple[shadow.Row, bool, str]]:

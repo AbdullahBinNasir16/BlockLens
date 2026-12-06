@@ -2230,3 +2230,48 @@ The values were cleared and the run repeated with the reset the resolver
 uses.
 
 **Not changed:** `buyer-loss-v1` keeps serving.
+
+## Phase 12b: the template family, defined by mechanism (registered 2026-12-06 11:45 UTC)
+
+The leak audit (`backend/reports/leak_audit.md` §7) found a drifted variant
+of the scam template. The registered reserve band (Uniswap v4, reserve at
+minute 5 between 1.49e27 and 1.50e27) misses it. Widening the band would
+only fit the two clusters seen so far. The family is redefined by its
+mechanism instead.
+
+**Definition (registered before any further run):** a Uniswap v4 launch whose
+pool was seeded with exactly **2.0e27 raw token units** (2 billion tokens at
+18 decimals), within 0.1%.
+- The seed is the reserve's peak within the first five minutes:
+  `reserve_cutoff / t_reserve_vs_peak`.
+- Both inputs are known at minute 5, so the tag is available at scoring
+  time.
+- Code: `FAMILY_V2_SQL` in `backend/scripts/phase11_posthoc.py`.
+
+**Why this is the mechanism:** the reserve at minute 5 is the seed minus what
+early buyers took. The band tag and the variant are the same seed with
+different amounts bought in the first block.
+
+**Validation on all scored live launches** (counted before registration, and
+reported here):
+
+| Group | Scored | Caught by the new definition |
+|---|---:|---:|
+| Registered band | 5,187 | 5,184. The 3 missed were seeded at 1.5e27 or 1.68e27, none a loss. |
+| Variant (reserve 1.48e27 to 1.49e27) | 81 | 80 |
+| Other launches | | 63 |
+
+- Of the 2,083 resolved launches the definition catches, 84.5% are losses.
+  The base rate for everything else is 2.2%.
+- **Not caught by the band, caught now:** 143 launches (66 resolved, 56
+  losses).
+
+**Not used:** deployer and bytecode commonality. The live record does not
+store them, so they would need fresh chain reads. Recorded as a possible
+refinement, not part of this definition.
+
+**How it is used:**
+- **The registered C2 window stays primary,** with its original tag.
+- **The mechanism definition is the sensitivity analysis.** The two are
+  always reported together, in lift.
+- Downstream "template excluded" figures are recomputed on it.
