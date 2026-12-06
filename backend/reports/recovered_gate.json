@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-06T07:05:58.708357+00:00",
- "recovered_rows_used": 1979,
- "recovered_losses": 137,
+ "generated_at": "2026-12-06T10:23:10.176725+00:00",
+ "recovered_rows_used": 2947,
+ "recovered_losses": 203,
  "label_sources": {
-  "pool_price_proxy": 1976,
-  "resolver_exact": 3
+  "pool_price_proxy": 2829,
+  "resolver_exact": 118
  },
  "strata": {
-  "evening_18_24": 336,
-  "night_00_06": 1379,
-  "morning_06_12": 264
+  "evening_18_24": 574,
+  "night_00_06": 1986,
+  "morning_06_12": 387
  },
  "train_hours_without": {
   "00-06 PKT": 0.064,
@@ -19,11 +19,11 @@
   "n": 11770
  },
  "train_hours_with": {
-  "00-06 PKT": 0.155,
-  "06-12 PKT": 0.241,
-  "12-18 PKT": 0.266,
-  "18-24 PKT": 0.338,
-  "n": 13749
+  "00-06 PKT": 0.186,
+  "06-12 PKT": 0.233,
+  "12-18 PKT": 0.248,
+  "18-24 PKT": 0.332,
+  "n": 14717
  },
  "test_primary": {
   "launches": 1601,
@@ -36,27 +36,27 @@
    "lift": 22.49
   },
   "with_recovered": {
-   "pr_auc": 0.7659,
-   "lift": 21.51
+   "pr_auc": 0.7966,
+   "lift": 22.37
   },
-  "gain_pr_auc": -0.0348,
+  "gain_pr_auc": -0.0041,
   "ci": [
-   -0.0654,
-   -0.01
+   -0.0352,
+   0.0289
   ]
  },
  "full_window": {
   "without_recovered": 0.9942,
-  "with_recovered": 0.994
+  "with_recovered": 0.9951
  },
  "keep_recovered": false,
  "proxy_noise_on_recovered": {
-  "n": 5,
-  "agreement": 1.0,
-  "exact_losses": 0,
-  "proxy_losses": 0,
-  "both": 0,
+  "n": 200,
+  "agreement": 0.96,
+  "exact_losses": 56,
+  "proxy_losses": 48,
+  "both": 48,
   "proxy_only": 0,
-  "loss_recall": null
+  "loss_recall": 0.8571
  }
 }

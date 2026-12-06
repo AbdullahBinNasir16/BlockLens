@@ -65,11 +65,37 @@ Missed during outages, scored after the fact from their first five minutes
 (`scripts/phase12b_recover.py`, table `recovered_launch`).
 - **Drawn by hour,** to correct the training pool's daytime skew, plus the
   2 to 5 Dec outage.
-- **Labels:** the pool-price proxy. It agrees with the resolver on 97.3%
-  and undercounts losses.
+- **Labels:** the pool-price proxy, with an exact subsample (below).
 - **Never used for testing,** and never part of a forward metric.
 
-*Counts to be filled in when the run completes.*
+**Counts** (run completed 6 Dec; 10,329 launches attempted):
+
+| Stratum | Recovered | Proxy losses |
+|---|---:|---:|
+| Night, 00:00 to 06:00 PKT | 2,753 | 515 |
+| Morning, 06:00 to 12:00 PKT | 575 | 159 |
+| Evening, 18:00 to 24:00 PKT | 646 | 76 |
+| The 2 to 5 Dec outage | 1,370 | 609 |
+| **Total** | **5,344** | **1,359** |
+
+- **Not scoreable, 4,985:** no trades in the first five minutes 4,507;
+  liquidity already pulled by minute 5, 342; a new pool for an older token,
+  112; first five minutes unreadable, 24. These are the scorer's own
+  exclusions.
+- **Before the C2 boundary** (usable for the gate): 2,947 rows, 203 losses.
+  The 2 to 5 Dec rows fall after the test window and are kept for later
+  training.
+
+**Proxy noise, measured on the recovered rows themselves** (200 resolved
+exactly):
+- Agreement 96.0% (192 of 200).
+- Loss recall 85.7% (48 of 56 exact losses).
+- No false losses (0).
+- The proxy errs in one direction only: about one real loss in seven is
+  labelled safe.
+
+**Gate result:** dropped. Adding them changes PR-AUC by −0.004 (interval
+−0.035 to +0.029); see `live_model_c4.md`.
 
 ## 3. The research set: historical validation only
 

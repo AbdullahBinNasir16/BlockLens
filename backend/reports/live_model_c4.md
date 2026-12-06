@@ -75,18 +75,39 @@ it. The most recent three days are worth about 0.05 PR-AUC.
 > (better on the whole feed) or raw (better on non-template launches and
 > on ranking). Not part of this phase.
 
-## Recovered rows: interim, final run pending
+## Recovered rows: final result
 
-- **The interim run used 1,979 recovered rows** launched before the
-  boundary: 1,976 with the pool-price label and 3 exact.
-- **They lower PR-AUC on the primary window by 0.035,** with an interval of
-  −0.065 to −0.010. So, by the registered rule, they are dropped
-  (`reports/recovered_gate.json`).
-- **They raise the night share of training** (00:00 to 06:00 PKT) from 6.4%
-  to 15.5%.
-- **The test window is itself 94% daytime,** so it cannot reward better
-  night coverage. It measures only whether the extra rows, and their
-  noisier labels, help on mostly daytime launches.
-- **The final run follows** when the recovery (about 4,100 launches left)
-  and the exact resolution of 200 recovered rows finish. The exact rows
-  measure the proxy's noise directly.
+**Numbers:** `reports/recovered_gate.json`, from
+`python -m scripts.phase12b_recovered_gate`, after the recovery finished.
+
+- **Rows used:** 2,947 recovered launches before the boundary, 203 losses.
+  - Labels: 2,829 from the pool-price proxy, 118 exact.
+  - Strata: night 1,986; evening 574; morning 387. The 2 to 5 Dec rows
+    come after the test window and are not used here.
+- **Night share of training** (00:00 to 06:00 PKT): 6.4% without them,
+  18.6% with.
+- **Result on the primary window** (1,601 launches, 57 losses):
+
+  | Training | PR-AUC | Lift |
+  |---|---:|---:|
+  | Live rows only | 0.801 | 22.5× |
+  | Plus recovered rows | 0.797 | 22.4× |
+
+  Gain −0.004, paired interval −0.035 to +0.029.
+- **Decision, by the registered rule: dropped.** The gain is not positive
+  with its interval above zero. They neither help nor measurably hurt.
+- **The interim run** (1,979 rows) had shown −0.035 with an interval below
+  zero. With the full sample the harm disappeared, so the interim result
+  was a small-sample effect. The final run is the one that counts.
+
+**Proxy noise, measured on 200 exactly resolved recovered rows:**
+- Agreement 96.0%.
+- Loss recall 85.7% (48 of 56).
+- No false losses.
+
+So the training rows it labels carry about one missed loss in seven, and
+no invented ones.
+
+**Caveat, unchanged:** the test window is 94% daytime. It cannot reward
+better night coverage, which was the reason for recovering the rows. A
+night-heavy test window would need the always-on host.

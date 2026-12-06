@@ -2214,10 +2214,15 @@ boundary was not moved.
   and isotonic is slightly worse (0.019).
 - Serving calibrated or raw is a separate decision.
 
-**Recovered rows, interim:** 1,979 rows lower PR-AUC by 0.035 (interval
-−0.065 to −0.010), so they are dropped under the registered rule. The test
-window is 94% daytime and cannot reward night coverage. A final run follows
-when the recovery and the exact subsample finish.
+**Recovered rows, final:** the recovery finished with 5,344 rows. The
+2,947 before the boundary change PR-AUC by −0.004 (interval −0.035 to
++0.029), so they are dropped under the registered rule.
+- The interim −0.035 (on 1,979 rows) did not hold up.
+- On 200 rows resolved exactly, the proxy agrees 96.0%, with loss recall
+  85.7% and no false losses.
+- The test window is 94% daytime and cannot reward night coverage.
+- The rows stay in `recovered_launch`, flagged, training only, for a later
+  night-heavy test.
 
 **Bug found and fixed:** the first exact resolution of recovered rows did not
 reset the backfill checkpoint, and returned a ratio of 1.0 for all 150 rows.
