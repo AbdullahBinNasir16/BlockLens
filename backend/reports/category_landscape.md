@@ -187,9 +187,12 @@ gate.
     That is the matching base, because the 482 include the template. Against
     the template-free 2.24% it would be 40×, but that compares a template
     group with a non-template base.
-  - **Inside the template,** disguised names lose 94.0% (464), against 91.8%
-    for its undisguised names (1,396). The property marks the operation and
-    adds little beyond it.
+  - **A marker of the operation, not an independent risk signal.** Inside
+    the template, disguised names lose 94.0% (464) against 91.8% for its
+    undisguised names (1,396).
+  - **What it is evidence of is deliberate evasion:** characters a reader
+    cannot see, inserted to get past name filters. That is a different
+    claim, and still a valuable one.
   - **Outside the template,** 18 launches carry it, with 1 loss. That is too
     few to generalise from. Most are Tether impersonations (a right-to-left
     override makes "TDSU" display as "USDT") that never traded.

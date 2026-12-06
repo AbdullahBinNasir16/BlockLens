@@ -99,7 +99,7 @@ def main() -> None:
         ex.setdefault(sym, (name, sym, loss, ratio, fam))
     examples = [ex[p] for p in PICK if p in ex]
 
-    fig = plt.figure(figsize=(7.6, 6.2))
+    fig = plt.figure(figsize=(7.6, 6.9))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_axis_off()
     ax.text(0.03, 0.965, "The dominant scam operation hides characters in its token names",
@@ -113,26 +113,34 @@ def main() -> None:
             f"against {100 * base_all:.1f}% for all {len(res):,} resolved launches: "
             f"{nums['invisible']['lift_vs_all']}× the base rate.",
             fontsize=9.2, va="top")
-    # boxed caveat: on the figure, not only in the text
+    # the honest centre of the finding, prominent: a marker of the operation, not an independent risk signal
     ax.text(0.03, 0.835,
-            f"{100 * nums['template_share']:.0f}% of them ({len(tin)} of {len(inv)}) are the template family. "
-            f"This shows that the template disguises its names,\n"
-            f"not that scammers in general do. Only {len(tout)} sit outside the template "
-            f"({k(tout)} loss): too few to generalise from.\n"
+            "A marker of the operation, not an independent risk signal",
+            fontsize=10.5, fontweight="bold", va="top")
+    ax.text(0.03, 0.800,
             f"Inside the template, disguised names lose {100 * nums['invisible_template']['rate']:.1f}% "
-            f"against {100 * nums['template_without_invisible']['rate']:.1f}% for its undisguised names "
-            f"(n = {len(tvis):,}): the property marks\nthe operation; it adds little beyond it.",
+            f"(n = {len(tin)}) against {100 * nums['template_without_invisible']['rate']:.1f}% for its undisguised "
+            f"names (n = {len(tvis):,}).",
+            fontsize=9.2, va="top", fontweight="bold")
+    ax.text(0.03, 0.765,
+            "What it is evidence of is deliberate evasion: characters a reader cannot see, inserted to get "
+            "past name filters.",
+            fontsize=8.6, va="top")
+    ax.text(0.03, 0.728,
+            f"{100 * nums['template_share']:.0f}% of the {len(inv)} ({len(tin)}) are the template family: the claim "
+            f"is that the dominant operation disguises its names,\nnot that scammers in general do. Only "
+            f"{len(tout)} sit outside the template ({k(tout)} loss): too few to generalise from.",
             fontsize=7.9, va="top", linespacing=1.35,
-            bbox=dict(boxstyle="round,pad=0.45", fc="#f2f2f2", ec="#222222", lw=0.8))
+            bbox=dict(boxstyle="round,pad=0.4", fc="#f2f2f2", ec="#222222", lw=0.8))
 
     cols = [0.03, 0.31, 0.56, 0.72, 0.81]
-    y0 = 0.715
+    y0 = 0.625
     heads = ["Symbol as a wallet shows it", "Same string\n(▮ = hidden character)", "Hidden characters",
              "Launches\nwith it", "Outcome at 6 h\n(one launch)"]
     for x, h in zip(cols, heads):
         ax.text(x, y0, h, fontsize=7.6, fontweight="bold", va="bottom")
     ax.plot([0.03, 0.97], [y0 - 0.008, y0 - 0.008], color="#222222", lw=0.8)
-    dy = 0.071
+    dy = 0.066
     for i, (name, sym, loss, ratio, fam) in enumerate(examples):
         y = y0 - 0.04 - i * dy
         if i == 6:
@@ -160,7 +168,9 @@ def main() -> None:
     ax.text(0.03, yb - 0.02,
             f"n = {len(res):,} resolved Base launches scored live, 26 Oct to 25 Nov 2026 (exact 6 h labels; loss = price at 6 h "
             f"at most half the minute-5 price).\nCounted: U+200A to U+200F, U+2060, U+FEFF, U+00AD (the classifier's set); "
-            f"bidirectional controls such as U+202E are also marked. A right-to-left override (U+202E) makes 'TDSU' display as 'USDT'.\n"
+            f"bidirectional controls such as U+202E are also marked.\n"
+            f"Evasion: a right-to-left override (U+202E) makes the stored bytes 'TDSU' display as 'USDT', "
+            f"so a filter reading the bytes never sees 'USDT'.\n"
             f"Template family: v4 pools seeded with exactly 2.0e27 tokens (registered 2026-12-06). "
             f"Emoji in names are omitted from this figure. Sources: reports/category_disguise.json.",
             fontsize=6.4, color="#555555", va="top", linespacing=1.4)
