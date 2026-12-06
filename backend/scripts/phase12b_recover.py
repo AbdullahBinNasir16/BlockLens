@@ -194,6 +194,12 @@ def exact(s, rpc, ctx, n: int) -> None:
         tok, pool, dex, created = rows[i]
         q = s.execute(text("select quote_token from pair where token_address = :t and lower(address) = :p"),
                       {"t": tok, "p": pool}).scalar() or ""
+        # As the resolver does: the minute-5 ingest left this token's
+        # checkpoint marked done, and without the reset backfill_token skips
+        # the 6-hour window and every ratio comes out 1.0 (the first run's bug).
+        s.execute(text("update backfill_checkpoint set done = false where token_address = :t and chain = 'base'"),
+                  {"t": tok})
+        s.commit()
         try:
             chain_ingest.backfill_token(
                 s, rpc, rpc.budget, chain="base", token_address=tok, quote_address=q.lower(), start_block=created,

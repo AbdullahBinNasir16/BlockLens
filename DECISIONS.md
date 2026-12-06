@@ -2181,3 +2181,47 @@ outage.
 **Leak audit:** a primary-window lift above 30×, or a gain over frozen v1
 above 20×, is treated as a leak until the as-of logic is checked, before it
 is reported.
+
+## Phase 12b, Part C result: buyer-loss-live-1 passes its gate (2026-12-06)
+
+Reports: `backend/reports/live_model_c2.md` and
+`backend/reports/live_model_c4.md`.
+
+**C2.** On 1,601 test launches with 57 losses (20 to 24 Nov, template
+excluded, exact labels):
+
+| Model | Lift |
+|---|---:|
+| Frozen v1 | 7.7× |
+| `buyer-loss-live-1` (v1's features, trained on 11,770 live launches) | 22.5× |
+
+- Gain +14.8×; paired interval of the PR-AUC difference +0.430 to +0.594.
+- **Gate: pass.** The leak audit was not triggered.
+- **Variants:** post-break only 22.4×; class-weighted 22.0×.
+- **Post hoc:** pre-break live data alone gives about 20×. So v1 was limited
+  by its data source, not its features. The Phase 12 decay figure's break
+  depended on its 4-day training windows.
+
+**The registered boundary** fell in a stretch where the scorer was catching
+up a backlog, and 156 untimely launches are excluded. In effect training
+ends at 06:21 and the test starts at 14:58 PKT on 20 Nov: conservative. The
+boundary was not moved.
+
+**C4.** Isotonic scaling was chosen on the last 72 hours of training.
+- On the full window, Brier went from 0.042 to 0.024 and ECE from 0.094 to
+  0.033.
+- Without the template the raw model is already calibrated (ECE 0.016),
+  and isotonic is slightly worse (0.019).
+- Serving calibrated or raw is a separate decision.
+
+**Recovered rows, interim:** 1,979 rows lower PR-AUC by 0.035 (interval
+−0.065 to −0.010), so they are dropped under the registered rule. The test
+window is 94% daytime and cannot reward night coverage. A final run follows
+when the recovery and the exact subsample finish.
+
+**Bug found and fixed:** the first exact resolution of recovered rows did not
+reset the backfill checkpoint, and returned a ratio of 1.0 for all 150 rows.
+The values were cleared and the run repeated with the reset the resolver
+uses.
+
+**Not changed:** `buyer-loss-v1` keeps serving.
