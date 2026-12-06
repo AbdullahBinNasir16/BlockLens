@@ -332,7 +332,12 @@ def hype_figure(rows: list[dict], cats: list[str], tag: str) -> dict:
     fig.suptitle(f"Hype: share of launches whose name claims each narrative, 7-day rolling ({tag})" "\n"
                  f"n = {len(rows):,} launches, {days[0] - timedelta(days=6):%d %b} to "
                  f"{days[-1]:%d %b %Y} (UTC); y-axes differ by panel", fontsize=8.2)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.045, 1, 1))
+    fig.text(0.01, 0.008,
+             f"Built from resolved launches only (exact 6 h label), plotted {days[0]:%d %b} to {days[-1]:%d %b %Y}: "
+             "weeks with heavier resolver coverage carry more weight." "\n"
+             "Shares within a day are comparable; the absolute launch rate is not shown.",
+             fontsize=6.8, color="#333333", va="bottom", style="italic")
     save(fig, f"category_hype_{tag.replace(' ', '_')}")
     return {"days": [d.isoformat() for d in days], "share_pct_7d": {c: [round(v, 3) for v in share[c]] for c in cats}}
 

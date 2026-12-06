@@ -181,8 +181,20 @@ gate.
     ("Nation al Oi l Tru s t Fu n d").
 - **Invisible characters in the name or symbol: 482 launches, 90.7% losses
   [87.7, 93.0], 96% of them the template.** This is a formatting signal, not
-  a narrative. Outside the template only 18 launches carry it, which is
-  insufficient.
+  a narrative. Figure: `reports/figures/category_disguise.{pdf,svg}`;
+  numbers in `reports/category_disguise.json`.
+  - **Lift is 6.6×**, against the 13.65% base rate of all resolved launches.
+    That is the matching base, because the 482 include the template. Against
+    the template-free 2.24% it would be 40×, but that compares a template
+    group with a non-template base.
+  - **Inside the template,** disguised names lose 94.0% (464), against 91.8%
+    for its undisguised names (1,396). The property marks the operation and
+    adds little beyond it.
+  - **Outside the template,** 18 launches carry it, with 1 loss. That is too
+    few to generalise from. Most are Tether impersonations (a right-to-left
+    override makes "TDSU" display as "USDT") that never traded.
+  - **The claim is that the dominant operation disguises its names,** not
+    that scammers in general do.
 - **Meme is the safest claim.** 0.8% [0.4, 1.4] on 1,417 resolved, about a
   third of the base rate. Animal names are 1.1%.
 - **Stablecoin names (USD, USDT, USDP) are also low:** 0.5% [0.2, 2.0] on 368.

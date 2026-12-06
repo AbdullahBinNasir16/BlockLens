@@ -1,0 +1,178 @@
+{
+ "numbers": {
+  "resolved": 14690,
+  "base_rate_all": 0.1365,
+  "base_rate_template_free": 0.0224,
+  "invisible": {
+   "n": 482,
+   "losses": 437,
+   "rate": 0.9066,
+   "ci": [
+    0.8774,
+    0.9295
+   ],
+   "lift_vs_all": 6.6
+  },
+  "invisible_template": {
+   "n": 464,
+   "losses": 436,
+   "rate": 0.9397
+  },
+  "invisible_not_template": {
+   "n": 18,
+   "losses": 1
+  },
+  "template_without_invisible": {
+   "n": 1396,
+   "losses": 1281,
+   "rate": 0.9176
+  },
+  "template_share": 0.963
+ },
+ "examples": [
+  {
+   "name": "AODF",
+   "symbol": "AO D F",
+   "symbol_codepoints": [
+    "U+0041",
+    "U+004F",
+    "U+200A",
+    "U+0044",
+    "U+200A",
+    "U+0046"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 7.100699833747703e-07,
+   "template": true,
+   "launches_with_symbol": 79
+  },
+  {
+   "name": "SOSF 🔥",
+   "symbol": "SOS F",
+   "symbol_codepoints": [
+    "U+0053",
+    "U+004F",
+    "U+0053",
+    "U+200A",
+    "U+0046"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 6.10058973398796e-06,
+   "template": true,
+   "launches_with_symbol": 76
+  },
+  {
+   "name": "UDOF",
+   "symbol": "UDO F",
+   "symbol_codepoints": [
+    "U+0055",
+    "U+0044",
+    "U+004F",
+    "U+200A",
+    "U+0046"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 1.0030760009714048e-05,
+   "template": true,
+   "launches_with_symbol": 76
+  },
+  {
+   "name": "LUNA CLASSIC",
+   "symbol": "LU N C",
+   "symbol_codepoints": [
+    "U+004C",
+    "U+0055",
+    "U+200A",
+    "U+004E",
+    "U+200A",
+    "U+0043"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 0.0003057836192160576,
+   "template": true,
+   "launches_with_symbol": 60
+  },
+  {
+   "name": "NOTF",
+   "symbol": "National Oil Trust Fun d",
+   "symbol_codepoints": [
+    "U+004E",
+    "U+0061",
+    "U+0074",
+    "U+0069",
+    "U+006F",
+    "U+006E",
+    "U+0061",
+    "U+006C",
+    "U+0020",
+    "U+004F",
+    "U+0069",
+    "U+006C",
+    "U+0020",
+    "U+0054",
+    "U+0072",
+    "U+0075",
+    "U+0073",
+    "U+0074",
+    "U+0020",
+    "U+0046",
+    "U+0075",
+    "U+006E",
+    "U+200A",
+    "U+0064"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 0.24139404882322935,
+   "template": true,
+   "launches_with_symbol": 1
+  },
+  {
+   "name": "USOE",
+   "symbol": "U S O E",
+   "symbol_codepoints": [
+    "U+0055",
+    "U+200A",
+    "U+0053",
+    "U+200A",
+    "U+004F",
+    "U+200A",
+    "U+0045"
+   ],
+   "buyer_loss": false,
+   "price_6h_vs_cutoff": 43.5386353984568,
+   "template": true,
+   "launches_with_symbol": 61
+  },
+  {
+   "name": "‎‮TDSU",
+   "symbol": "‎‮TDSU",
+   "symbol_codepoints": [
+    "U+200E",
+    "U+202E",
+    "U+0054",
+    "U+0044",
+    "U+0053",
+    "U+0055"
+   ],
+   "buyer_loss": false,
+   "price_6h_vs_cutoff": 1.0,
+   "template": false,
+   "launches_with_symbol": 2
+  },
+  {
+   "name": "XTO",
+   "symbol": "X T O",
+   "symbol_codepoints": [
+    "U+0058",
+    "U+200A",
+    "U+0054",
+    "U+200A",
+    "U+004F"
+   ],
+   "buyer_loss": true,
+   "price_6h_vs_cutoff": 0.2759330050107496,
+   "template": false,
+   "launches_with_symbol": 1
+  }
+ ]
+}
