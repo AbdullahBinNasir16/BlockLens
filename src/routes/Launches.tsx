@@ -217,7 +217,8 @@ export function Launches() {
               Will a buy at the minute-5 price be worth half or less six hours after launch?
             </p>
             <p className="meta">
-              <b>Before going live, research sample</b> (small sets; the live record below is the real test):
+              <b>Historical validation, research sample</b> (the early work, on small sets; the full evaluation now
+              uses the live record below):
             </p>
             <ul className="bl-launch__val meta">
               <li>
@@ -509,9 +510,18 @@ function ForwardPanel({ f }: { f: ForwardRecord }) {
       </div>
       <AgentRow f={f} />
       <p className="meta" style={{ marginTop: 12 }}>
-        Fixed evaluation, 16–23 Nov, scam template excluded: the same frozen model scores PR-AUC{' '}
-        <b className="num">0.145</b> on n = 3,054 launches with 78 losses (base rate 2.6%, so 5.7× random). The
-        figure above includes the template, which is easy to rank. Source: reports/dominance_check.md.
+        Registered evaluation, 20–24 Nov, scam template excluded: this frozen model scores{' '}
+        <b className="num">7.7×</b> random (PR-AUC 0.273 on n = 1,601 launches with 57 losses, base rate 3.6%).
+        The same features retrained on 11,770 live launches (buyer-loss-live-1, not served) score{' '}
+        <b className="num">22.5×</b> on the same launches. With the template excluded by its seed (post hoc, n =
+        1,568, 24 losses): 3.1× against 21.7×. The figure above includes the template, which is easy to rank.
+        Source: reports/two_models.md.
+      </p>
+      <p className="meta" style={{ marginTop: 8 }}>
+        Correction, 6 Dec 2026: the 16–23 Nov figure shown here before, 5.7× random (n = 3,054, 78 losses), is
+        4.1× (n = 3,027, 51 losses) once a variant of the template is excluded. The same frozen model scores
+        differently on different windows because the base rate and mix differ, so every figure carries its
+        window and n.
       </p>
       {ready && (
         <p className="meta" style={{ marginTop: 12 }}>

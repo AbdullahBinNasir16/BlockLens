@@ -68,7 +68,7 @@ otherwise.
 | Output: wallet screener (cross-project) | delivered | Real wallets, cross-token, USD. | `/app/wallets` |
 | Output: KOL leaderboard | descoped | | |
 | Output: portfolio agent (trades our own signal) | delivered (early; it was FYP 2 on slide 8) | A paper agent with fixed rules. 3,763 agent trades by 3 Nov; beats buy-everything (interval +57% to +73%). | `reports/paper_agent.md` |
-| Contribution: a dataset of real launches labelled by outcome with no hindsight | partially delivered | 1,058 labelled tokens (rule v2), 983 of them alive at minute 5, with a sensitivity analysis (Figure 2). **Fewer than the 5,000 proposed** (slide 8). The live forward record adds 10,233 resolved launches, on a different label (6-hour buyer loss and pulls). | Figures 1-2; `dataset_card.md` |
+| Contribution: a dataset of real launches labelled by outcome with no hindsight | partially delivered | 1,058 labelled tokens (rule v2), 983 of them alive at minute 5, with a sensitivity analysis (Figure 2). **Fewer than the 5,000 proposed** (slide 8). The live forward record adds 10,233 resolved launches, on a different label (6-hour buyer loss and pulls). **Update 2026-12-07:** the live record now holds 14,326 labelled launches (1,805 losses) on an exact 6-hour buyer-loss label, about 2.9 times the 5,000, as of 5 Dec (`dataset_card_live.md`). The label differs from the proposal's 90-day one, and the status here is left for the team to judge. | Figures 1-2; `dataset_card.md` |
 | Contribution: a risk model that publishes its accuracy and must beat a rule checker | delivered | Beats the checkers in-period (0.833 vs 0.370), out of time (0.796 vs 0.331), and forward (checkers at the base rate). | Figures 4 and 6; `forward_validation.md` |
 | Contribution: a KOL score from realised results | descoped | | |
 | Contribution: an agent that puts our signal on the line and reports what it earned | delivered | Reports losses as well as wins; median trade −3%. | `paper_agent.md` |
@@ -77,7 +77,7 @@ otherwise.
 
 | Claim | Status | Evidence | Where |
 |---|---|---|---|
-| Collect 5,000 launches | partially delivered | 15,087 pools discovered and screened; 1,058 labelled; 983 alive at minute 5. The case-control design was chosen to get power on rare outcomes from fewer labels (297k RPC calls for the Phase 5 set). | `reports/sampling_design.md`; `phase5_counts.md` |
+| Collect 5,000 launches | partially delivered | 15,087 pools discovered and screened; 1,058 labelled; 983 alive at minute 5. The case-control design was chosen to get power on rare outcomes from fewer labels (297k RPC calls for the Phase 5 set). **Update 2026-12-07:** the live record now holds 14,326 labelled launches (1,805 losses) on an exact 6-hour buyer-loss label, about 2.9 times the 5,000, as of 5 Dec (`dataset_card_live.md`). The label differs from the proposal's 90-day one, and the status here is left for the team to judge. | `reports/sampling_design.md`; `phase5_counts.md` |
 | Label the outcome at 90 days | delivered | 90-day observation window, rule v2, swept in Figure 2. Windows under 60 days would flip about 300 labels. | Figure 2; `label/rules.py` |
 | Freeze the first 24 hours | contradicted by findings | Launch + 5 minutes (censoring). | `leakage_audit.md` |
 | Split: old trains, new tests | delivered | Split on 20 Apr 2026; no operator family on both sides; a 1 Mar out-of-time check; forward from 19 Oct. | Figure 3; `sampling_design.md` |
@@ -106,7 +106,7 @@ otherwise.
 | Claim | Status | Evidence | Where |
 |---|---|---|---|
 | A, Muhammad Abbas Raza: ingestion pipeline | delivered (as a project) | `ingest/`. **Attribution:** every research commit is under the AbdullahBinNasir16 account, and report Ch. 9 says Abbas's work was "non-code, 0 commits". The deck assigns this lane to Abbas. This needs resolving before the viva. | git log; `report/chapters/chapter9_development_evidence.tex` |
-| A: labelled dataset | partially delivered | 1,058 labelled vs 5,000. | Figure 1 |
+| A: labelled dataset | partially delivered | 1,058 labelled vs 5,000. **Update 2026-12-07:** the live record now holds 14,326 labelled launches (1,805 losses) on an exact 6-hour buyer-loss label, about 2.9 times the 5,000, as of 5 Dec (`dataset_card_live.md`). The label differs from the proposal's 90-day one, and the status here is left for the team to judge. | Figure 1 |
 | A: baseline model | delivered | Logistic and boosting, plus fixed checkers. | Figure 4 |
 | B, Abdullah Bin Nasir: transaction graph | delivered | 17,599 nodes; funding and co-purchase edges. | `cluster_validation.json` |
 | B: two-hop features | delivered | `graph/features.py` (Phase 3, 95 features). | `DECISIONS.md` Phase 3 |

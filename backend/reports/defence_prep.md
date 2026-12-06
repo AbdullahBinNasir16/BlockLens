@@ -98,6 +98,14 @@ run. The reproducible figure is 0.796, and we report that.
 - "Separately, the live forward record has 10,233 resolved launches,
   judged before their outcomes existed, though on a 6-hour label rather
   than the 90-day one."
+- **Updated answer (2026-12-07):**
+  - "The research set was the early work: 1,058 labelled, kept as
+    historical validation."
+  - "The main dataset is now the live record: 14,326 launches labelled
+    exactly on a 6-hour buyer-loss label, as of 5 December, about three
+    times the 5,000 we proposed, on a shorter label."
+  - "The full-dataset model is trained on 11,770 of them and tested on
+    2,556 later ones."
 
 **Support:** Figure 1; `reports/sampling_design.md`; `phase5_counts.md`.
 

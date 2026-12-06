@@ -98,7 +98,9 @@ exactly):
 2,942 before the boundary changed PR-AUC by −0.009 (interval −0.037 to
 +0.020), so they failed the gate (`live_model_c4.md`). They get used only if
 they pass the same gate on a test window with enough night launches. The
-trigger is 50 exactly labelled night losses (`family_v2.md` §4).
+trigger is 50 exactly labelled, template-free night losses. That is about
+three weeks of always-on logging plus about five days for resolution: about
+3 Jan 2027 if the host is always on from 8 Dec 2026 (`family_v2.md` §4).
 
 ## 3. The research set: historical validation only
 

@@ -82,11 +82,26 @@ are validated separately: co-movement lift (Figure 9).
 
 ---
 
-## 3. Dataset size: about 1,000 labelled launches, not 5,000
+## 3. Dataset size: where we landed against 5,000
 
 **Expected.** "Collect 5,000 launches" (slide 8).
 
-**Found.**
+**Where we landed (updated 2026-12-07; counts from `dataset_card_live.md`,
+as of 5 Dec 2026 23:54 PKT):**
+
+| Set | Launches labelled | Label | Role |
+|---|---:|---|---|
+| **The live record** (19 Oct to 24 Nov 2026) | **14,326** (1,805 losses); 12,693 with 308 losses when the scam template is excluded | 6-hour buyer loss, exact, from the resolver | The main dataset. It trains and tests `buyer-loss-live-1`. |
+| The research set (January to July 2026) | 1,058 (983 alive at minute 5) | 90-day outcome, rule v2 | Historical validation. It trained frozen v1. |
+
+- **The live record is about 2.9 times the 5,000 proposed.**
+- **Its label differs from the one the proposal described.** The proposal's
+  label was a 90-day outcome; the live record's is a 6-hour buyer loss.
+  The two sets are kept separate, never concatenated.
+- **It keeps growing.** 101,114 launches were logged by 5 Dec. Resolution,
+  not logging, is the bottleneck.
+
+**Found at FYP-1 drafting (the research set):**
 - **1,058 tokens labelled** under rule v2, 983 of them alive at
   minute 5.
 - The random cohort holds 458 (216 before the split, 242 after).
@@ -112,8 +127,8 @@ are validated separately: co-movement lift (Figure 9).
 **How we know.** Figure 1; `phase5_counts.md`; `sampling_design.md`;
 `results/manifest.json` → `dataset`.
 
-> **[Ours to write]** Whether 983 plus 10,233 answers the 5,000 promise,
-> and how the two datasets differ in what they can claim.
+> **[Ours to write]** Whether 14,326 live launches on a 6-hour label answer
+> the 5,000 promise, and how the two datasets differ in what they can claim.
 
 ---
 
