@@ -17,7 +17,7 @@ are the same 23, logged at minute 5; the learner is the same
 | Launches | 57 | **2,556** (1,601 without the template) |
 | Buyer losses | 20 | **984** (57 without the template) |
 | Labels | Research extraction | The resolver's exact `buyer_loss` |
-| Window | 1 Mar to 17 Apr 2026 | 20 Nov 10:00 to 24 Nov 12:00 PKT |
+| Window | 1 Mar to 17 Apr 2026 | 20 Nov 14:58 to 24 Nov 11:53 PKT (boundary 06:50 PKT; see "The boundary sits in a gap") |
 
 **Primary window:** without the scam template, 1,601 launches, 57 losses,
 base rate 3.56%.
@@ -39,6 +39,14 @@ base rate 3.56%.
 
 **On the full window** (2,556 launches, 984 losses, base rate 38.5%):
 frozen v1 scores 0.868 (2.3×) and `buyer-loss-live-1` scores 0.994 (2.6×).
+These figures are template-dominated and never lead.
+
+**Sensitivity** (post hoc; mechanism family excluded; 1,568 launches, 24
+losses, base rate 1.53%):
+- frozen v1 3.1× [1.3, 9.1];
+- `buyer-loss-live-1` 21.7× [11.0, 33.6].
+
+Both models side by side, with their separate claims: `two_models.md`.
 
 **Class weights do not help.** They score 22.0× against 22.5×.
 Calibration is measured separately, in C4.
@@ -102,7 +110,11 @@ training data at 2 Nov:
   - The test sits further from training than registered, which is
     conservative.
   - Every training label was knowable before the first test launch.
-- The boundary was not moved after the fact.
+- **Superseded on 2026-12-06 (leak audit, check 5).** The 10:00 boundary
+  sat inside the 13.5-hour outage (06:50:46 to 20:18:50 PKT), and the
+  "backlog" wording above was wrong: it was an outage. The boundary was
+  moved to 06:50 PKT, the outage start, and C2 was rerun. The split and
+  every number are identical (`leak_audit.md` §5).
 
 ## Still to come before C4
 
