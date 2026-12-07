@@ -1,0 +1,68 @@
+{
+ "research": {
+  "minutes": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   6.8,
+   6.8,
+   6.9,
+   7.0,
+   7.0,
+   15.4,
+   15.5,
+   16.5,
+   16.7,
+   16.8,
+   16.8,
+   16.9,
+   17.3,
+   17.3,
+   17.4,
+   17.5,
+   25.6,
+   36.3,
+   181.5,
+   285.8
+  ],
+  "n": 28,
+  "at_minute_0_untradeable": 8,
+  "observed": 20,
+  "observed_before_5": 0,
+  "observed_5_to_360": 20,
+  "after_360": 0,
+  "observed_quartiles": [
+   6.8,
+   13.3,
+   16.8,
+   17.424999999999997,
+   285.8
+  ]
+ },
+ "live": {
+  "window_end": "2026-11-24 11:53:05+05",
+  "resolved_scored": 14326,
+  "groups": {
+   "all": {
+    "before_minute_5": 1622,
+    "minute_5_to_6h": 1805,
+    "share_before_minute_5": 0.473
+   },
+   "template": {
+    "before_minute_5": 186,
+    "minute_5_to_6h": 1538,
+    "share_before_minute_5": 0.108
+   },
+   "non-template": {
+    "before_minute_5": 1436,
+    "minute_5_to_6h": 267,
+    "share_before_minute_5": 0.843
+   }
+  }
+ }
+}
