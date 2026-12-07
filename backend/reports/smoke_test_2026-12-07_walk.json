@@ -1,0 +1,294 @@
+{
+ "results": [
+  {
+   "phase": "api_up",
+   "route": "/",
+   "chars": 2832,
+   "marks": [
+    "illustrat",
+    "live",
+    "sample"
+   ],
+   "head": "blocklens PROCESS COVERAGE OPEN WORKSPACE → BLOCK CONTRACT DEPLOY CONFIRMED PENDING WALLET PROJECT A +420% PROJECT B −93% PROJECT C FLAT BLOCKCHAIN PROJECT INTELLIGENCE What is actually behind this contract? CONTRACT ADDRESS ETHEREUM · NO"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/new",
+   "chars": 828,
+   "marks": [
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/launches",
+   "chars": 65486,
+   "marks": [
+    "live",
+    "sample"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/trending",
+   "chars": 5059,
+   "marks": [
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/wallets",
+   "chars": 1908,
+   "marks": [
+    "live",
+    "sample"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/model",
+   "chars": 2729,
+   "marks": [
+    "live",
+    "stale"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/portfolio",
+   "chars": 33272,
+   "marks": [
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/watchlist",
+   "chars": 593,
+   "marks": [
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/history",
+   "chars": 2160,
+   "marks": [
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/project/sibyl",
+   "chars": 9905,
+   "marks": [
+    "live",
+    "sample",
+    "illustrat",
+    "not live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/token/0x9e1a3b55c0d4f7e2a8b6c3d1e0f9a7b5c4d3e2f1",
+   "chars": 2118,
+   "marks": [
+    "live",
+    "sample",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/token/0x175abcf568c0ed13acc8139e9e16af0de0133ba4",
+   "chars": 3002,
+   "marks": [
+    "live",
+    "sample",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_up",
+   "route": "/app/token/not-an-address",
+   "chars": 1208,
+   "marks": [
+    "live",
+    "sample",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens 0 History Pa"
+  },
+  {
+   "phase": "api_down",
+   "route": "/",
+   "chars": 2768,
+   "marks": [
+    "live",
+    "offline",
+    "illustrat",
+    "sample"
+   ],
+   "head": "blocklens PROCESS COVERAGE OPEN WORKSPACE → BLOCK CONTRACT DEPLOY CONFIRMED PENDING WALLET PROJECT A +420% PROJECT B −93% PROJECT C FLAT BLOCKCHAIN PROJECT INTELLIGENCE What is actually behind this contract? CONTRACT ADDRESS ETHEREUM · NO"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/new",
+   "chars": 758,
+   "marks": [
+    "offline",
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/launches",
+   "chars": 8255,
+   "marks": [
+    "offline",
+    "sample",
+    "not live",
+    "unreachable",
+    "live",
+    "retrying"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/trending",
+   "chars": 5650,
+   "marks": [
+    "offline",
+    "live",
+    "sample",
+    "not live",
+    "unreachable",
+    "retrying"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/wallets",
+   "chars": 1815,
+   "marks": [
+    "offline",
+    "sample",
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/model",
+   "chars": 2909,
+   "marks": [
+    "offline",
+    "sample",
+    "not live",
+    "stale",
+    "live",
+    "retrying"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/portfolio",
+   "chars": 16932,
+   "marks": [
+    "offline",
+    "sample",
+    "not live",
+    "unreachable",
+    "live",
+    "retrying"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/watchlist",
+   "chars": 518,
+   "marks": [
+    "offline",
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/history",
+   "chars": 513,
+   "marks": [
+    "offline",
+    "live"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/project/sibyl",
+   "chars": 9344,
+   "marks": [
+    "offline",
+    "live",
+    "sample",
+    "not live",
+    "illustrat"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/token/0x9e1a3b55c0d4f7e2a8b6c3d1e0f9a7b5c4d3e2f1",
+   "chars": 1544,
+   "marks": [
+    "offline",
+    "sample",
+    "live",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/token/0x175abcf568c0ed13acc8139e9e16af0de0133ba4",
+   "chars": 1544,
+   "marks": [
+    "offline",
+    "sample",
+    "live",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  },
+  {
+   "phase": "api_down",
+   "route": "/app/token/not-an-address",
+   "chars": 1138,
+   "marks": [
+    "offline",
+    "sample",
+    "live",
+    "loading"
+   ],
+   "head": "blocklens New Investigation Any Base contract Fresh Launches Scored at minute 5 Trending Tokens Discovery Paper Agent Forward record Model Health Drift, outages, calibration Screener Cross-project wallets Watchlist Saved tokens History Past"
+  }
+ ],
+ "errors": []
+}
