@@ -1,5 +1,13 @@
 """Censoring exposure: how many rugs happen before the minute-5 decision?
 
+**How to read it.** A launch pulled before minute 5 has no liquidity at
+minute 5, so a buyer at minute 5 cannot buy it. Those launches are outside the
+product's domain (the scoreable population), not a blind spot: the model was
+never asked about them. The share is an upper bound on buyer losses, because a
+pool pulled by minute 5 may have had no buyers. The template/non-template
+split is a finding about speed: non-template scams are fast, the template is
+comparatively slow.
+
     python -m scripts.censoring_exposure   # -> reports/censoring_exposure.json, figures/censoring_exposure.*
 
 Read only. Two sources, because neither has everything:
@@ -68,7 +76,7 @@ def research() -> dict:
 
 def main() -> None:
     R, L = research(), live()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 3.6), gridspec_kw={"width_ratios": [1.15, 1]})
 
     edges = np.geomspace(1, 400, 14)
     obs = [x for x in R["minutes"] if x > 0]
@@ -100,17 +108,31 @@ def main() -> None:
                  fontsize=7)
     b.set_xlim(0, 100)
     b.set_xlabel("% of losses inside 6 h", fontsize=7.5)
-    b.set_title("Live record: before minute 5 (orange) vs 5 min to 6 h\nno per-loss time is stored, so two bins only",
+    b.set_title("Live: dead before minute 5 (orange, outside the domain)\nvs 5 min to 6 h; no per-loss time stored, two bins only",
                 fontsize=8)
     b.tick_params(labelsize=7)
-    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.tight_layout(rect=(0, 0.2, 1, 1))
     fig.text(0.01, 0.005,
+             "Pools pulled before minute 5 are empty at minute 5, so a buyer at minute 5 cannot buy them: they are outside the scoreable\n"
+             "population, not missed by the model. Orange is an upper bound on buyer losses (a pulled pool may have had no buyers).\n"
+             "Non-template scams are fast (84% dead by minute 5); the template is comparatively slow (11%).\n"
              "* minute 0: 8 untradeable v4 pools (leakage audit A3), holdings never visible, not a rug seen at minute 0.\n"
              "Live: pulled by minute 5 = not scored; 5 min to 6 h = resolved buyer losses (price at 6 h <= half the minute-5 price),\n"
              f"launches to 24 Nov, {L['resolved_scored']:,} resolved. Template: FAMILY_V2 on scored, name proxy (93% precision) on pulled.",
              fontsize=6.2, color="#333333", style="italic", va="bottom")
     save(fig, "censoring_exposure")
-    out = {"research": R, "live": L}
+    g = L["groups"]
+    out = {"statement": (
+        f"Of the live launches that lose money within six hours, {100 * g['all']['share_before_minute_5']:.0f}% "
+        "are already dead before our decision point. Those pools are empty by minute 5, so they cannot harm a "
+        "buyer at minute 5. The system addresses launches that survive their first five minutes, not all launches."),
+        "caveat": "Upper bound on buyer losses: a pool pulled by minute 5 may have had no buyers to lose money.",
+        "speed_finding": (
+            f"Non-template scams are fast ({100 * g['non-template']['share_before_minute_5']:.0f}% of their losses "
+            f"are dead by minute 5); the template is comparatively slow "
+            f"({100 * g['template']['share_before_minute_5']:.0f}%)."),
+        "not_this": "Not 'the model misses these losses': it was never asked about them (scoreable population).",
+        "research": R, "live": L}
     (ROOT / "reports" / "censoring_exposure.json").write_text(json.dumps(out, indent=1), encoding="utf8")
     print(json.dumps(out, indent=1))
 

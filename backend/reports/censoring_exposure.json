@@ -1,4 +1,8 @@
 {
+ "statement": "Of the live launches that lose money within six hours, 47% are already dead before our decision point. Those pools are empty by minute 5, so they cannot harm a buyer at minute 5. The system addresses launches that survive their first five minutes, not all launches.",
+ "caveat": "Upper bound on buyer losses: a pool pulled by minute 5 may have had no buyers to lose money.",
+ "speed_finding": "Non-template scams are fast (84% of their losses are dead by minute 5); the template is comparatively slow (11%).",
+ "not_this": "Not 'the model misses these losses': it was never asked about them (scoreable population).",
  "research": {
   "minutes": [
    0.0,
