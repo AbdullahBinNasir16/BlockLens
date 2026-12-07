@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { equityCurve, picks, policyStats, withoutCapped, type PaperTrade } from './paper';
+import { drawdown, equityCurve, picks, policyStats, withoutCapped, type PaperTrade } from './paper';
 
 const t = (over: Partial<PaperTrade>, i: number): PaperTrade => ({
   token: `0x${String(i).padStart(40, '0')}`,
@@ -70,5 +70,21 @@ describe('withoutCapped', () => {
     const capped = [...BOOK, t({ return: 10, capped: true }, 6)];
     expect(policyStats(capped, 'AGENT')!.capped).toBe(1);
     expect(withoutCapped(capped)).toHaveLength(4);
+  });
+});
+
+describe('drawdown', () => {
+  it('measures the worst fall from the previous peak and the longest losing run', () => {
+    // running total 1, 2, 1.5, 0.5, 3, 2.5: worst fall 2 -> 0.5
+    expect(drawdown([1, 1, -0.5, -1, 2.5, -0.5])).toEqual({ maxDrawdown: 1.5, losingRun: 2 });
+  });
+  it('counts losses from the start against zero', () => {
+    expect(drawdown([-1, -1, 0.5])).toEqual({ maxDrawdown: 2, losingRun: 2 });
+  });
+  it('reads the trades in launch order, whatever order the API sent', () => {
+    const late = t({ return: -1 }, 9);
+    const early = t({ return: 2 }, 1);
+    // launch order: +2 then -1, a fall of 1 from the peak of 2
+    expect(policyStats([late, early], 'AGENT')!.maxDrawdown).toBe(1);
   });
 });

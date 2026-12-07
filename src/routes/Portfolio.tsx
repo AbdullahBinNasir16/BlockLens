@@ -193,6 +193,12 @@ export function Portfolio() {
                     <th className="bl-th--r">Median</th>
                     <th className="bl-th--r">Hit rate</th>
                     <th className="bl-th--r">Pulled</th>
+                    <th className="bl-th--r" title="Worst fall of the running total from a peak, in units of one trade">
+                      Worst drop
+                    </th>
+                    <th className="bl-th--r" title="Longest run of trades in a row that lost money">
+                      Losing run
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -211,6 +217,8 @@ export function Portfolio() {
                         <td className="bl-td--r num">{pct(s?.median)}</td>
                         <td className="bl-td--r num">{s ? `${Math.round(s.hitRate * 100)}%` : '—'}</td>
                         <td className="bl-td--r num">{s ? int(s.pulled) : '—'}</td>
+                        <td className="bl-td--r num">{s ? `${s.maxDrawdown > 0 ? '−' : ''}${s.maxDrawdown.toFixed(1)}` : '—'}</td>
+                        <td className="bl-td--r num">{s ? int(s.losingRun) : '—'}</td>
                       </tr>
                     );
                   })}
@@ -281,7 +289,8 @@ export function Portfolio() {
       <p className="bl-page__foot meta">
         A paper record: no money moved. One unit of notional per trade, entry at the minute-5 price, exit at
         the hour-6 price, −100% when the pool's liquidity was gone by then, returns capped at +1,000% per
-        trade. Only predictions scored before their outcome existed count. Protocol:{' '}
+        trade. Worst drop: the largest fall of the running total from a peak, in units of one trade, in
+        launch order. Only predictions scored before their outcome existed count. Protocol:{' '}
         {book.state === 'ok' ? book.value.protocol : 'DECISIONS.md, Phase 9'}.
       </p>
     </div>
