@@ -70,9 +70,17 @@ export function NewInvestigation() {
           </div>
 
           <div className="bl-field">
-            <label className="eyebrow">Select chain</label>
-            <div className="bl-chainrow">
-              <button type="button" className="bl-chainbtn" data-on={chain === 'base'} onClick={() => setChain('base')}>
+            <span className="eyebrow" id="chain-label">
+              Select chain
+            </span>
+            <div className="bl-chainrow" role="group" aria-labelledby="chain-label">
+              <button
+                type="button"
+                className="bl-chainbtn"
+                data-on={chain === 'base'}
+                aria-pressed={chain === 'base'}
+                onClick={() => setChain('base')}
+              >
                 <ChainMark chain="base" size={18} />
                 <span className="bl-chainbtn__b">
                   <span className="bl-chainbtn__l">{chainMeta.base.label}</span>

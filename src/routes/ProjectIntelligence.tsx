@@ -54,6 +54,7 @@ function ContentsRail() {
           href={`#${i.id}`}
           className="bl-contents__i"
           data-on={active === i.id}
+          aria-current={active === i.id ? 'location' : undefined}
           onClick={(e) => {
             e.preventDefault();
             document.getElementById(i.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

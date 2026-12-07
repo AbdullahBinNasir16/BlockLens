@@ -16,7 +16,7 @@ import {
 } from '../../lib/screener';
 import { formatCheckValue, operatorLabel } from '../../lib/check-format';
 import { compact, dateShort, duration, int, shortAddr, signedUsd } from '../../lib/format';
-import { Drawer, KV, Tag } from '../primitives/Bits';
+import { Drawer, KV, TableWrap, Tag } from '../primitives/Bits';
 import { TokenMark } from '../primitives/TokenMark';
 import { Icon } from '../app/Icons';
 import { useCopy } from '../../lib/hooks';
@@ -196,6 +196,7 @@ export function WalletDrawer({
       open
       onClose={onClose}
       eyebrow="Wallet"
+      label={`Wallet ${w.address}`}
       title={
         <span className="bl-wd__title num">
           {w.address.slice(0, 10)}…{w.address.slice(-8)}
@@ -326,7 +327,7 @@ export function WalletDrawer({
             {ruleHolds ? 'rule met' : 'rule not met'}
           </p>
 
-          <div className="bl-tablewrap bl-tablewrap--inline">
+          <TableWrap label="Filters by project" inline>
             <table className="bl-minitable bl-checkmatrix">
               <thead>
                 <tr>
@@ -368,7 +369,7 @@ export function WalletDrawer({
                 })}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         </section>
       )}
 

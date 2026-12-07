@@ -1,9 +1,9 @@
 import { ProvChip } from '../components/primitives/Bits';
 import { SAMPLE_BOOK, SAMPLE_FEED, SNAPSHOT_AT } from '../data/snapshots';
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/app/Icons';
-import { EmptyNote, Stat } from '../components/primitives/Bits';
+import { EmptyNote, Stat, TableWrap } from '../components/primitives/Bits';
 import { bandColor, shortAddr, int } from '../lib/format';
 import { fetchFeed, riskBand, type ForwardRecord } from '../lib/live/launches';
 import {
@@ -182,7 +182,7 @@ export function Portfolio() {
               <h2 className="eyebrow">Four policies, same launches, same cost</h2>
               <span className="meta">computed from the rows below</span>
             </div>
-            <div className="bl-tablewrap">
+            <TableWrap label="Policies">
               <table className="bl-table">
                 <thead>
                   <tr>
@@ -216,7 +216,7 @@ export function Portfolio() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableWrap>
             <p className="bl-paper__note">
               <b>Where the edge comes from.</b> The agent beats buy-everything because self-deployed launches
               lose their liquidity; a model-free rule that buys every launchpad launch does about as well.
@@ -237,7 +237,7 @@ export function Portfolio() {
               <div className="bl-filters__grp">
                 <span className="eyebrow">Show</span>
                 {(['AGENT', 'AVOIDED', 'ALL'] as Filter[]).map((f) => (
-                  <button key={f} className="bl-fchip" data-on={filter === f} onClick={() => setFilter(f)}>
+                  <button key={f} className="bl-fchip" data-on={filter === f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                     {f === 'AGENT' ? 'Agent bought' : f === 'AVOIDED' ? 'Agent refused' : 'Every scored launch'}
                   </button>
                 ))}
@@ -245,14 +245,14 @@ export function Portfolio() {
               <div className="bl-filters__grp">
                 <span className="eyebrow">Sort</span>
                 {(['time', 'return', 'risk'] as const).map((s) => (
-                  <button key={s} className="bl-fchip" data-on={sort === s} onClick={() => setSort(s)}>
+                  <button key={s} className="bl-fchip" data-on={sort === s} aria-pressed={sort === s} onClick={() => setSort(s)}>
                     {s === 'time' ? 'Newest' : s === 'return' ? 'Return' : 'Score'}
                   </button>
                 ))}
               </div>
               <span className="meta num">{int(rows.length)} trades</span>
             </div>
-            <div className="bl-tablewrap">
+            <TableWrap label="Paper trades">
               <table className="bl-table bl-table--live">
                 <thead>
                   <tr>
@@ -264,7 +264,9 @@ export function Portfolio() {
                     <th>Liquidity</th>
                     <th className="bl-th--r">Return</th>
                     <th>Agent</th>
-                    <th />
+                    <th>
+                      <span className="sr-only">Actions</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -273,7 +275,7 @@ export function Portfolio() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableWrap>
           </section>
         </>
       )}
@@ -290,6 +292,8 @@ export function Portfolio() {
 
 function TradeRow({ t, onOpen }: { t: PaperTrade; onOpen: () => void }) {
   const r = t.return;
+  const label = shortAddr(t.token, 8, 6);
+  /* the row is a mouse target; the "Open" link is the keyboard's way in */
   return (
     <tr className="bl-tr" onClick={onOpen}>
       <td className="meta num">{when(t.launch_ts)}</td>
@@ -311,9 +315,25 @@ function TradeRow({ t, onOpen }: { t: PaperTrade; onOpen: () => void }) {
       <td className="meta">{t.agent ? <b>bought</b> : 'refused'}</td>
       <td className="bl-td--act">
         <span className="bl-rowacts">
-          <a className="bl-iconbtn" href={`https://dexscreener.com/base/${t.pool}`} target="_blank" rel="noreferrer" title="Open on DexScreener" onClick={(e) => e.stopPropagation()}>
+          <a
+            className="bl-iconbtn"
+            href={`https://dexscreener.com/base/${t.pool}`}
+            target="_blank"
+            rel="noreferrer"
+            title="Open on DexScreener"
+            aria-label={`${label} on DexScreener (opens in a new tab)`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <Icon.Ext size={13} />
           </a>
+          <Link
+            className="bl-rowact"
+            to={`/app/token/${t.token}`}
+            aria-label={`Open ${label}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            Open <Icon.Arrow size={13} />
+          </Link>
         </span>
       </td>
     </tr>

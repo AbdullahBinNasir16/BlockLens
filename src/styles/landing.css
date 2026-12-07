@@ -204,7 +204,7 @@
   border-bottom-color: var(--ink);
 }
 .bl-input::placeholder {
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 .bl-inputrow__chains {
   display: flex;
@@ -447,7 +447,7 @@
 }
 .bl-pipe__n {
   padding-top: 8px;
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 
 .bl-flow__map {
@@ -522,7 +522,7 @@
   background: var(--paper-sunken);
 }
 .bl-index__n {
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 .bl-index__k {
   font-size: 26px;

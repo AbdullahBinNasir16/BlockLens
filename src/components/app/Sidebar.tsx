@@ -32,9 +32,9 @@ export function Sidebar({
   const recent = history.slice(0, 3);
 
   return (
-    <aside className="bl-rail" data-collapsed={collapsed}>
+    <aside className="bl-rail" data-collapsed={collapsed} aria-label="Workspace sidebar">
       <div className="bl-rail__top">
-        <Link to="/" className="bl-rail__logo" onClick={onNavigate} title="BlockLens — home">
+        <Link to="/" className="bl-rail__logo" onClick={onNavigate} title="BlockLens — home" aria-label="BlockLens home">
           <Logo size={20} wordmark={!collapsed} />
         </Link>
         <button
@@ -47,7 +47,7 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav className="bl-rail__nav">
+      <nav className="bl-rail__nav" aria-label="Workspace">
         {NAV.map((n) => {
           const I = n.icon;
           return (
@@ -57,6 +57,7 @@ export function Sidebar({
               className="bl-railitem"
               onClick={onNavigate}
               title={collapsed ? n.label : undefined}
+              aria-label={collapsed ? n.label : undefined}
             >
               <span className="bl-railitem__i">
                 <I />

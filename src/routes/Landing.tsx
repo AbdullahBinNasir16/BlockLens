@@ -60,7 +60,7 @@ export function Landing() {
   return (
     <div className="bl-landing">
       {/* ================= nav ================= */}
-      <nav className="bl-nav">
+      <nav className="bl-nav" aria-label="Site">
         <Link to="/" className="bl-nav__logo">
           <Logo size={21} />
         </Link>
@@ -77,146 +77,149 @@ export function Landing() {
         </div>
       </nav>
 
-      {/* ================= hero plate ================= */}
-      {/* once the hero has fully scrolled past, its animations stop */}
-      <header className="bl-hero" ref={heroRef} data-off={p >= 0.99}>
-        <div className="bl-hero__plate">
-          <BlockchainPlate p={p} />
-        </div>
-
-        <div className="bl-hero__content">
-          <p className="eyebrow bl-hero__eyebrow">
-            <span className="bl-livedot" aria-hidden="true" />
-            Blockchain project intelligence
-          </p>
-
-          <h1 className="display d1 bl-hero__h">
-            What is actually
-            <br />
-            behind this
-            <br />
-            contract?
-          </h1>
-
-          <form className="bl-inputrow" onSubmit={go}>
-            <div className="bl-inputrow__field">
-              <label className="eyebrow" htmlFor="hero-ca">
-                Contract address
-              </label>
-              <input
-                id="hero-ca"
-                className="bl-input num"
-                placeholder="0x…"
-                value={ca}
-                spellCheck={false}
-                autoComplete="off"
-                onChange={(e) => setCa(e.target.value)}
-              />
-            </div>
-            <div className="bl-inputrow__chains">
-              {CHAINS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  className="bl-chainchip"
-                  data-on={chain === c}
-                  disabled={c !== 'base'}
-                  title={c !== 'base' ? 'Not supported: BlockLens measures Base only (SCOPE.md)' : undefined}
-                  onClick={() => setChain(c)}
-                >
-                  <ChainMark chain={c} size={13} />
-                  {chainMeta[c].label}
-                  {c !== 'base' && <span className="bl-chainchip__soon"> · not supported</span>}
-                </button>
-              ))}
-            </div>
-            <button className="bl-btn bl-btn--lg" type="submit">
-              Investigate <span aria-hidden="true">→</span>
-            </button>
-          </form>
-
-          <button className="bl-sample" type="button" onClick={() => setCa(DEMO_CONTRACT)}>
-            <span className="meta">Try $NOCK on Base</span>
-            <span className="num bl-sample__addr">{DEMO_CONTRACT.slice(0, 18)}…</span>
-          </button>
-        </div>
-
-        {/* Live from /api/health, or nothing: these used to be invented
-            constants (block 24,182,904; 12,480 projects) shown as readings. */}
-        <div className="bl-hero__strip">
-          {health ? (
-            <>
-              <span className="meta">BASE · SCANNED TO BLOCK {health.scorer.scannedToBlock?.toLocaleString() ?? '—'}</span>
-              <span className="meta">LAUNCHES IN THE LAST 6H · {health.scorer.tracked.toLocaleString()}</span>
-              <span className="meta">MODEL · {health.model.version ?? '—'}</span>
-            </>
-          ) : (
-            <span className="meta">BASE · LIVE FEED {healthDown ? 'OFFLINE' : 'CONNECTING'}</span>
-          )}
-          <span className="meta bl-hero__scroll">SCROLL ↓</span>
-        </div>
-      </header>
-
-      {/* ================= moon vs rug ================= */}
-      <MoonRug />
-
-      {/* ================= flow + coverage ================= */}
-      <div id="process" />
-      <div id="coverage" />
-      <FlowSection />
-
-      {/* ================= product intro ================= */}
-      <section className="bl-intro" ref={introRef}>
-        <div className="bl-intro__top">
-          <h2 className="display d2 bl-intro__h">
-            One contract address.
-            <br />
-            <span className="italic">What can be measured, and what cannot.</span>
-          </h2>
-          <p className="bl-intro__note">
-            Every figure says where it came from. The first four are live for any Base token; the rest exist
-            only for the three case studies, and there they are sample.
-          </p>
-        </div>
-
-        <ol className="bl-index">
-          {DIMENSIONS.map((d, i) => (
-            <li
-              key={d.k}
-              className="bl-index__item"
-              style={{
-                opacity: introSeen ? 1 : 0,
-                transform: introSeen ? 'none' : 'translate3d(0,8px,0)',
-                transition: `opacity 380ms var(--ease) ${i * 45}ms, transform 380ms var(--ease) ${
-                  i * 45
-                }ms`,
-              }}
-            >
-              <span className="bl-index__n meta">{String(i + 1).padStart(2, '0')}</span>
-              <span className="bl-index__k">{d.k}</span>
-              <span className="bl-index__d">
-                {d.d}
-                <span className="bl-index__scope" data-scope={d.scope}>
-                  {d.scope === 'live' ? 'live, any Base token' : 'case studies only · sample'}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="bl-cta">
-          <div className="bl-cta__arc" aria-hidden="true">
-            <svg viewBox="0 0 400 200" preserveAspectRatio="none">
-              <path d="M0,200 A200,200 0 0 1 400,200" fill="none" stroke="var(--rule)" strokeWidth="1" />
-              <path d="M40,200 A160,160 0 0 1 360,200" fill="none" stroke="var(--rule-faint)" strokeWidth="1" />
-            </svg>
+      <main>
+        {/* ================= hero plate ================= */}
+        {/* once the hero has fully scrolled past, its animations stop */}
+        <header className="bl-hero" ref={heroRef} data-off={p >= 0.99}>
+          <div className="bl-hero__plate">
+            <BlockchainPlate p={p} />
           </div>
-          <Link className="bl-btn bl-btn--xl" to="/app/new">
-            Open Workspace <span aria-hidden="true">→</span>
-          </Link>
-          <p className="meta bl-cta__sub">No account required for the prototype</p>
-        </div>
-      </section>
+
+          <div className="bl-hero__content">
+            <p className="eyebrow bl-hero__eyebrow">
+              <span className="bl-livedot" aria-hidden="true" />
+              Blockchain project intelligence
+            </p>
+
+            <h1 className="display d1 bl-hero__h">
+              What is actually
+              <br />
+              behind this
+              <br />
+              contract?
+            </h1>
+
+            <form className="bl-inputrow" onSubmit={go}>
+              <div className="bl-inputrow__field">
+                <label className="eyebrow" htmlFor="hero-ca">
+                  Contract address
+                </label>
+                <input
+                  id="hero-ca"
+                  className="bl-input num"
+                  placeholder="0x…"
+                  value={ca}
+                  spellCheck={false}
+                  autoComplete="off"
+                  onChange={(e) => setCa(e.target.value)}
+                />
+              </div>
+              <div className="bl-inputrow__chains">
+                {CHAINS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className="bl-chainchip"
+                    data-on={chain === c}
+                    aria-pressed={chain === c}
+                    disabled={c !== 'base'}
+                    title={c !== 'base' ? 'Not supported: BlockLens measures Base only (SCOPE.md)' : undefined}
+                    onClick={() => setChain(c)}
+                  >
+                    <ChainMark chain={c} size={13} />
+                    {chainMeta[c].label}
+                    {c !== 'base' && <span className="bl-chainchip__soon"> · not supported</span>}
+                  </button>
+                ))}
+              </div>
+              <button className="bl-btn bl-btn--lg" type="submit">
+                Investigate <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <button className="bl-sample" type="button" onClick={() => setCa(DEMO_CONTRACT)}>
+              <span className="meta">Try $NOCK on Base</span>
+              <span className="num bl-sample__addr">{DEMO_CONTRACT.slice(0, 18)}…</span>
+            </button>
+          </div>
+
+          {/* Live from /api/health, or nothing: these used to be invented
+              constants (block 24,182,904; 12,480 projects) shown as readings. */}
+          <div className="bl-hero__strip">
+            {health ? (
+              <>
+                <span className="meta">BASE · SCANNED TO BLOCK {health.scorer.scannedToBlock?.toLocaleString() ?? '—'}</span>
+                <span className="meta">LAUNCHES IN THE LAST 6H · {health.scorer.tracked.toLocaleString()}</span>
+                <span className="meta">MODEL · {health.model.version ?? '—'}</span>
+              </>
+            ) : (
+              <span className="meta">BASE · LIVE FEED {healthDown ? 'OFFLINE' : 'CONNECTING'}</span>
+            )}
+            <span className="meta bl-hero__scroll">SCROLL ↓</span>
+          </div>
+        </header>
+
+        {/* ================= moon vs rug ================= */}
+        <MoonRug />
+
+        {/* ================= flow + coverage ================= */}
+        <div id="process" />
+        <div id="coverage" />
+        <FlowSection />
+
+        {/* ================= product intro ================= */}
+        <section className="bl-intro" ref={introRef}>
+          <div className="bl-intro__top">
+            <h2 className="display d2 bl-intro__h">
+              One contract address.
+              <br />
+              <span className="italic">What can be measured, and what cannot.</span>
+            </h2>
+            <p className="bl-intro__note">
+              Every figure says where it came from. The first four are live for any Base token; the rest exist
+              only for the three case studies, and there they are sample.
+            </p>
+          </div>
+
+          <ol className="bl-index">
+            {DIMENSIONS.map((d, i) => (
+              <li
+                key={d.k}
+                className="bl-index__item"
+                style={{
+                  opacity: introSeen ? 1 : 0,
+                  transform: introSeen ? 'none' : 'translate3d(0,8px,0)',
+                  transition: `opacity 380ms var(--ease) ${i * 45}ms, transform 380ms var(--ease) ${
+                    i * 45
+                  }ms`,
+                }}
+              >
+                <span className="bl-index__n meta">{String(i + 1).padStart(2, '0')}</span>
+                <span className="bl-index__k">{d.k}</span>
+                <span className="bl-index__d">
+                  {d.d}
+                  <span className="bl-index__scope" data-scope={d.scope}>
+                    {d.scope === 'live' ? 'live, any Base token' : 'case studies only · sample'}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="bl-cta">
+            <div className="bl-cta__arc" aria-hidden="true">
+              <svg viewBox="0 0 400 200" preserveAspectRatio="none">
+                <path d="M0,200 A200,200 0 0 1 400,200" fill="none" stroke="var(--rule)" strokeWidth="1" />
+                <path d="M40,200 A160,160 0 0 1 360,200" fill="none" stroke="var(--rule-faint)" strokeWidth="1" />
+              </svg>
+            </div>
+            <Link className="bl-btn bl-btn--xl" to="/app/new">
+              Open Workspace <span aria-hidden="true">→</span>
+            </Link>
+            <p className="meta bl-cta__sub">No account required for the prototype</p>
+          </div>
+        </section>
+      </main>
 
       {/* ================= footer ================= */}
       <footer className="bl-foot">

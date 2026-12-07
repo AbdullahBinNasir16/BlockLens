@@ -11,11 +11,15 @@
   --paper-sunken: #f3f1ec;
   --paper-ink: #101010;
 
-  /* Ink scale */
+  /* Ink scale. Every ink used for text clears WCAG AA (4.5:1) on paper,
+     sunken and raised surfaces (docs/ACCESSIBILITY.md). --ink-4 was
+     #9a9891 (2.7:1); that lighter grey survives as --ink-4-soft and
+     --ink-5 for hairlines, dots and fills only, never for text. */
   --ink: #0a0a0a;
   --ink-2: #2e2e2c;
   --ink-3: #6b6a64;
-  --ink-4: #9a9891;
+  --ink-4: #716e67;
+  --ink-4-soft: #9a9891;
   --ink-5: #bfbcb3;
 
   /* Hairlines */
@@ -23,12 +27,14 @@
   --rule-strong: #cbc7bc;
   --rule-faint: #eeece6;
 
-  /* Information signals — muted, editorial, never neon */
-  --pos: #1a7f4b;
+  /* Information signals — muted, editorial, never neon. Darkened just
+     enough to read as text at 4.5:1 on their own soft tints:
+     --pos was #1a7f4b, --warn was #a8790e. */
+  --pos: #197a48;
   --pos-soft: #e4efe8;
   --neg: #b4342a;
   --neg-soft: #f5e6e4;
-  --warn: #a8790e;
+  --warn: #8d650c;
   --warn-soft: #f6eeda;
   --info: #2c5aa0;
   --info-soft: #e6ecf5;
@@ -133,7 +139,7 @@ img {
   border: 3px solid var(--paper);
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-4);
+  background: var(--ink-4-soft);
 }
 
 /* ============================================================
@@ -236,6 +242,37 @@ img {
 :focus-visible {
   outline: 1.5px solid var(--ink);
   outline-offset: 2px;
+}
+
+/* Present to assistive technology, invisible on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until a keyboard user tabs onto it. */
+.bl-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border-radius: 99px;
+}
+.bl-skip:focus {
+  top: 12px;
 }
 
 /* ============================================================

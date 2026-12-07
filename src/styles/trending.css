@@ -59,7 +59,7 @@
   width: 7px;
   height: 7px;
   border-radius: 99px;
-  background: var(--ink-4);
+  background: var(--ink-4-soft);
 }
 .bl-live__state[data-status='live'] .bl-live__dot {
   background: var(--pos);
@@ -121,7 +121,7 @@
   transition: none;
 }
 .bl-live__pending {
-  color: var(--ink-5);
+  color: var(--ink-4);
   letter-spacing: 0.1em;
 }
 .bl-live__empty {
@@ -263,7 +263,7 @@
 .bl-risk-panel[data-state='out_of_scope'] .bl-risk-panel__scope,
 .bl-risk-panel[data-state='not_scored'] .bl-risk-panel__scope {
   padding: 12px 14px;
-  border: 1.5px dashed var(--ink-4);
+  border: 1.5px dashed var(--ink-4-soft);
   border-radius: 10px;
 }
 .bl-risk-panel__card {
