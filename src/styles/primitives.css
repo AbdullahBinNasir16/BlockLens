@@ -456,6 +456,7 @@
 }
 .bl-drawer__title {
   font-family: var(--serif);
+  font-weight: 400;
   font-size: 30px;
   letter-spacing: -0.028em;
   line-height: 1.05;
@@ -588,7 +589,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
-  border-bottom: 1px dotted var(--ink-4);
+  border-bottom: 1px dotted var(--ink-4-soft);
   padding-bottom: 1px;
   transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
 }

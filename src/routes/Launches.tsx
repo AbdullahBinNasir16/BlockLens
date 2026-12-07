@@ -1,8 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/app/Icons';
+import { Drawer } from '../components/primitives/Bits';
+import { Explain } from '../components/live/Explain';
 import { bandColor, shortAddr, int } from '../lib/format';
+import { ProvChip, TableWrap } from '../components/primitives/Bits';
+import { SAMPLE_FEED, SNAPSHOT_AT } from '../data/snapshots';
 import { fetchFeed, fetchSymbols, riskBand, type Feed, type ForwardRecord, type Launch } from '../lib/live/launches';
+import { openScoredStream } from '../lib/live/product';
 
 /* ============================================================
    Fresh Launches — every new Base pool, judged once at minute 5.
@@ -14,7 +19,13 @@ import { fetchFeed, fetchSymbols, riskBand, type Feed, type ForwardRecord, type 
    ============================================================ */
 
 const POLL_MS = 30_000;
+const TOAST_MS = 15_000;
+const AGENT_MAX_RISK = 0.2;
 type Show = 'scored' | 'all';
+type Notify = 'off' | 'on' | 'denied' | 'unsupported';
+
+/* The agent's own buy rule: the only launches worth interrupting someone for. */
+const agentWouldBuy = (l: Launch) => l.launch_type === 'launchpad' && l.risk != null && l.risk < AGENT_MAX_RISK;
 
 function ago(iso: string): string {
   const m = (Date.now() - Date.parse(iso)) / 60_000;
@@ -22,13 +33,60 @@ function ago(iso: string): string {
   return `${Math.floor(m / 60)}h ${Math.round(m % 60)}m`;
 }
 
+const SNAP_DAY = new Date(SNAPSHOT_AT).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
 export function Launches() {
   const nav = useNavigate();
   const [feed, setFeed] = useState<Feed | null>(null);
   const [err, setErr] = useState('');
+  const [sample, setSample] = useState(false);
+  const gotLive = useRef(false);
   const [show, setShow] = useState<Show>('scored');
   const [names, setNames] = useState<Record<string, { symbol: string; name: string }>>({});
   const [, tick] = useState(0);
+  const [push, setPush] = useState<boolean | null>(null);
+  const [toasts, setToasts] = useState<Launch[]>([]);
+  const [why, setWhy] = useState<Launch | null>(null);
+  const [notify, setNotify] = useState<Notify>(() =>
+    typeof Notification === 'undefined' ? 'unsupported' : Notification.permission === 'granted' ? 'on' : Notification.permission === 'denied' ? 'denied' : 'off'
+  );
+  const notifyRef = useRef(notify);
+  notifyRef.current = notify;
+  const reload = useRef<() => void>(() => undefined);
+
+  /* Push: a newly scored launch arrives over server-sent events. The feed
+     is re-read, a toast appears, and, if allowed, a browser notification
+     for launches the paper agent itself would buy. */
+  useEffect(() => {
+    const close = openScoredStream(
+      (l) => {
+        reload.current();
+        setToasts((t) => [l, ...t.filter((x) => x.token !== l.token)].slice(0, 4));
+        window.setTimeout(() => setToasts((t) => t.filter((x) => x.token !== l.token)), TOAST_MS);
+        if (notifyRef.current === 'on' && agentWouldBuy(l)) {
+          try {
+            new Notification('BlockLens · low-risk launchpad launch', {
+              body: `${shortAddr(l.token, 8, 6)} · score ${(l.risk ?? 0).toFixed(2)} · ${l.buyers_by_cutoff ?? 0} buyers by minute 5`,
+              tag: l.token,
+            });
+          } catch {
+            /* notifications are a convenience */
+          }
+        }
+      },
+      (ok) => setPush(ok)
+    );
+    return close;
+  }, []);
+
+  const askNotify = useCallback(() => {
+    if (typeof Notification === 'undefined') return;
+    if (notify === 'on') {
+      setNotify('off');
+      return;
+    }
+    Notification.requestPermission().then((p) => setNotify(p === 'granted' ? 'on' : p === 'denied' ? 'denied' : 'off'));
+  }, [notify]);
 
   useEffect(() => {
     let alive = true;
@@ -37,6 +95,8 @@ export function Launches() {
         const f = await fetchFeed();
         if (!alive) return;
         setFeed(f);
+        gotLive.current = true;
+        setSample(false);
         setErr('');
         const want = f.launches.filter((l) => l.status === 'scored').map((l) => l.token);
         const missing = want.filter((t) => !(t in names));
@@ -45,9 +105,15 @@ export function Launches() {
           if (alive) setNames((n) => ({ ...n, ...got }));
         }
       } catch (e) {
-        if (alive) setErr(e instanceof Error ? e.message : String(e));
+        if (!alive) return;
+        setErr(e instanceof Error ? e.message : String(e));
+        if (!gotLive.current) {
+          setFeed(SAMPLE_FEED);
+          setSample(true);
+        }
       }
     };
+    reload.current = load;
     load();
     const t = setInterval(load, POLL_MS);
     const c = setInterval(() => tick((n) => n + 1), 15_000);
@@ -90,6 +156,7 @@ export function Launches() {
           </p>
         </div>
         <div className="bl-page__headr bl-live">
+          {feed && <ProvChip live={!sample} why={`snapshot of ${SNAP_DAY}, not live`} />}
           <span className="bl-live__state" data-status={err ? 'error' : feed ? 'live' : 'loading'}>
             <span className="bl-live__dot" />
             {err ? 'API unreachable' : feed ? 'Live' : 'Connecting'}
@@ -97,8 +164,51 @@ export function Launches() {
           <span className="meta num">
             {feed?.last_run ? `Scanned ${ago(feed.last_run)} ago` : '—'}
           </span>
+          <span className="bl-live__state" data-status={push ? 'live' : push === false ? 'error' : 'loading'} title="Server-sent events from /api/stream">
+            <span className="bl-live__dot" />
+            {push ? 'Push on' : push === false ? 'Push off' : 'Push…'}
+          </span>
+          {notify !== 'unsupported' && (
+            <button
+              className="bl-fchip"
+              data-on={notify === 'on'}
+              aria-pressed={notify === 'on'}
+              disabled={notify === 'denied'}
+              onClick={askNotify}
+              title={
+                notify === 'denied'
+                  ? 'Notifications are blocked for this site in the browser'
+                  : 'Browser notification when a launchpad launch scores under the agent ceiling'
+              }
+            >
+              {notify === 'on' ? 'Notifying' : notify === 'denied' ? 'Notifications blocked' : 'Notify me'}
+            </button>
+          )}
         </div>
       </header>
+
+      {sample && (
+        <p className="bl-samplebar" role="alert">
+          <strong>Sample data.</strong> The BlockLens API could not be reached, so this is the feed as it stood when captured on{' '}
+          {SNAP_DAY}. Nothing on this page is live until the API answers; the page keeps retrying.
+        </p>
+      )}
+
+      {toasts.length > 0 && (
+        <div className="bl-toasts" role="status" aria-live="polite">
+          {toasts.map((l) => (
+            <button key={l.token} className="bl-toast" data-buy={agentWouldBuy(l)} onClick={() => setWhy(l)}>
+              <span className="bl-toast__k eyebrow">Just scored</span>
+              <span className="bl-toast__t num">{names[l.token]?.symbol || shortAddr(l.token, 8, 6)}</span>
+              <span className="bl-toast__d meta">
+                {l.launch_type === 'launchpad' ? 'launchpad' : 'self-deployed'} · risk{' '}
+                <b style={{ color: bandColor[riskBand(l.risk ?? 0)] }}>{(l.risk ?? 0).toFixed(2)}</b>
+                {agentWouldBuy(l) ? ' · agent would buy' : ''}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {feed && (
         <section className="bl-launch__model">
@@ -146,10 +256,10 @@ export function Launches() {
       <div className="bl-filters">
         <div className="bl-filters__grp">
           <span className="eyebrow">Show</span>
-          <button className="bl-fchip" data-on={show === 'scored'} onClick={() => setShow('scored')}>
+          <button className="bl-fchip" data-on={show === 'scored'} aria-pressed={show === 'scored'} onClick={() => setShow('scored')}>
             Scored · {counts.scored}
           </button>
-          <button className="bl-fchip" data-on={show === 'all'} onClick={() => setShow('all')}>
+          <button className="bl-fchip" data-on={show === 'all'} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
             All pools · {counts.total}
           </button>
         </div>
@@ -159,28 +269,31 @@ export function Launches() {
         </span>
       </div>
 
-      <div className="bl-tablewrap">
+      <TableWrap label="Fresh launches">
         <table className="bl-table bl-table--live">
           <thead>
             <tr>
               <th>Launched</th>
               <th>Token</th>
               <th>Launch type</th>
-              <th className="bl-th--r">Buyer-loss risk</th>
+              <th className="bl-th--r" title="The model's raw output: a ranking, not a probability. Forward, scores ran about four times too high.">Buyer-loss score</th>
               <th className="bl-th--r">Swaps by 5m</th>
               <th className="bl-th--r">Buyers by 5m</th>
               <th className="bl-th--r">Run-up by 5m</th>
               <th>Status</th>
-              <th />
+              <th>Why</th>
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((l) => (
-              <Row key={l.token} l={l} name={names[l.token]} onOpen={() => nav(`/app/token/${l.token}`)} />
+              <Row key={l.token} l={l} name={names[l.token]} onOpen={() => nav(`/app/token/${l.token}`)} onWhy={() => setWhy(l)} />
             ))}
             {!rows.length && (
               <tr>
-                <td colSpan={9} className="bl-live__empty meta">
+                <td colSpan={10} className="bl-live__empty meta">
                   {err
                     ? `The BlockLens API is not answering (${err}). Start it with: uvicorn blocklens.api.app:app --port 8000`
                     : !feed
@@ -191,7 +304,7 @@ export function Launches() {
             )}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <p className="bl-page__foot meta">
         A score is given once, at launch + 5 minutes, and only to pools that traded by then and still
@@ -200,12 +313,51 @@ export function Launches() {
         this token, and launch behaviour on Base has shifted more than once this year. Liquidity-pull
         risk is read from launch type, not from this score.
       </p>
+
+      <Drawer
+        open={!!why}
+        onClose={() => setWhy(null)}
+        eyebrow="Why this score"
+        title={why ? <span className="num">{names[why.token]?.symbol || shortAddr(why.token, 10, 6)}</span> : ''}
+        width={520}
+      >
+        {why && (
+          <div className="bl-whydrawer">
+            <div className="bl-unres__grid">
+              <span className="bl-stat">
+                <span className="bl-stat__l eyebrow">Buyer-loss risk</span>
+                <span className="bl-stat__v num" style={{ color: bandColor[riskBand(why.risk ?? 0)] }}>
+                  {why.risk == null ? '—' : why.risk.toFixed(2)}
+                </span>
+                <span className="bl-stat__s meta">scored {why.scored_at ? `${ago(why.scored_at)} ago` : ''}</span>
+              </span>
+              <span className="bl-stat">
+                <span className="bl-stat__l eyebrow">Launch type</span>
+                <span className="bl-stat__v num">{why.launch_type === 'launchpad' ? 'Launchpad' : 'Self-deployed'}</span>
+                <span className="bl-stat__s meta">{why.launch_type === 'launchpad' ? 'liquidity locked' : 'liquidity withdrawable'}</span>
+              </span>
+            </div>
+            {why.why ? <Explain why={why.why} /> : <p className="meta">No anatomy was recorded for this launch.</p>}
+            <div className="bl-whydrawer__acts">
+              <button className="bl-fchip" onClick={() => nav(`/app/token/${why.token}`)}>
+                Open token page
+              </button>
+              <a className="bl-fchip" href={`https://dexscreener.com/base/${why.pool}`} target="_blank" rel="noreferrer">
+                DexScreener
+              </a>
+            </div>
+          </div>
+        )}
+      </Drawer>
     </div>
   );
 }
 
-function Row({ l, name, onOpen }: { l: Launch; name?: { symbol: string; name: string }; onOpen: () => void }) {
+function Row({ l, name, onOpen, onWhy }: { l: Launch; name?: { symbol: string; name: string }; onOpen: () => void; onWhy: () => void }) {
   const band = l.risk == null ? null : riskBand(l.risk);
+  const label = name?.symbol || shortAddr(l.token, 6, 4);
+  /* the whole row is a mouse target; the keyboard reaches the same page
+     through the row's own "Open" link */
   return (
     <tr className="bl-tr" onClick={onOpen}>
       <td className="meta num">{ago(l.launch_ts)}</td>
@@ -245,7 +397,7 @@ function Row({ l, name, onOpen }: { l: Launch; name?: { symbol: string; name: st
               <span style={{ width: `${Math.round(l.risk * 100)}%`, background: bandColor[band!] }} />
             </span>
             <span className="num" style={{ color: bandColor[band!] }}>
-              {Math.round(l.risk * 100)}%
+              {l.risk.toFixed(2)}
             </span>
           </span>
         )}
@@ -260,6 +412,26 @@ function Row({ l, name, onOpen }: { l: Launch; name?: { symbol: string; name: st
             : `${l.run_up_by_cutoff.toFixed(l.run_up_by_cutoff < 10 ? 2 : 0)}×`}
       </td>
       <td className="meta">{l.status === 'scored' ? 'Scored at minute 5' : l.status.replace('not scored: ', '')}</td>
+      <td>
+        {l.why ? (
+          <button
+            className="bl-whybtn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onWhy();
+            }}
+            title="The score's anatomy"
+            aria-label={`Why ${label} scored ${l.risk == null ? '' : l.risk.toFixed(2)}`.trim()}
+          >
+            {l.why.drivers.slice(0, 3).map((d) => (
+              <span key={d.feature} className="bl-whybtn__dot" data-dir={d.direction} />
+            ))}
+            why
+          </button>
+        ) : (
+          <span className="meta">—</span>
+        )}
+      </td>
       <td className="bl-td--act">
         <span className="bl-rowacts">
           <a
@@ -268,10 +440,19 @@ function Row({ l, name, onOpen }: { l: Launch; name?: { symbol: string; name: st
             target="_blank"
             rel="noreferrer"
             title="Open on DexScreener"
+            aria-label={`${label} on DexScreener (opens in a new tab)`}
             onClick={(e) => e.stopPropagation()}
           >
             <Icon.Ext size={13} />
           </a>
+          <Link
+            className="bl-rowact"
+            to={`/app/token/${l.token}`}
+            aria-label={`Open ${label}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            Open <Icon.Arrow size={13} />
+          </Link>
         </span>
       </td>
     </tr>
@@ -336,6 +517,30 @@ function ForwardPanel({ f }: { f: ForwardRecord }) {
             ? 'The model is beating the base rate on launches it had never seen, as pre-registered.'
             : 'The model is not yet beating the base rate on unseen launches; that is reported as a failure, not hidden.'}
         </p>
+      )}
+      {(f.block_time_excluded ?? 0) > 0 && (
+        <p className="meta" style={{ marginTop: 8 }}>
+          {int(f.block_time_excluded!)} predictions are left out of every figure here. Base switched from 2-second
+          to 0.2-second blocks on 5 Nov 2026, and until the fix on 16 Nov the feed counted time in blocks: those
+          launches were scored at 30 seconds, not 5 minutes, and judged at 36 minutes, not 6 hours. They stay in
+          the log; they do not count.
+        </p>
+      )}
+      {ready && b.brier != null && b.brier_base_rate != null && (
+        <ul className="bl-launch__val meta" style={{ marginTop: 8 }}>
+          {b.brier > b.brier_base_rate && (
+            <li>
+              Read the score as a ranking, not a probability: it averages{' '}
+              {Math.round((b.mean_predicted ?? 0) * 100)}% against {Math.round((b.base_rate ?? 0) * 100)}% observed,
+              and its Brier score ({b.brier.toFixed(3)}) is worse than always predicting the base rate (
+              {b.brier_base_rate.toFixed(3)}).
+            </li>
+          )}
+          <li>
+            Buyer loss is the hour-6 price, which a liquidity pull leaves standing, so pulled pools count as no loss
+            here. Check the launch type first: self-deployed pools are the ones that get pulled.
+          </li>
+        </ul>
       )}
     </section>
   );

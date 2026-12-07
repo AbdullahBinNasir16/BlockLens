@@ -1,0 +1,180 @@
+\chapter{Testing and Early Validation}
+\label{ch:test}
+
+\section{Testing Strategy}
+Three layers, each with a rule that makes a passing test mean something. \textbf{Unit and API tests} run with the network transport blocked for the whole backend suite, so a test that leaks a real call fails instead of passing against a live API; store tests run on a real PostgreSQL because the idempotency proof depends on PostgreSQL-specific SQL. \textbf{End-to-end tests} drive the built bundle in a real browser against the real API on a PostgreSQL service. \textbf{Validation} of the model is pre-registered: baselines, metrics, floors and success criteria are written before the data is seen, and the forward test logs every prediction before its outcome exists.
+
+\section{Test Levels and Techniques}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.14\textwidth}L{0.36\textwidth}L{0.34\textwidth}}
+\toprule
+Level & Technique & Where\\
+\midrule
+Unit (backend) & recorded fixtures via \code{httpx.MockTransport}; property-style checks (additivity, idempotency, determinism) & \code{backend/tests/}, 219 functions (246 cases)\\
+Unit (frontend) & pure functions with fixed inputs; the README's acceptance query as a test & \code{src/**/*.test.ts}, 44 cases\\
+API & FastAPI \code{TestClient} with a rolled-back session injected by dependency override & \code{test_api.py}, \code{test_product_api.py}\\
+End to end & Playwright, Chromium, production build, real API & \code{e2e/smoke.spec.ts}, \code{e2e/fallback.spec.ts}, 13 cases\\
+Contract & the API contract regenerated and compared on both sides & \code{test_serving.py}, \code{npm run contract -- --check}\\
+Installation & \code{docker compose up --build} on a fresh runner, then the health check & CI job ``Clean machine''\\
+Static & TypeScript strict mode, \code{noUnusedLocals}; \code{DeprecationWarning} as error in pytest & CI\\
+Security & \code{npm audit}, \code{pip-audit}, Trivy on images & CI, CD\\
+Data integrity & SQL checks on the stored rows: 0 transfers after \code{as_of_ts}, 0 before creation, byte-identical re-ingest & Phase 1 acceptance\\
+Validation & held-out random cohort, out-of-time split, permutation nulls, family bootstrap, pre-registered checkers, forward record & \code{backend/reports/}\\
+\bottomrule
+\end{tabular}
+\caption{Test levels and techniques.}
+\end{table}
+
+\section{Test Cases}
+Selected cases; the full list is in Appendix~\ref{app:tests}.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.08\textwidth}L{0.46\textwidth}L{0.3\textwidth}L{0.08\textwidth}}
+\toprule
+ID & Case & Expected & Result\\
+\midrule
+T-01 & Write a batch with one row later than \code{as_of_ts} & \code{LookaheadError}, nothing written & pass\\
+T-02 & Re-ingest a complete token with checkpoints deleted & zero inserts, same MD5 over rows & pass\\
+T-03 & Enrichment runs after chain ingest & \code{decimals} kept (coalesce), name filled & pass\\
+T-04 & Louvain three times on the same graph & identical assignments & pass\\
+T-05 & Explain three feature rows & terms + base = model logit within 1e-3; rest = 0 & pass\\
+T-06 & Notifier with no configuration & \code{send} returns False, no network & pass\\
+T-07 & Notifier with a mock transport & POST to \code{api.telegram.org} with chat id and risk & pass\\
+T-08 & \code{POST /api/watchlist} twice, then \code{DELETE} & created then updated; label coalesced; 404 on second delete & pass\\
+T-09 & \code{GET /api/stream?ticks=1} & \code{event: hello} then \code{: ping} & pass\\
+T-10 & \code{GET /api/token/not-an-address} & 400 & pass\\
+T-11 & Acceptance screener query over the seeded corpus & exactly 8 wallets, each with $\geq 2$ matched projects & pass\\
+T-12 & Unknown check id in a screener query & zero matches (fails closed) & pass\\
+T-13 & Paper book stats on a four-trade fixture & mean, median, hit rate, pulled count as computed by hand & pass\\
+T-14 & Browser: paste an unknown address & lands on the live token page, not a profile & pass\\
+T-15 & Browser: watchlist round trip through the API & row visible, then removed & pass\\
+\midrule
+\multicolumn{4}{l}{\emph{Added in Iteration 3}}\\
+T-16 & A five-minute window that spans block 53,556,128 (the block-time switch) & counted as 300\,s, within 0.2\,s; after the switch five minutes is 1,500 blocks & pass\\
+T-17 & The clock read 1,800 blocks after the switch at the old 2\,s per block & flagged as drift beyond the 30\,s limit & pass\\
+T-18 & The walk-through case: a pool 45 minutes old, \$197.65M market cap, \$29.65M liquidity, 151 trades & doubted as ``under a day old'' and ``almost no trading''; figures unchanged & pass\\
+T-19 & Browser, API blocked: open Trending, the model screens, the screener and a real token page & dated Sample snapshots under a badge; the real token gets no sample score & pass\\
+T-20 & Browser: load the pages & no request to GeckoTerminal, DexScreener or GoPlus & pass\\
+T-21 & Browser: a token the live feed never saw & ``outside the model's scope'', no score & pass\\
+T-22 & Text layer: \code{file://}, \code{ftp://}, port 8080, a user and password in the URL, a host resolving to 10.0.0.7, a host that does not resolve; and 8 non-public addresses (127.0.0.1, 10.1.2.3, 192.168.0.1, 169.254.169.254, ::1, fc00::1, 100.64.0.1, 0.0.0.0) & each refused before any request, with the reason & pass\\
+T-23 & Text layer: seven raw claims, including a paraphrase, an unknown kind, an empty quote and a duplicate & 3 kept, 3 dropped; case, spacing and curly quotes tolerated & pass\\
+T-24 & Text layer rules: supply stated 1,009M and 1,011M against 1,000M on chain; sell tax stated 0 against 10 on chain & 1,009M matches (within 1\%), 1,011M contradicts; the tax contradicts & pass\\
+T-25 & Text layer with no API key & state \code{off} & pass\\
+T-26 & Bundle detector: a transaction reaching 3 wallets; 2 wallets; a buyer plus two collectors seen in 12 launches & bundled; not bundled; not bundled & pass\\
+\bottomrule
+\end{tabular}
+\caption{Selected test cases.}
+\end{table}
+
+\section{Test Results}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrl}
+\toprule
+Suite & Cases & Result & Where\\
+\midrule
+Backend pytest (PostgreSQL service) & 246 & 246 passed & CI, PR \#20 (4 December 2026)\\
+Frontend vitest & 44 & 44 passed, coverage floor met & CI, PR \#20\\
+Playwright end to end & 13 & 13 passed & CI, PR \#20 and \#21\\
+Clean-machine install & 1 & passed & CI, PR \#20 and \#21\\
+Dependency audit & -- & passes after PR \#21 & CI, PR \#21\\
+TypeScript strict typecheck & -- & 0 errors & CI\\
+\bottomrule
+\end{tabular}
+\caption{Test results at the time of writing (5 December 2026). At the mid evaluation the suites were 161, 33 and 7 cases.}
+\end{table}
+
+\section{Acceptance Testing / Validation}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.3\textwidth}L{0.2\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
+\toprule
+Measurement & BlockLens & Baseline & Set\\
+\midrule
+Liquidity-pull: self-deployed pulled & 109 of 113 & -- & EVAL random cohort\\
+Liquidity-pull: launchpad pulled & 0 of 74 & -- & EVAL random cohort\\
+Buyer-loss PR-AUC, in period & 0.833 & 0.370 (checker) & CAL, 179 tokens, base rate 0.36\\
+Buyer-loss PR-AUC, out of time & 0.796 & 0.331 & Mar--Apr, trained before Mar (the model card's 0.758 came from an uncommitted run)\\
+Regime check May--Jul & 5 flagged of 78, all 3 losses caught & -- & few examples\\
+Forward resolved predictions & 8,259 (191 losses) & floor 200 / 20 losses & 19 Oct--3 Nov\\
+Buyer-loss PR-AUC, forward & 0.108 & 0.023 base rate; 0.025 checker & CI of difference $+0.055$ to $+0.124$\\
+Buyer-loss PR-AUC, forward, not pulled by hour 6 & 0.152 & 0.039 base rate; 0.033 launch type & post hoc\\
+Buyer-loss Brier, forward & 0.038 & 0.023 base rate & calibration fails\\
+Self-deployed pulled within 7 days (forward) & 89.2\% (2,480) & 0.63\% launchpad (2,370) & pre-registered\\
+Paper agent mean return & $+49.3\%$ (315 trades) & $-33.4\%$ control (832) & CI $+55\%$ to $+110\%$\\
+Self-deployed pulled within a day (forward) & 86\% & 0.4\% launchpad & forward\\
+\bottomrule
+\end{tabular}
+\caption{Validation results: the offline sets and the first forward test. Sources: \codex{model\_card\_v2.md}, \codex{model\_card\_phase6.md}, \codex{paper\_agent.md}.}
+\end{table}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.3\textwidth}L{0.2\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
+\toprule
+Measurement & BlockLens & Baseline & Set\\
+\midrule
+\multicolumn{4}{l}{\emph{Forward record on 21 November 2026, valid predictions only (\codex{results/manifest.json})}}\\
+Resolved predictions & 10,246 (476 losses) & base rate 0.047 & 14,516 excluded by the block-time rule\\
+Buyer-loss PR-AUC, forward & 0.319 & 0.047 base rate & CI of difference $+0.237$ to $+0.317$\\
+Buyer-loss Brier, forward & 0.043 & 0.044 base rate & still not calibrated\\
+Self-deployed pulled within a day & 86.5\% (4,819) & 0.51\% launchpad (5,284) & forward\\
+Paper agent vs buy everything & 4,668 trades, mean $+47.8\%$ & $-19.0\%$ control & CI of difference $+59\%$ to $+74\%$\\
+Paper agent vs every launchpad launch & mean $+47.8\%$ & $+40.1\%$ & CI $-1\%$ to $+16\%$: not distinguishable\\
+\midrule
+\multicolumn{4}{l}{\emph{Phase 11 shadow scores, evaluated once on 5 December 2026}}\\
+Evaluation set & 4,378 resolved (1,275 losses) & base rate 0.291 & launches 16--23 Nov; fitting set 0.024\\
+Score A (calibrated) Brier & 0.260 & 0.278 constant & CI of difference $-0.019$ to $-0.017$: passes\\
+Score A mean prediction & 0.031 & 0.291 observed & raw v1 score: Brier 0.158, mean 0.144\\
+Score B (pull-aware) PR-AUC & 0.907 & 0.758 launch type & CI of difference $+0.140$ to $+0.160$: passes\\
+Score B Brier & 0.254 & 0.262 constant & passes\\
+\bottomrule
+\end{tabular}
+\caption{Validation results: the forward record on 21 November and the Phase 11 shadow scores, evaluated once on 5 December. Sources: \codex{results/manifest.json}, \codex{backend/reports/shadow\_scores.json}.}
+\end{table}
+The paper agent's pre-registered success criterion is met, and so are both forward criteria (\codex{forward\_validation.md}). Two limits are reported with them. The forward probabilities are about four times too high, so the score is shown as a ranking. The buyer-loss label is the hour-6 price, which a liquidity pull leaves standing: of 3,557 pools pulled by hour 6, 6 are labelled losses. On the pools not pulled, the model beats launch type and both checkers; with pulls counted as losses, launch type alone ranks better (0.837 against 0.671), which is why the paper agent applies launch type first. Both fixed rule checkers sit at the base rate forward.
+
+\textbf{A failure found in the live system.} On 5 November 2026 at 18:00 UTC (block 53,556,128) Base moved from 2-second to 0.2-second blocks. The live system counted every duration in blocks, so until the fix on 16 November it scored launches at 30 seconds instead of 5 minutes, measured outcomes at 36 minutes instead of 6 hours, and stamped launch times up to 139 hours wrong. The exclusion rule was committed before the fix: the 14,503 affected predictions stay in the log and are left out of every figure, and the 3 November result above is unaffected. Durations are now times, converted through one clock that knows both regimes; the scorer stops with an error if that clock and the chain disagree by more than 30 seconds. The corrected record (9,628 resolved, 350 losses) still meets both criteria; its higher PR-AUC (0.283) comes largely from a scam wave on one launchpad template from 3 November, which the model partly recognises by the template's seeding swap rather than by behaviour (\codex{DECISIONS.md}, 2026-11-16).
+
+\section{Edge and Failure Cases}
+\begin{itemize}
+  \item A token minting $10^{30}$ units overflowed \code{NUMERIC(38,18)} and a dust price rounded to zero in \code{NUMERIC(38,12)}: both columns are now unconstrained.
+  \item The first failed run left no record because the bookkeeping wrote to an aborted session; the runner now rolls back before recording a failure.
+  \item A stopped database made the suite hang rather than skip; the engine fixture now has a 3-second connect timeout.
+  \item A V4 pool keyed by id never matched a transfer counterparty, silently emptying a join and nearly producing a false ``no co-movement'' finding.
+  \item A 107,000-row upsert did not finish; writes are batched at 5,000.
+  \item RPC 403/429: PublicNode rate-banned a probe after four minutes; the budget module keeps the project under measured limits.
+  \item Outage: late-due launches are logged as missed; a catch-up backlog was found to delay live launches and was removed.
+\end{itemize}
+
+\section{Defects and Corrective Actions}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{L{0.4\textwidth}L{0.51\textwidth}}
+\toprule
+Defect & Correction\\
+\midrule
+Phase 4 model learned the label (64/85 leaking features; total censoring) & model withdrawn; 5-minute window; redesigned sampling; family splits\\
+\code{SET col = excluded.col} erased correct decimals on enrichment & nullable columns coalesce; caught by a test\\
+Age decided by DexScreener timestamp let a 369-day-old token through & age by block number\\
+Failed \code{balanceOf} swallowed, giving a confident verdict on 12/112 samples & failures recorded; $<80\%$ usable $\to$ UNCLEAR\\
+Prior-shift correction made the logistic model worse on EVAL & reported, not dropped; boosting with Platt scaling shipped\\
+Scoring a 38-hour backlog delayed live launches & launches past their 6-hour mark are logged as missed, never scored\\
+Stacked pull requests ran no CI (trigger limited to \code{main}/\code{develop}) & CI runs on every pull request and on feature branches\\
+Playwright strict-mode locator collisions (two ``Open Workspace'' links; name in table and sidebar) & locators scoped to the navigation and the table\\
+\code{pip-audit} in CI flagged twelve known vulnerabilities in Starlette 0.48, pinned by FastAPI 0.118 & FastAPI upgraded to 0.159 (Starlette 1.9); suite unchanged; re-audit clean. The gate found a real issue on its first run\\
+Six launchpad V4 pools were scored from an all-zero feature row: their trades settle without ERC-20 transfers, which the transfer-based backfill cannot decode & guard in the scorer: trades seen but none decodable $\to$ not scored, with the reason shown; recorded in \code{DECISIONS.md}; a backfill change is left to the research pipeline\\
+Health page folded every status into ``scored'' because the word is a substring of every ``not scored'' status & exact match for ``scored''; a test now asserts every scorer status maps to a named reason\\
+Base moved to 0.2-second blocks on 5 November; every live duration was a block count (Iteration 3) & exclusion rule committed first; a two-regime clock with a drift alarm; 14,655 launch times recomputed; 14,516 predictions excluded, not rewritten\\
+Resolving outcomes inside the scoring loop delayed minute-5 scores by a median of 149 minutes (Iteration 3) & resolution on its own thread with shared RPC pacing\\
+A new pool for an old token could be scored as a launch (Iteration 3) & the old-token guard (FR-3.6)\\
+The out-of-time PR-AUC 0.758 in the model card came from an uncommitted run (Iteration 3) & every number regenerated by \code{scripts/make_figures.py}; the reproducible value 0.796 is reported\\
+The bundle detector's first run counted launchpad fee collectors as wallets: 111 of 983 ``bundled'' (Iteration 3) & collectors excluded before any label existed; 34 of 983; both versions reported\\
+React Router 6 advisories failed the dependency audit on every branch (Iteration 3) & upgrade to 7.18.7 (PR \#21)\\
+\bottomrule
+\end{tabular}
+\caption{Defects found and corrected.}
+\end{table}
+
+\section{Current Validation Status}
+All automated suites pass in CI. The model's held-out and out-of-time validation is complete and shipped with every score. Both pre-registered forward criteria passed on 3 November 2026 and still hold on the valid record of 21 November; the probabilities are still not calibrated, so the product shows the observed rate of each score's band instead. The paper agent beats buying everything, but not buying every launchpad launch: its edge is the launch-type filter, and the page says so. The Phase 11 shadow scores were evaluated once on 5 December, on 4,378 launches from 16 to 23 November taken from the forward-test machine's log: both pass their pre-registered criteria, but against a moving target. The share of losing launches rose from 2.4\% in the fitting set to 29\% (for launchpad launches, from about 4\% to 45\%, a rise that began before the block-time switch), so score A still predicts 3\% on average and the raw v1 score's Brier (0.158) beats it. A refit on recent launches, reported as a new record, is FYP-2 work. Still open: the bundle detector waits on its blind labels; and the text layer has been tested with recorded pages and a stand-in API but not yet run on real tokens with a key.

@@ -19,6 +19,24 @@ def _str(name: str, default: str) -> str:
     return os.environ.get(name, default).strip()
 
 
+
+@dataclass(frozen=True)
+class Seeds:
+    """Every random seed in the project, named, in one place (Phase 8,
+    REPRODUCE.md). Values are the ones each result was produced with; changing
+    one changes that result, so they are constants, not environment settings."""
+    graph: int = 20261013              # Louvain communities, cluster validation, Phase 4 model
+    sampling: int = 20261018           # Phase 5 window draws, models, bootstraps, permutation importance
+    forward_bootstrap: int = 20261019  # Phase 8 forward record interval
+    paper_agent: int = 20261021        # Phase 9 agent-minus-launchpad interval (post hoc)
+    forward_report: int = 20261103     # Phase 8 post-hoc report
+    shadow: int = 20261104             # Phase 11 shadow-score evaluation
+    paper_report: int = 20261021       # Phase 9 report
+    bundles: int = 20261121            # bundle-detection labelling sample (pre-registered)
+
+
+SEEDS = Seeds()
+
 @dataclass(frozen=True)
 class RateLimit:
     """A token bucket's shape: `rate` refills per second, up to `burst`."""
@@ -65,6 +83,11 @@ class Config:
         # sustained ~1.4 req/s across 580 calls with zero errors.
         "rpc": RateLimit(rate=float(os.environ.get("RPC_PER_SEC", "4")), burst=4),
         "alchemy": RateLimit(rate=float(os.environ.get("ALCHEMY_PER_SEC", "15")), burst=15),
+        # Phase 7, served to the front end. GeckoTerminal's free limit is far
+        # tighter than its documented 30/min (429s after a handful of calls),
+        # and GoPlus answers one token per call on its free tier.
+        "geckoterminal": RateLimit(rate=_int("GECKOTERMINAL_PER_MIN", 10) / 60.0, burst=2),
+        "goplus": RateLimit(rate=_int("GOPLUS_PER_MIN", 30) / 60.0, burst=2),
     })
 
     # Alchemy's monthly allowance. Only consumed when the Alchemy source is on.
@@ -76,12 +99,50 @@ class Config:
     # A run that would exceed this stops cleanly and says so in ingest_run.
     default_max_calls_per_run: int = _int("MAX_CALLS_PER_RUN", 20_000)
 
+    # ---- serving layer (Phase 7) ----
+    # The API proxies the three public market sources so the browser never
+    # calls a third party. Responses are cached per route for these TTLs,
+    # shared by every viewer.
+    geckoterminal_url: str = _str("GECKOTERMINAL_URL", "https://api.geckoterminal.com/api/v2")
+    goplus_url: str = _str("GOPLUS_URL", "https://api.gopluslabs.io")
+    trending_ttl_s: int = _int("TRENDING_TTL_S", 60)
+    prices_ttl_s: int = _int("PRICES_TTL_S", 10)
+    holders_ttl_s: int = _int("HOLDERS_TTL_S", 900)
+    market_ttl_s: int = _int("MARKET_TTL_S", 30)
+    # the screener corpus is rebuilt from the store when older than this
+    screener_max_age_s: int = _int("SCREENER_MAX_AGE_S", 86_400)
+    upstream_timeout_s: float = float(os.environ.get("UPSTREAM_TIMEOUT_S", "8"))
+    # A day's ceiling on upstream calls from the serving layer, all sources.
+    upstream_max_calls_per_day: int = _int("UPSTREAM_MAX_CALLS_PER_DAY", 50_000)
+
     # ---- X / twitter ----
     # The only source in the project that can cost real money: ~half a US cent
     # per post read. Hard integer ceiling for the entire project.
     x_post_budget: int = _int("X_POST_BUDGET", 0)
     x_cache_dir: str = _str("X_CACHE_DIR", "data/x_cache")
     x_enabled: bool = os.environ.get("X_ENABLED", "0") == "1"
+
+    # ---- alerts (Phase 10) ----
+    # Off unless both are set. Telegram's Bot API is free; the only secret is
+    # the bot's own token, which never enters the repository.
+    telegram_bot_token: str = _str("TELEGRAM_BOT_TOKEN", "")
+    telegram_chat_id: str = _str("TELEGRAM_CHAT_ID", "")
+    # The paper agent's buy ceiling (DECISIONS.md, Phase 9).
+    alert_max_risk: float = float(os.environ.get("ALERT_MAX_RISK", "0.2"))
+
+    # ---- AI text layer (DECISIONS.md, 2026-12-04) ----
+    # The one part of BlockLens that needs a key: off unless it is set.
+    anthropic_api_key: str = _str("ANTHROPIC_API_KEY", "")
+    text_model: str = _str("TEXT_MODEL", "claude-opus-5-5")
+    text_max_calls_per_day: int = _int("TEXT_MAX_CALLS_PER_DAY", 200)
+    text_cache_ttl_s: int = _int("TEXT_CACHE_TTL_S", 6 * 3600)
+    text_page_bytes: int = _int("TEXT_PAGE_BYTES", 1_000_000)
+    text_max_chars: int = _int("TEXT_MAX_CHARS", 40_000)
+    text_fetch_timeout_s: float = float(os.environ.get("TEXT_FETCH_TIMEOUT_S", "10"))
+
+    @property
+    def text_enabled(self) -> bool:
+        return bool(self.anthropic_api_key)
 
     @property
     def alchemy_enabled(self) -> bool:
@@ -93,7 +154,15 @@ class Config:
 
     @property
     def blocks_per_window(self) -> int:
+        """The feature window in blocks at the 2 s rate. Correct only for
+        launches before Base's switch to 0.2 s blocks (block 53,556,128);
+        use `window_end` for any launch."""
         return int(self.feature_window_hours * 3600 / self.block_seconds)
+
+    def window_end(self, start_block: int) -> int:
+        """The feature window's last block, in either block-time regime."""
+        from . import chain_time
+        return chain_time.block_after(start_block, self.feature_window_hours * 3600)
 
 
 def git_sha() -> str:

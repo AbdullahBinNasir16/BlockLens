@@ -1395,3 +1395,621 @@ Full report: `backend/reports/paper_agent.md`. Numbers come from
 * The buyer-loss forward record is still below its floor (831 resolved, 14
   losses against the 20 required). The 7-day launch-type check is still due
   around 2026-10-26.
+
+# Phase 10 — the product around the signal (2026-10-22)
+
+Scope for the FYP-1 mid evaluation is fixed in `docs/FYP1_SCOPE.md`. This
+phase adds what a user needs around the two signals, and nothing that the
+research cannot stand behind.
+
+## Every score carries its anatomy
+
+**Decision:** each live score is decomposed into a base rate plus one
+additive term per feature, by path-dependent tree SHAP on the frozen
+`buyer_loss_v1` artefact (`live/explain.py`), and the top movers are shown
+beside the score with their values in the feature's own unit.
+
+**Why SHAP and not a surrogate or a feature-importance table:** the
+decomposition is exact for a tree ensemble, in log-odds, and sums to the
+model's own logit; `test_explain.py` asserts that to 1e-3. A global
+importance table says what matters on average; the user is looking at one
+launch. The frozen model is not touched, so the forward test (Phase 8) is
+unaffected; the explanation is stored beside the prediction
+(`live_prediction.explanation`) so the forward record can later be read by
+driver.
+
+**What it is not:** a causal account of the launch. The labels say "raises
+the risk" and "lowers the risk", meaning the model's estimate, and the page
+says so.
+
+## Alerts follow the paper agent's rule, and only that
+
+A scored launchpad launch with risk under the agent's ceiling (0.2) is
+pushed over a server-sent-events stream to the open page, and, if a bot
+token and chat id are configured, to Telegram. Nothing else is pushed. The
+rule is the pre-registered policy from Phase 9 rather than a new threshold,
+because a new threshold would be an untested claim. Telegram because its Bot
+API is free and keyless beyond the bot's own token; the channel is off
+unless both environment variables are set, and a failed send is recorded
+and never stops the scorer.
+
+## Product state lives in the store, without accounts
+
+Two tables, `watchlist_item` and `investigation`, written through the gate
+like every other row, with no owner column. The product is single-user at
+this stage; adding accounts is a column and a filter, not a redesign.
+Addresses are lower-cased on write so a token can be on the list once.
+
+## The system reports on itself
+
+`/api/model/health` reads the forward log only: launches a day and why
+each was or was not scored, the self-deployed share per day (the regime
+drift that broke calibration in Phase 5), scoring delay, and gaps in the
+record longer than fifteen minutes, which are the outages. It is the
+product's monitoring, deliberately separate from the forward record, which
+is the only place accuracy is claimed.
+
+## The front end is narrowed to what the backend can defend
+
+Removed from the product, per the scope: the KOL directory and section
+(no keyless source; resolved 2026-10-19), the simulated portfolio (invented
+trades beside a real record), the social and narrative sections, and the
+chain selector's three unmeasured chains. The three hand-built profiles
+remain as labelled case studies. The Portfolio page is the paper agent's
+real book, trade by trade, from `/api/paper-agent/trades`.
+
+## Phase 10 note — a pool can trade without moving the token (2026-10-22)
+
+Six launchpad V4 pools in the first hour of a local run were scored with
+an all-zero feature row: the minute-5 screen had counted four `Swap`
+events in each pool, but the backfill, which decodes a swap from the
+token's own `Transfer` logs, found only the mint. These pools settle trades
+without ERC-20 transfers (hook or ERC-6909 claim accounting), which the
+training data never contained, so the model was reading "a launch nobody
+touched" for a launch that traded.
+
+**Rule, effective now:** when the screen saw trades and none are decodable
+from transfers, the launch is not scored and the reason is shown ("trades
+settled without token transfers"). The training conditions are the model's
+contract, and this case is outside them. Decoding such swaps from the
+`Swap` events' own amounts, independent of transfers, is a backfill change
+for the research pipeline (it affects the dataset, not just the feed), and
+is left to that pipeline's owner.
+
+## Phase 8 result — the forward test passed its floor (2026-11-03)
+
+Full report: `backend/reports/forward_validation.md`. Numbers come from
+`scripts/phase8_report.py`.
+
+**Pre-registered: both criteria pass.** Data: 8,259 timely, resolved
+launches (191 losses) from 2026-10-19 to 2026-11-03.
+
+| Criterion | Result |
+|---|---|
+| Buyer-loss PR-AUC above the base rate | 0.108 against 0.023; interval of the difference +0.055 to +0.124 |
+| 7-day pull rate, self-deployed vs launchpad | 89.2% against 0.63% |
+
+**Calibration fails.** Brier is 0.038, against 0.023 for the base rate,
+and the mean prediction is 8.7% against 2.3% observed. Precision at ≥ 0.5
+is 20%.
+
+**Post hoc, labelled as such:**
+
+* **The buyer-loss label does not see liquidity pulls.** It is the hour-6
+  price, and a pull leaves the last price standing. 3,557 pools were
+  pulled by hour 6 and only 6 are labelled losses. Phase 6 defined the
+  label on non-rugged tokens, so this is the training definition carried
+  over, not a resolver bug.
+* **On the not-pulled population** (4,703 tokens, 3.9% losses), the model
+  works: PR-AUC 0.152 and ROC 0.78. It beats launch type (0.033) and the
+  checkers (0.031).
+* **With pulls counted as losses**, launch type alone beats the model:
+  0.837 against 0.671. The right order is launch type first, then the
+  model on launchpad tokens. That is the paper agent's policy.
+* **Both fixed rule checkers sit at the base rate forward** (PR-AUC 0.024
+  and 0.025). The model beats them by +0.05 to +0.13.
+
+**Not changed:** the model stays frozen and the test keeps running. A
+recalibrated model, or one trained on a pull-aware label, would be a new,
+separately reported record.
+
+**UI:** the Fresh Launches forward panel now says the score is a ranking,
+not a probability, when its Brier is worse than the base rate's. It also
+says that pulled pools count as no loss.
+
+**Effect of the Phase 10 scoring guard on this record** (measured
+2026-11-03, before PR #6 merged): of the 8,275 timely, scored, resolved
+launches, 2 had no decodable swaps. Both were self-deployed and neither was
+a loss. PR-AUC is 0.1082 with or without them. The guard changes which
+launches are scored from 2026-11-03 onward and is logged with its reason.
+It does not alter the result above.
+
+# Phase 7 — serving layer and the honest demo (2026-11-03)
+
+## KOL scoring is descoped
+
+**Why:** the X API has no free tier for reading posts. It charges per post
+read (about $0.005 each, published price), and no keyless substitute
+exists.
+
+**The cost was never measured on a paid call.** No key was bought, and
+`xapi.py` is locked at 0 posts. The estimate multiplies the measured
+forward launch rate (about 700 scored a day) by an assumed 20 post reads
+per launch: about **$70 a day, or $2,100 a month**, before scoring any
+promoter's history. That was not justified against what the module adds.
+
+**What it removes from the proposal:**
+- the KOL directory;
+- the KOL and social sections of the intelligence profile;
+- any social model input.
+
+**What replaces it: nothing,** and nothing poses as a substitute. The
+product's two signals are on-chain only. Written up in `SCOPE.md` and in
+the report (Chapter 1, out of scope).
+
+## The KOL and Portfolio pages
+
+- **KOL:** removed from navigation, and its code removed, in PR #3
+  (2026-10-22). It is recoverable from git history. Recommended and kept:
+  removed. A "planned" page with no numbers still invites the question
+  "planned by when", and the answer is never.
+- **Portfolio:** not a planned page. It is the live paper agent (Phase 9),
+  a real forward record. The invented simulation beside it was removed in
+  PR #3.
+
+## The model window rule for serving
+
+`/api/token-risk/{address}` returns a score only for a launch the live
+feed scored at its own launch + 5 minutes: the question the model was
+trained to answer. Every other case gets an explicit state and a sentence
+saying why:
+
+| State | Meaning |
+|---|---|
+| `pending` | waiting for minute 5 |
+| `not_scored` | seen, not scored, with the scorer's reason |
+| `out_of_scope` | never seen launching |
+
+Each response carries the model version, the training launches
+(2026-01-20 to 2026-07-16) and the date the model was trained
+(2026-10-19).
+
+The feed watches pools, not tokens. A new pool for an old token
+(Nockchain, 2026-10-28) is "a pool opened", not "the token launched".
+None has been scored so far (20 such rows, 0 scored), but nothing yet
+prevents one: open item.
+
+## How the score is presented, and why not 0–100
+
+The model's raw output is **not** a calibrated probability: forward, it
+ran about four times too high (Phase 8 result). It is shown as:
+- **"About N in 100".** "Of 70 launches the model scored like this since 19
+  Oct, 34 lost half their value or more by hour 6": the forward
+  reliability bin's observed rate. It is a frequency measured on unseen
+  launches.
+- **The raw score as a two-decimal number,** labelled "a ranking, not a
+  probability". It is never a percentage.
+- **The top contributing features,** exact tree-SHAP terms, which sum to
+  the score with an "everything else" term.
+
+There is no 0–100 ring for the model. The case studies' rings stay, badged
+as illustrative and stating that they are not the model.
+
+## Live and sample
+
+Provenance is per section: `live` or `sample`, and a third,
+neutral "No data" chip when nothing is shown at all.
+- **Snapshot sections:** the case studies' sourced sections are a
+  9 Sep 2026 snapshot, so they are badged sample with that date. They are
+  not live.
+- **API down:** every model screen falls back to a dated snapshot
+  captured from the API. Those are Trending, Fresh Launches, Model Health
+  and the Paper Agent, each under an amber badge and a banner.
+- **The screener** falls back to its generated corpus.
+- **Watchlist and History** have no sample: a sample of the user's own
+  records would be fake personal data. They say the API is unreachable.
+- **A real token never gets a sample score.**
+
+## The screener on real wallets
+
+- **Positions** come from stored transfers and swaps over each labelled
+  launch's first 24 hours: 771 launches and 70,480 wallets. The trader is
+  recovered from token transfers, because `swap.wallet_address` is never
+  filled.
+- **Money is converted per trade at that day's ETH close,** from
+  GeckoTerminal daily candles for the deepest WETH/USDC pool, never at an
+  assumed rate.
+- **Open positions** are measured only to the end of the observed window
+  (`observedUntil`).
+- **Payload:** the corpus is about 50 MB, so the API serves the index, then
+  per search only the wallets that traded the searched contracts. The
+  evaluator is unchanged.
+- **Contract drift:** the query logic reached for the sample registry and
+  the sample clock, so a corpus is now handed to it explicitly.
+
+## The revised work split
+
+The brief assumes Shahmir's FYP-1 lane was X ingestion, call matching and
+the KOL prototype, and that he now has no module. The repository says
+otherwise. His merged work (PRs #1–#6) is:
+- CI/CD, containers and the production compose;
+- the Phase 10 backend (score explanations, alerts, the paper book,
+  health, product state);
+- the product rework;
+- CI hardening and end-to-end tests;
+- the FYP-1 report;
+- the hosting blueprints.
+
+So the parallel-work argument holds, along a different line:
+- **Research and model** (the store, labels, the model, the forward record,
+  Phase 11's shadow scores, M9's data, M10's v2).
+- **Platform and product** (the serving layer's upkeep, deployment and
+  hosting, M11, the product surfaces M7 and M8).
+
+Recommended: Shahmir takes platform and product, including this serving
+layer from here and M11 hosting, which would also end the outage gaps in
+the forward test. "The portfolio agent" is not a new module: it exists.
+The team should agree this split and record it in the report.
+
+# Phase 11 — shadow scores, pre-registered (2026-11-03, before any fit)
+
+The forward result found two fixable problems with `buyer-loss-v1`:
+
+- its probabilities are about four times too high;
+- its label does not count liquidity pulls.
+
+The v1 record stays frozen, as Phase 8 requires. These are two new scores,
+reported separately. Each is a function of two values the live log already
+records at minute 5: v1's `risk` and the `launch_type`. Because of that,
+no live code changes, and each score can be recomputed exactly for any
+logged launch.
+
+* **Score A — calibrated buyer loss.**
+  - Platt scaling: a logistic regression of `buyer_loss` on `logit(risk)`.
+  - Same label as v1.
+* **Score B — buyer outcome, pull-aware.** A logistic regression of `y_B`
+  on three inputs:
+  - `self_deployed`;
+  - `logit(risk)`;
+  - their product.
+
+  The label is `y_B = buyer_loss OR pulled by hour 6`. "Pulled" means the
+  hour-6 reserve is at or below 10% of the larger of the minute-5 and
+  hour-6 reserves, as in Phase 8.
+* **Fitting set:** every timely, resolved, scored launch with
+  `launch_ts < 2026-11-03 12:00 PKT`. Fitted once; the parameters are
+  written to `backend/data/models/shadow_v1.json` and never refitted.
+  `risk` is clipped to [1e-4, 1 − 1e-4] before the logit.
+* **Evaluation set:** timely, resolved, scored launches with
+  `launch_ts ≥ 2026-11-04 00:00 PKT`. These are launches that had not
+  happened when this was written. The 12 hours in between are used for
+  neither.
+* **Floor:** no result before 2,000 resolved launches in the evaluation set
+  with at least 50 buyer losses.
+* **Success criteria, fixed now** (95% bootstrap intervals, 1,000
+  resamples, seed 20261104):
+  - **A:** its Brier score is below that of a constant prediction equal to
+    the fitting set's base rate, with the interval of the difference below
+    zero. Its ten-bin reliability is reported.
+  - **B:** its PR-AUC exceeds that of launch type alone for `y_B`, with the
+    interval of the difference above zero. Its Brier score is below that of
+    the fitting set's constant `y_B` rate.
+  - Failing either criterion is reported as a failure.
+* **Not changed:** the v1 headline record, the paper agent and the live
+  feed's displayed risk.
+
+# Base moved to 0.2-second blocks: the live record since then is invalid (2026-11-16)
+
+**Found 2026-11-16.** At block **53,556,128** (2026-11-05 18:00:01 UTC),
+Base went from 2-second to 0.2-second blocks. Every duration in the live
+system was counted in blocks at 2 seconds each, so from then on the live
+system was asking a different question than the one it was built for:
+
+| Intended | What actually happened after the switch |
+|---|---|
+| scored at launch + 5 minutes (150 blocks) | scored at **30 seconds**, out of the model's distribution |
+| outcome at hour 6 (10,800 blocks) | measured at **36 minutes** |
+| reserves at 1, 7, 30, 90 days | read 10× too early |
+| launch time from the block number | stamped up to 10× too far in the past, which broke the timely-only check |
+
+**Rule, written before the fix is deployed and before any post-fix data is
+looked at:**
+
+- **Excluded from every forward metric:** a prediction whose launch block
+  is after `53,556,128 − 10,800`, i.e. whose 6-hour window touches the new
+  regime, and which was recorded before the fix is deployed. That covers
+  the buyer-loss record, the launch-type record, the paper agent and
+  Phase 11. These rows stay in the log, append-only, and are counted
+  separately. Predictions recorded after the fix are judged by the
+  corrected, time-based clock.
+- **Kept:** predictions resolved entirely before the switch, including the
+  3 November Phase 8 result. That result is unaffected.
+- **Repairs, recorded as such:**
+  - `launch_ts` is recomputed from the block number with the two-regime
+    clock.
+  - Reserve readings taken at a block after the switch for a horizon
+    counted in old blocks (1d/7d/30d/90d) are cleared, and re-read at the
+    right time.
+- **Phase 11 (deviation from its pre-registration):** its evaluation set
+  began 2026-11-04 00:00 PKT. Only about 1.5 days of that ran before the
+  switch, too few to meet its floor, so the evaluation set now starts when
+  the fix is deployed. The fitted parameters (fitted on launches before 3
+  November) and the criteria are unchanged. The invalid result computed on
+  2026-11-16 (both scores "passed") is not reported as a finding.
+- **The fix:** durations become times, converted to blocks through one
+  clock that knows both regimes. That clock checks itself against the
+  chain head every tick, and stops scoring with an error on `/api/health`
+  if they drift apart. A future block-time change then halts the feed,
+  where this one silently changed its question.
+
+**Fix deployed** 2026-11-16 05:49:54 UTC, before the exclusion cut-off
+`FIX_DEPLOYED_AT` = 06:30 UTC (conservative: the first 40 minutes of fixed
+predictions near the switch are excluded too).
+
+- **Clock:** `blocklens/chain_time.py`, two regimes. It matches real block
+  timestamps to within 0.4 s, from block 40M to the head.
+- **Drift alarm:** `Clock.drift` is checked every tick, and over 30 s
+  scoring stops with an error.
+- **Repair** (`scripts/repair_block_time.py`):
+  - 14,655 of 44,044 `launch_ts` values were wrong, by up to 138.9 h; all
+    were recomputed.
+  - 28,350 horizon reserve readings taken at the wrong block were cleared
+    (1d 1,833; 7d 5,092; 30d 11,195; 90d 10,230). They are re-read at the
+    right time.
+- **Research code:** unchanged results. Every research launch is before the
+  switch, where the time-based windows equal the old block counts (tested).
+
+**The corrected forward record** (valid predictions only; 14,503 excluded):
+
+| Measure | Value |
+|---|---|
+| Resolved / losses | 9,628 / 350 (3.6%) |
+| PR-AUC | 0.283, interval of the difference +0.203 to +0.295 |
+| Brier | 0.039 against 0.035 for the base rate (still miscalibrated) |
+| Pulled within 7 days | self-deployed 85.4% (3,249), launchpad 0.83% (3,236) |
+
+The 3 November result stands. Both criteria still pass.
+
+**Post hoc: a scam wave from 3 November.** Daily loss rates were 1–4%
+through 2 November, then 9.9%, 11.8% and 13.4% on 3–5 November, almost
+all on one launchpad template:
+- Uniswap V4, WETH-quoted, seeded with exactly 1.5 B tokens.
+- About two hours of steady small trades.
+- Then one sale of 500 M tokens for ~62 WETH, draining the pool.
+
+The losses are real; the token reserves confirm the sale. The model scored
+these launches high (0.59–0.85). But part of the signal is the minute-5
+"price run-up" (`t_log_price_drift`), which for this template measures the
+seeding swap (2 B tokens for 0.5 WETH, an identical ×34,600 every time),
+not trading. The rise of PR-AUC from 0.108 to 0.283 is therefore partly
+the model recognising a template. It is reported as such, not as better
+skill.
+
+**Guard: a new pool for an old token is not scored** (2026-11-16).
+- **Why:** the feed watches pools, not tokens. A pool opened for a token
+  that already existed (Nockchain, 2026-10-28) is not a launch, and the
+  model never saw one in training.
+- **Rule:** if the token's contract had code a day before the pool opened
+  (one `eth_getCode` call), the launch is logged as "not scored: a new pool
+  for a token that existed a day earlier".
+- **Effect on the record:** 23 such pools had been seen and none scored.
+  The record is unchanged.
+- **Research pipeline:** it now converts times to blocks through the same
+  clock (`config.window_end`, `label/build.py`). Its results are unchanged
+  for the research window, which is all 2 s blocks.
+
+## Resolution moved to its own thread (2026-11-21)
+
+**Found:** since the block-time fix, a 6-hour outcome spans 108,000 blocks.
+The only keyless log endpoint (Tenderly) caps a query at 1,000 blocks, so
+one outcome costs about 216 log requests, roughly 70 seconds. Resolution
+ran inside the scoring loop, which caused two problems:
+
+- **Scores came late:** minute-5 scores were made a median of 149 minutes
+  after launch (p90 358), and 256 came after 6 hours. Those 256 are
+  excluded by the timely-only rule. No information leaked into any score,
+  because features stop at the minute-5 block.
+- **Resolution fell behind:** 526 outcomes were resolved in five days,
+  against about 600 new scored launches a day; 2,186 were overdue on 21
+  November.
+
+**Fix:**
+- Outcomes, the forward record and the paper agent run on a separate loop.
+- RPC pacing is shared across threads, so Tenderly sees no more load than
+  before.
+- The label's method is unchanged: the same `extraction.measure` over the
+  full window.
+
+Expected throughput is about 1,200 outcomes a day, so the backlog should
+clear in about four days.
+
+**Effect on Phase 11:** its floor (2,000 resolved, 50 losses) waits on that
+backlog. Its result is reported once the floor is met on predictions
+recorded after the fix, as pre-registered.
+
+# Bundle detection, pre-registered (2026-11-21, before any measurement)
+
+**Why:** the graph lane's premise, that grouping wallets improves
+prediction, was contradicted (Figure 8). The defensible deliverable is
+**detection**: a measured finding about launches, validated against human
+labels. The strongest coordinated pattern in the store is bundling
+(Figure 10): one transaction that buys a token and spreads it to many
+wallets.
+
+**Definition, fixed now** (`blocklens/graph/bundles.py`):
+- **Bundle transaction:** a transaction, inside a launch's first 5
+  minutes, that contains a swap of that launch's pool and delivers the
+  token to **at least 3 distinct wallets**. Wallet = not a pool, not known
+  infrastructure, not the zero address.
+- **A launch is bundled** if it has at least one bundle transaction.
+- **Measured per launch:**
+  - the number of bundle transactions;
+  - the largest number of wallets one transaction reached;
+  - the share of minute-5 buyers that were reached by bundle transactions.
+
+**Population:** the labelled research launches alive at minute 5 (983;
+store window: each launch's first 24 hours).
+
+**Validation, fixed now:**
+- **Sample:** a stratified sample of 200 launches (100 the detector calls
+  bundled, 100 it does not; or all of a group if it has fewer), seed
+  `SEEDS.bundles`.
+- **Labels:** the team labels each by hand from a block explorer, without
+  seeing the detector's call: bundled / not bundled / cannot tell.
+- **Reported:** precision, recall (estimated from the stratified sample
+  with inverse-probability weights), and the share labelled "cannot tell".
+- **Floor:** no precision or recall is reported before 150 labelled
+  launches.
+
+**Reported descriptively, never as a model input in FYP 1:**
+- prevalence of bundled launches;
+- the outcome rates (RUG, buyer loss) for bundled vs not bundled.
+
+This is not a causal claim.
+
+**Deviation before any label (2026-11-21, same day).** The first run
+called 111 of 983 launches (11.3%) bundled. A mechanical check then showed:
+- 99 of the 111 reached exactly 3 recipients;
+- two addresses appeared in 65 and 54 of them (launchpad fee and reward
+  collectors missing from the infrastructure list).
+
+Most detections were a buyer plus fee wallets, not bundles.
+
+**Rule added:** an address reached by multi-recipient swap transactions of
+10 or more different launches is a collector, not a wallet. It is applied
+store-wide; 21 addresses are excluded.
+
+**Result:** 34 of 983 launches (3.5%) are bundled. 26 of those still reach
+exactly 3 wallets, which is for the blind labels to judge; the rule is not
+tuned further by eye.
+
+**Descriptive, both definitions** (no causal claim):
+
+| Definition | RUG rate, bundled vs not | Buyer-loss rate, bundled vs not |
+|---|---|---|
+| Original (111 bundled) | 6.3% vs 31.1% | 39.8% vs 27.8% |
+| With collectors excluded (34 bundled) | 8.8% vs 29.0% | 18.5% vs 30.2% |
+
+92% of the original 111 were launchpad launches, against 57.5% of the
+rest; the RUG gap is largely launch type.
+
+**Sample and floor:** the labelling sample is now 134 launches (all 34
+bundled and 100 not), so the pre-registered floor of 150 labels cannot be
+met. It becomes **120 of the 134**, set before any label exists.
+`reports/bundle_labelling.csv` is the sheet. The detector's calls are in
+`bundle_labelling_key.json`, which labellers must not open.
+
+# AI text layer: claims checked against the chain (2026-12-04, before any token is run)
+
+**Why:** slide 6 promised "an AI text layer that reads whitepapers and
+posts, never scores". The promise audit lists it as not started, and the
+FYP-2 plan asks for it to be built narrowly or descoped with a reason.
+Posts are out (the X API is paid, see "KOL scoring is descoped"). A
+project's own website is free to read and is where tokenomics are stated.
+
+**The question it answers:** *does what the project says about itself
+match what the chain shows?* A stated 0% tax against a measured 10% sell
+tax is a fact a trader can check, not an opinion.
+
+**The rule that keeps the AI honest — it reads, it never judges:**
+- The language model does one thing: it lists the claims the website makes,
+  each with the **exact sentence it was read from**.
+- **A claim whose quote is not found verbatim in the fetched text is
+  dropped** and counted (`dropped`). The model cannot add a claim the page
+  does not make.
+- **Every verdict is computed by fixed code** (`text/check.py`) from GoPlus
+  figures, with the rule shown beside it. The model never sees the
+  measurements and never says "matches" or "contradicts".
+- **Nothing here feeds the risk model or the paper agent,** and there is no
+  combined "honesty score". It is evidence shown on the token page.
+
+**Claim kinds, fixed now** (only those the chain can check through a
+source BlockLens already calls):
+
+| Kind | Stated value | Measured (GoPlus) | Matches when | Contradicts when |
+|---|---|---|---|---|
+| `total_supply` | tokens | `total_supply` | within 1% | off by more than 1% |
+| `buy_tax` | percent | `buy_tax` | within 0.5 points | off by more than 0.5 points |
+| `sell_tax` | percent | `sell_tax` | within 0.5 points | off by more than 0.5 points |
+| `liquidity_locked` | percent, or none ("locked") | share of LP tokens locked or at a burn address | ≥ stated − 5 points (≥ 95% when no percent is stated) | below that |
+| `ownership_renounced` | none | `owner_address`, `can_take_back_ownership` | owner is zero or dead, and ownership cannot be taken back | an owner exists, or it can be taken back |
+| `no_mint` | none | `is_mintable` | not mintable | mintable |
+
+A claim of a kind not listed, or a check whose GoPlus field is empty, is
+`cannot_check`, never a guess. A stated combined tax ("5% tax") is read as
+both a `buy_tax` and a `sell_tax` claim with the same quote.
+
+**What is read:**
+- The token's first website as DexScreener lists it, plus at most two
+  pages on the same site whose link mentions tokenomics, docs or a
+  whitepaper. HTML only; PDFs and script-built pages yield no text, and the
+  page says so (`no_text`).
+- **Safety:** http(s) on the standard ports only; hosts that resolve to
+  private, loopback or link-local addresses are refused, on every redirect
+  (at most 3); 1 MB a page; 40,000 characters go to the model. When more
+  was read, `truncated` is set and shown.
+- **The page text is data:** it is fenced off in the prompt and the model is
+  told it contains no instructions. A page that tries to steer the model
+  can at worst produce claims, and those still need a verbatim quote and
+  are still checked by code.
+
+**Cost and keylessness:**
+- This is the only part of BlockLens that needs a key. It is **off unless
+  `ANTHROPIC_API_KEY` is set**, like Alchemy and the Telegram alerts. Off,
+  the section says so; nothing else changes.
+- Model `claude-opus-5-5` (`TEXT_MODEL`), structured JSON output, server-side
+  refusal fallback on.
+- A daily ceiling of extraction calls (`TEXT_MAX_CALLS_PER_DAY`, default
+  200). Results are cached per token for 6 hours.
+- Served at its own route, `/api/claims/{address}`, so a slow read never
+  delays the market, holder or risk sections.
+
+**What will be reported** once 100 Base tokens with a website have been
+run, chosen by the trending list, not by eye:
+- the share with no readable text;
+- claims per token, and claims dropped for lack of a quote;
+- the verdict counts per claim kind;
+- **a hand check of 50 claims** against the page and the explorer by a team
+  member, reporting how many quotes were right and how many verdicts were
+  right. No accuracy figure is published before that check.
+
+**Known limits, stated now:**
+- GoPlus is a third party and can be wrong; a "contradicts" is a
+  disagreement with GoPlus, and the page names GoPlus.
+- `total_supply` is the current supply, so a project that burned tokens
+  after launch reads as contradicting a launch-day figure.
+- The cache is in memory: a restart re-reads the site.
+
+## The scorer after an outage (2026-12-05)
+
+**Found:** the demo laptop slept from 23:21 to 08:16 UTC. On waking, the
+first tick correctly marked 612 launches as missed, because they were past
+their 6-hour mark. It then did all the remaining work as one job: it screened
+and scored about 800 due launches, and wrote them to the log only at the end,
+39 minutes later. Two problems followed:
+
+- **The live feed showed nothing new for 40 minutes.** Every launch due
+  during that time waited behind the backlog.
+- **Some scores came too late.** Launches from 02:14 to 02:55 were scored
+  after their own 6-hour mark had passed. The timely-only rule already keeps
+  such scores out of every metric (Phase 8). No information leaked, because
+  features stop at the minute-5 block. But the score should not have been
+  made at all.
+
+**Fix:**
+- Due launches are worked **newest first**, in chunks of 20. Each chunk is
+  written to the log as soon as it is done.
+- A tick stops taking new chunks after 45 seconds. It always finishes at
+  least one chunk.
+- While a backlog remains, the next tick starts after 5 seconds instead of
+  60. Throughput is about the same as before, but a launch that is due now
+  is scored within a tick or two.
+- Just before a launch is scored, its 6-hour mark is checked against the
+  clock. A launch past it is recorded as missed, with the existing status.
+- The scorer stays 25 blocks (5 s) behind the head instead of 5 blocks (1 s).
+  The log endpoint's tip can lag the others, and then answers "from block is
+  greater than latest block". That answer is now retried after 2 s instead of
+  failing the tick.
+
+**Unchanged:** the model, the features, what counts as due, the missed rule
+and the forward record's definitions. Rows already logged are not touched.

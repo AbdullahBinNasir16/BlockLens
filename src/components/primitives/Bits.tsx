@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { verdictColor, verdictMark } from '../../lib/format';
 
@@ -27,20 +27,38 @@ export function Tag({
 /** Presentational half of the provenance marker. Research sections read the
  *  flag from project context; surfaces outside a project — the screener —
  *  pass it directly. Both render the same chip so the convention holds. */
-export function ProvChip({ live, note }: { live: boolean; note?: string }) {
+/** Where a section's numbers come from, on the section itself.
+ *  Phase 7: unmissable. Sample data carries a filled amber chip with its
+ *  reason in words, not in a tooltip, so nobody can claim to have been
+ *  misled; live data carries a green one. Nothing in between. */
+export function ProvChip({
+  live,
+  note,
+  why,
+  empty = false,
+}: {
+  live: boolean;
+  note?: string;
+  why?: string;
+  /** nothing is shown at all (an outage, no record): not sample, not live */
+  empty?: boolean;
+}) {
   return (
     <span
       className="bl-prov"
       data-live={live}
+      data-empty={empty}
+      role="status"
       title={
         note ??
         (live
-          ? 'Figures in this section come from public sources.'
+          ? 'Fetched live from public sources or the BlockLens API.'
           : 'Illustrative data. Shapes are representative; the numbers are not findings.')
       }
     >
-      <span className="bl-prov__dot" />
-      {live ? 'Sourced' : 'Sample'}
+      <span className="bl-prov__dot" aria-hidden="true" />
+      <span className="bl-prov__l">{live ? 'Live' : empty ? 'No data' : 'Sample data'}</span>
+      {!live && <span className="bl-prov__why">{why ?? 'not live'}</span>}
     </span>
   );
 }
@@ -127,11 +145,60 @@ export function Stat({
 
 /* ---------------- Side drawer ---------------- */
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Keyboard behaviour of a modal panel: while `active`, focus moves into
+ *  `ref` (its first control, or the panel itself), Tab and Shift+Tab stay
+ *  inside it, Escape calls `onClose`, and when it closes focus returns to
+ *  whatever had it before. */
+export function useModalFocus(
+  ref: React.RefObject<HTMLElement>,
+  active: boolean,
+  onClose: () => void,
+  initial: 'panel' | 'first' = 'panel'
+) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!active) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !ref.current) return;
+      const els = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!els.length) return;
+      const first = els[0];
+      const last = els[els.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === ref.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (at === last || !ref.current.contains(at))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    if (initial === 'first') (ref.current?.querySelector<HTMLElement>(FOCUSABLE) ?? ref.current)?.focus();
+    else ref.current?.focus();
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (opener && opener !== document.body && opener.isConnected) opener.focus();
+    };
+  }, [active, ref, initial]);
+}
+
 export function Drawer({
   open,
   onClose,
   title,
   eyebrow,
+  label,
   children,
   width = 460,
 }: {
@@ -139,20 +206,14 @@ export function Drawer({
   onClose: () => void;
   title: React.ReactNode;
   eyebrow?: string;
+  /** the dialog's accessible name, when the visible title holds controls */
+  label?: string;
   children: React.ReactNode;
   width?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    ref.current?.focus();
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const ids = useId();
+  useModalFocus(ref, open, onClose);
 
   if (!open) return null;
 
@@ -161,24 +222,68 @@ export function Drawer({
      its z-index stops meaning anything, and later content paints over it.
      The screener's query rail is sticky, which is how this surfaced. */
   return createPortal(
-    <div className="bl-drawer" role="dialog" aria-modal="true">
-      <button className="bl-drawer__scrim" onClick={onClose} aria-label="Close panel" />
-      <aside className="bl-drawer__panel" style={{ width }} ref={ref} tabIndex={-1}>
+    <div className="bl-drawer">
+      <button className="bl-drawer__scrim" onClick={onClose} aria-label="Close panel" tabIndex={-1} />
+      <div
+        className="bl-drawer__panel"
+        style={{ width }}
+        ref={ref}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        aria-labelledby={label ? undefined : `${eyebrow ? `${ids}-e ` : ''}${ids}-t`}
+      >
         <header className="bl-drawer__head">
           <div>
-            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-            <div className="bl-drawer__title">{title}</div>
+            {eyebrow && (
+              <span className="eyebrow" id={`${ids}-e`}>
+                {eyebrow}
+              </span>
+            )}
+            <h2 className="bl-drawer__title" id={`${ids}-t`}>
+              {title}
+            </h2>
           </div>
           <button className="bl-drawer__x" onClick={onClose} aria-label="Close">
-            <svg viewBox="0 0 20 20" width="18" height="18">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.4" fill="none" />
             </svg>
           </button>
         </header>
-        <div className="bl-drawer__body">{children}</div>
-      </aside>
+        {/* focusable so a keyboard can scroll a body with no controls in it */}
+        <div className="bl-drawer__body" tabIndex={0}>
+          {children}
+        </div>
+      </div>
     </div>,
     document.body
+  );
+}
+
+/* ---------------- Scrolling table ---------------- */
+
+/** A table that scrolls sideways on narrow screens. It is a named,
+ *  focusable region so a keyboard can scroll it even when the table holds
+ *  no link or button of its own (WCAG 2.1.1; axe scrollable-region-focusable). */
+export function TableWrap({
+  label,
+  inline = false,
+  children,
+}: {
+  label: string;
+  inline?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={inline ? 'bl-tablewrap bl-tablewrap--inline' : 'bl-tablewrap'}
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+    >
+      {children}
+    </div>
   );
 }
 

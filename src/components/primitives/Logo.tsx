@@ -13,7 +13,7 @@ interface Props {
 
 export function Logo({ size = 22, wordmark = true, inverse = false, className }: Props) {
   return (
-    <span className={`bl-logo${className ? ' ' + className : ''}`} aria-label="BlockLens">
+    <span className={`bl-logo${className ? ' ' + className : ''}`} role="img" aria-label="BlockLens">
       <img
         src={mark}
         alt=""

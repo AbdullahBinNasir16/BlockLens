@@ -1,11 +1,13 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { TokenMark } from '../components/primitives/TokenMark';
 import { Icon } from '../components/app/Icons';
 import { compact, price, pct, int, shortAddr } from '../lib/format';
 import { findByContract } from '../data/projects';
 import type { HolderInfo, LivePool, Window } from '../lib/live/trending';
 import { useLiveTrending } from '../lib/live/useLiveTrending';
+import { ProvChip, TableWrap } from '../components/primitives/Bits';
+import { SAMPLE_TRENDING } from '../data/trending';
 
 type SortKey =
   | 'rank'
@@ -38,7 +40,7 @@ const MAX_AGE: { label: string; ms: number }[] = [
   { label: '< 30d', ms: 30 * 86_400_000 },
 ];
 
-const MAX_PAGES = 10;
+const MAX_PAGES = 5;            // the API serves at most five pages
 
 function age(ms: number): string {
   if (!ms) return '—';
@@ -77,7 +79,13 @@ export function Trending() {
   const [maxAge, setMaxAge] = useState(0);
   const [hideHoney, setHideHoney] = useState(true);
 
-  const { pools, holders, status, error, updatedAt, running } = useLiveTrending(win, pages, paused);
+  const { pools, holders, status, error, updatedAt, running, provenance, reason } = useLiveTrending(
+    win,
+    pages,
+    paused
+  );
+  const sample = provenance === 'sample';
+  const snapshot = new Date(SAMPLE_TRENDING.asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   /* "updated Ns ago" has to tick on its own */
   const [, setNow] = useState(0);
@@ -116,7 +124,10 @@ export function Trending() {
   };
 
   const Th = ({ k, label, align = 'r' }: { k: SortKey; label: string; align?: 'r' | 'l' }) => (
-    <th className={align === 'r' ? 'bl-th--r' : undefined}>
+    <th
+      className={align === 'r' ? 'bl-th--r' : undefined}
+      aria-sort={sort.k === k ? (sort.desc ? 'descending' : 'ascending') : undefined}
+    >
       <button className="bl-sortth" data-on={sort.k === k} onClick={() => setSortKey(k)}>
         {label}
         <span className="bl-sortth__a" aria-hidden="true">
@@ -133,16 +144,23 @@ export function Trending() {
           <p className="eyebrow">Discovery · Base</p>
           <h1 className="display d2">Trending Tokens</h1>
           <p className="bl-page__sub">
-            Live from GeckoTerminal and DexScreener. Market data only — open a token to
-            investigate it.
+            Live from GeckoTerminal, DexScreener and GoPlus, through the BlockLens API. Market
+            data only — open a token to investigate it.
           </p>
         </div>
         <div className="bl-page__headr bl-live">
+          <ProvChip
+            live={!sample}
+            why={`snapshot of ${snapshot}, not live`}
+            note={sample ? `The API could not be used (${reason}). This is a frozen ranking.` : undefined}
+          />
           <span className="bl-live__state" data-status={running ? status : 'paused'}>
             <span className="bl-live__dot" />
             {!running
               ? 'Paused'
-              : status === 'loading'
+              : sample && status !== 'loading'
+                ? 'API unreachable — retrying'
+                : status === 'loading'
                 ? 'Connecting'
                 : status === 'limited'
                   ? pools.length ? 'Rate-limited — prices still live' : 'Rate-limited, retrying'
@@ -151,7 +169,7 @@ export function Trending() {
                     : 'Live'}
           </span>
           <span className="meta num">{ago === null ? '—' : `Updated ${ago}s ago`}</span>
-          <button className="bl-fchip" onClick={() => setPaused((p) => !p)}>
+          <button className="bl-fchip" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
             {paused ? 'Resume' : 'Pause'}
           </button>
         </div>
@@ -161,7 +179,7 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Trending</span>
           {WINDOWS.map((w) => (
-            <button key={w.k} className="bl-fchip" data-on={win === w.k} onClick={() => setWin(w.k)}>
+            <button key={w.k} className="bl-fchip" data-on={win === w.k} aria-pressed={win === w.k} onClick={() => setWin(w.k)}>
               {w.label}
             </button>
           ))}
@@ -169,7 +187,7 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Min liq</span>
           {MIN_LIQ.map((v, i) => (
-            <button key={v} className="bl-fchip" data-on={minLiq === i} onClick={() => setMinLiq(i)}>
+            <button key={v} className="bl-fchip" data-on={minLiq === i} aria-pressed={minLiq === i} onClick={() => setMinLiq(i)}>
               {v ? `$${compact(v)}` : 'Any'}
             </button>
           ))}
@@ -177,13 +195,13 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Age</span>
           {MAX_AGE.map((a, i) => (
-            <button key={a.label} className="bl-fchip" data-on={maxAge === i} onClick={() => setMaxAge(i)}>
+            <button key={a.label} className="bl-fchip" data-on={maxAge === i} aria-pressed={maxAge === i} onClick={() => setMaxAge(i)}>
               {a.label}
             </button>
           ))}
         </div>
         <div className="bl-filters__grp">
-          <button className="bl-fchip" data-on={hideHoney} onClick={() => setHideHoney((h) => !h)}>
+          <button className="bl-fchip" data-on={hideHoney} aria-pressed={hideHoney} onClick={() => setHideHoney((h) => !h)}>
             Hide honeypots
           </button>
         </div>
@@ -193,12 +211,20 @@ export function Trending() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, ticker or address"
+            aria-label="Filter by name, ticker or address"
             spellCheck={false}
           />
         </label>
       </div>
 
-      <div className="bl-tablewrap">
+      {sample && status !== 'loading' && (
+        <p className="bl-samplebar" role="alert">
+          <strong>Sample data.</strong> The BlockLens API could not be reached ({reason}), so this is a
+          frozen ranking captured on {snapshot}. Prices, volumes and liquidity are not live. Holder
+          counts are left out. The page keeps retrying every ten seconds.
+        </p>
+      )}
+      <TableWrap label="Trending tokens">
         <table className="bl-table bl-table--live">
           <thead>
             <tr>
@@ -217,7 +243,9 @@ export function Trending() {
               <Th k="marketCap" label="Mcap" />
               <Th k="holders" label="Holders" />
               <Th k="top10" label="Top 10" />
-              <th />
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -238,14 +266,14 @@ export function Trending() {
                     : status === 'limited' && !pools.length
                       ? 'GeckoTerminal rate limit hit — waiting a minute, then retrying.'
                       : status === 'error' && !pools.length
-                        ? `Could not load trending pools (${error || 'network error'}). Retrying in 15 seconds.`
+                        ? `Could not load trending pools (${error || 'network error'}). Retrying in 10 seconds.`
                       : 'No tokens match these filters.'}
                 </td>
               </tr>
             )}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <div className="bl-live__more">
         {pages < MAX_PAGES && pools.length > 0 && (
@@ -296,6 +324,7 @@ const Row = memo(function Row({
   }, [p.price]);
 
   const txns = p.buys[w] + p.sells[w];
+  const known = findByContract(p.token);
   const top10Tone = h?.top10 == null ? undefined : h.top10 >= 80 ? 'var(--neg)' : h.top10 >= 50 ? 'var(--warn)' : undefined;
 
   return (
@@ -334,7 +363,19 @@ const Row = memo(function Row({
       <Change v={p.change.h6} />
       <Change v={p.change.h24} />
       <td className="bl-td--r num">${compact(Math.round(p.liquidity))}</td>
-      <td className="bl-td--r num">{p.marketCap ? `$${compact(Math.round(p.marketCap))}` : '—'}</td>
+      <td className="bl-td--r num">
+        {p.marketCap ? `$${compact(Math.round(p.marketCap))}` : '—'}
+        {p.doubts?.length > 0 && (
+          <span
+            className="bl-doubtmark"
+            role="img"
+            title={`Plausibility check failed: ${p.doubts.join('; ')}. The source's own figures, not corrected.`}
+            aria-label={`Plausibility check failed: ${p.doubts.join('; ')}. The source's own figures, not corrected.`}
+          >
+            {' \u26A0'}
+          </span>
+        )}
+      </td>
       <td className="bl-td--r num">
         {h ? (h.count == null ? '—' : int(h.count)) : <span className="bl-live__pending">···</span>}
       </td>
@@ -349,13 +390,20 @@ const Row = memo(function Row({
             target="_blank"
             rel="noreferrer"
             title="Open on DexScreener"
+            aria-label={`${p.symbol} on DexScreener (opens in a new tab)`}
             onClick={(e) => e.stopPropagation()}
           >
             <Icon.Ext size={13} />
           </a>
-          <span className="bl-rowact">
-            {findByContract(p.token) ? 'Open' : 'Details'} <Icon.Arrow size={13} />
-          </span>
+          {/* the row is a mouse target; this link is the keyboard's way in */}
+          <Link
+            className="bl-rowact"
+            to={known ? `/app/project/${known.project.id}` : `/app/token/${p.token}`}
+            aria-label={`${known ? 'Open' : 'Details'}: ${p.symbol}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {known ? 'Open' : 'Details'} <Icon.Arrow size={13} />
+          </Link>
         </span>
       </td>
     </tr>

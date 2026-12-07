@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { WalletMatch } from '../../data/types';
-import { datasets } from '../../data/projects';
+import { useCorpus } from '../../lib/corpus';
 import { TokenMark } from '../primitives/TokenMark';
 import { Icon } from '../app/Icons';
 import { useCopy } from '../../lib/hooks';
@@ -71,6 +71,7 @@ export function ResultsTable({
   onSort: (k: SortKey) => void;
   onOpen: (m: WalletMatch) => void;
 }) {
+  const corpus = useCorpus();
   const scroller = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [viewport, setViewport] = useState(600);
@@ -135,7 +136,9 @@ export function ResultsTable({
                   </button>
                 </th>
               ))}
-              <th />
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -144,6 +147,7 @@ export function ResultsTable({
             {slice.map((m, i) => {
               const marks = [...new Set(m.matchedProjects)];
               return (
+                /* the row is a mouse target; the "Open" button is the keyboard's way in */
                 <tr key={m.wallet.address} className="bl-tr" onClick={() => onOpen(m)}>
                   <td className="bl-td--n meta">{String(start + i + 1).padStart(3, '0')}</td>
                   <td>
@@ -170,7 +174,7 @@ export function ResultsTable({
                   <td>
                     <span className="bl-matched">
                       {marks.map((id) => {
-                        const p = datasets[id]?.project;
+                        const p = corpus.registry[id];
                         if (!p) return null;
                         return (
                           <TokenMark key={id} logo={p.logo} monogram={p.monogram} size={20} radius={6} />
@@ -187,9 +191,17 @@ export function ResultsTable({
                   <td className="bl-td--r num">{duration(m.avgHoldingTime)}</td>
                   <td className="bl-td--r num bl-td--date">{dateShort(m.lastActive)}</td>
                   <td className="bl-td--act">
-                    <span className="bl-rowact">
+                    <button
+                      type="button"
+                      className="bl-rowact"
+                      aria-label={`Open wallet ${m.wallet.address}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpen(m);
+                      }}
+                    >
                       Open <Icon.Arrow size={13} />
-                    </span>
+                    </button>
                   </td>
                 </tr>
               );

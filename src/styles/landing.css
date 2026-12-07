@@ -149,7 +149,9 @@
   gap: 9px;
   margin-bottom: 24px;
 }
-.bl-live {
+/* was .bl-live, which collided with the live pages' header container
+   (trending.css) and squeezed it to 6px wide */
+.bl-livedot {
   width: 6px;
   height: 6px;
   border-radius: 99px;
@@ -202,7 +204,7 @@
   border-bottom-color: var(--ink);
 }
 .bl-input::placeholder {
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 .bl-inputrow__chains {
   display: flex;
@@ -445,7 +447,7 @@
 }
 .bl-pipe__n {
   padding-top: 8px;
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 
 .bl-flow__map {
@@ -520,7 +522,7 @@
   background: var(--paper-sunken);
 }
 .bl-index__n {
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 .bl-index__k {
   font-size: 26px;
@@ -626,4 +628,28 @@
   .bl-inputrow {
     border-radius: 20px;
   }
+}
+
+/* chains BlockLens does not measure: visible, never selectable */
+.bl-chainchip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bl-chainchip__soon {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+/* which tokens a dimension exists for */
+.bl-index__scope {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pos);
+}
+.bl-index__scope[data-scope='case'] {
+  color: var(--warn);
 }

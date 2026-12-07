@@ -82,12 +82,11 @@ export function ChainMark({ chain, size = 16 }: { chain: string; size?: number }
     <img
       className="bl-chainmark"
       src={meta.logo}
-      alt={meta.label}
+      alt=""
       width={size}
       height={size}
       loading="lazy"
       decoding="async"
-      title={meta.label}
     />
   );
 }

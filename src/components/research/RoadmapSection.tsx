@@ -28,7 +28,7 @@ export function RoadmapSection() {
   return (
     <Section
       id="roadmap"
-      index="08"
+      index="05"
       title="Roadmap"
       sub="What was promised, what landed, and what slipped."
       right={
@@ -61,6 +61,7 @@ export function RoadmapSection() {
             <button
               className="bl-rmkey__b"
               data-on={filter === 'all'}
+              aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
             >
               <span className="bl-rmkey__dot" style={{ background: 'var(--ink)' }} />
@@ -71,6 +72,7 @@ export function RoadmapSection() {
                 key={s}
                 className="bl-rmkey__b"
                 data-on={filter === s}
+                aria-pressed={filter === s}
                 onClick={() => setFilter(filter === s ? 'all' : s)}
               >
                 <span className="bl-rmkey__dot" style={{ background: STATUS[s].color }} />
