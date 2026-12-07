@@ -7,11 +7,14 @@
   scored: its outcome already exists, so a score could not count.
 * Each chunk is recorded as soon as it is done.
 * A log endpoint a moment behind the chain tip is asked again, not failed.
+* After a restart the forward record is published before any chain work.
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timedelta, timezone
+
+import pytest
 
 from blocklens import chain_time
 from blocklens.ingest import sources
@@ -149,3 +152,25 @@ def test_a_log_endpoint_behind_the_tip_is_asked_again(monkeypatch):
                     {"result": [{"address": "0xabc"}]}])
     monkeypatch.setattr(rpc, "_post", lambda e, body: next(answers))
     assert rpc.get_logs(from_block=10, to_block=20) == [{"address": "0xabc"}]
+
+
+def test_forward_record_is_published_even_when_the_chain_is_unreachable(monkeypatch):
+    """After a restart the forward record comes from the database at once;
+    it does not wait for (or depend on) a resolver pass over the chain."""
+    s = bare_scorer()
+    s.forward = None
+    monkeypatch.setattr(sc, "session_factory", lambda: (lambda: nullcontext("db")))
+    monkeypatch.setattr(sc.resolver, "scoreboard", lambda db: {"resolved": 7})
+    monkeypatch.setattr(sc.resolver, "paper_agent", lambda db: {"policies": {}})
+
+    class DeadChain:
+        def __init__(self, budget):
+            pass
+
+        def block_number(self):
+            raise RuntimeError("chain unreachable")
+    monkeypatch.setattr(sc, "PooledRpcSource", DeadChain)
+
+    with pytest.raises(RuntimeError):
+        s.resolver_pass()
+    assert s.forward == {"resolved": 7, "paper_agent": {"policies": {}}}
