@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="959.976pt" height="540pt" viewBox="0 0 959.976 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T15:01:54.931352</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 959.976 540 
+L 959.976 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 249.59376 464.4 
+L 508.78728 464.4 
+L 508.78728 129.6 
+L 249.59376 129.6 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 249.59376 178.74 
+L 445.952487 178.74 
+L 445.952487 145.26 
+L 249.59376 145.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #a9c3dd; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 249.59376 232.74 
+L 342.042758 232.74 
+L 342.042758 199.26 
+L 249.59376 199.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #a9c3dd; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 249.59376 286.74 
+L 296.205629 286.74 
+L 296.205629 253.26 
+L 249.59376 253.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #a9c3dd; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 249.59376 340.74 
+L 296.083911 340.74 
+L 296.083911 307.26 
+L 249.59376 307.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #a9c3dd; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 249.59376 394.74 
+L 278.264909 394.74 
+L 278.264909 361.26 
+L 249.59376 361.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #a9c3dd; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 249.59376 448.74 
+L 272.333613 448.74 
+L 272.333613 415.26 
+L 249.59376 415.26 
+z
+" clip-path="url(#pe70e3932c3)" style="fill: #2c5d8f; stroke: #2c5d8f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 249.59376 464.4 
+L 249.59376 129.6 
+" clip-path="url(#pe70e3932c3)" style="fill: none; stroke: #ececec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m68287ee011" d="M 0 0 
+L 0 3.5 
+" style="stroke: #1d1d1f; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m68287ee011" x="249.59376" y="464.4" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="249.59376" y="481.797461" transform="rotate(-0 249.59376 481.797461)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 297.894212 464.4 
+L 297.894212 129.6 
+" clip-path="url(#pe70e3932c3)" style="fill: none; stroke: #ececec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m68287ee011" x="297.894212" y="464.4" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="297.894212" y="481.797461" transform="rotate(-0 297.894212 481.797461)">25k</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 346.194665 464.4 
+L 346.194665 129.6 
+" clip-path="url(#pe70e3932c3)" style="fill: none; stroke: #ececec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m68287ee011" x="346.194665" y="464.4" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="346.194665" y="481.797461" transform="rotate(-0 346.194665 481.797461)">50k</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 394.495117 464.4 
+L 394.495117 129.6 
+" clip-path="url(#pe70e3932c3)" style="fill: none; stroke: #ececec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m68287ee011" x="394.495117" y="464.4" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="394.495117" y="481.797461" transform="rotate(-0 394.495117 481.797461)">75k</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 442.79557 464.4 
+L 442.79557 129.6 
+" clip-path="url(#pe70e3932c3)" style="fill: none; stroke: #ececec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m68287ee011" x="442.79557" y="464.4" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="442.79557" y="481.797461" transform="rotate(-0 442.79557 481.797461)">100k</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="379.19052" y="500.504687" transform="rotate(-0 379.19052 500.504687)">launches</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_9">
+    <path d="M 249.59376 464.4 
+L 249.59376 129.6 
+" style="fill: none; stroke: #5f6368; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 249.59376 464.4 
+L 508.78728 464.4 
+" style="fill: none; stroke: #5f6368; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="449.879662" y="165.882812" transform="rotate(-0 449.879662 165.882812)">101,634</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1d1d1f" x="241.817954" y="165.7875" transform="rotate(-0 241.817954 165.7875)">Logged</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="345.969933" y="219.882812" transform="rotate(-0 345.969933 219.882812)">47,851</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1d1d1f" x="241.817954" y="219.7875" transform="rotate(-0 241.817954 219.7875)">Seen by the scorer</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="300.132803" y="273.882812" transform="rotate(-0 300.132803 273.882812)">24,126</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1d1d1f" x="241.817954" y="275.464453" transform="rotate(-0 241.817954 275.464453)">Scoreable</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="300.011086" y="327.882812" transform="rotate(-0 300.011086 327.882812)">24,063</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1d1d1f" x="241.817954" y="329.460938" transform="rotate(-0 241.817954 329.460938)">Scored at minute 5</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="282.192083" y="381.882812" transform="rotate(-0 282.192083 381.882812)">14,840</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(186.517173 375.370093)">Labelled</text>
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(86.265611 390.452563)">(exact 6-hour outcome)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #1d1d1f" x="276.260788" y="435.882812" transform="rotate(-0 276.260788 435.882812)">11,770</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(129.505454 427.696655)">Used in training</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(113.012486 443.885376)">(buyer-loss-live-1)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #5f6368" x="545.074373" y="192.392187" transform="rotate(-0 545.074373 192.392187)">− 53,783  missed in outages (host asleep)</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 537.298567 170.481401 
+Q 537.298567 189.002338 537.298567 205.958027 
+" style="fill: none; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 540.098567 200.358027 
+L 537.298567 205.958027 
+L 534.498567 200.358027 
+z
+" style="fill: #5f6368; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 223.036875)">− 21,074  no trades in the first 5 minutes</text>
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 238.402266)">−  1,928  liquidity pulled by minute 5</text>
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 255.265703)">−    662  trades settled without token transfers</text>
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 269.792188)">−     61  not a launch (token a day old)</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 537.298567 224.481401 
+Q 537.298567 243.002338 537.298567 259.958027 
+" style="fill: none; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 540.098567 254.358027 
+L 537.298567 259.958027 
+L 534.498567 254.358027 
+z
+" style="fill: #5f6368; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: start; fill: #5f6368" x="545.074373" y="301.465703" transform="rotate(-0 545.074373 301.465703)">−     63  first 5 minutes could not be read</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 537.298567 278.481401 
+Q 537.298567 297.002338 537.298567 313.958027 
+" style="fill: none; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 540.098567 308.358027 
+L 537.298567 313.958027 
+L 534.498567 308.358027 
+z
+" style="fill: #5f6368; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 346.364688)">−  7,094  not yet resolved</text>
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 362.236875)">−  2,129  resolved late or outside the rule</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 537.298567 332.481401 
+Q 537.298567 351.002338 537.298567 367.958027 
+" style="fill: none; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 540.098567 362.358027 
+L 537.298567 367.958027 
+L 534.498567 362.358027 
+z
+" style="fill: #5f6368; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 400.389063)">−  2,556  held out: registered test, 20–24 Nov</text>
+    <text style="font-size: 13px; font-family: 'Consolas', 'DejaVu Sans Mono'; fill: #5f6368" transform="translate(545.074373 416.236875)">−    514  after the test, or resolved later</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 537.298567 386.481401 
+Q 537.298567 405.002338 537.298567 421.958027 
+" style="fill: none; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 540.098567 416.358027 
+L 537.298567 421.958027 
+L 534.498567 416.358027 
+z
+" style="fill: #5f6368; stroke: #5f6368; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="545.074373" y="126.077344" transform="rotate(-0 545.074373 126.077344)">dropped between steps, and why</text>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="38.39904" y="42.34875" transform="rotate(-0 38.39904 42.34875)">Of 101,634 logged launches, 11,770 became training data</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 16px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="38.39904" y="74.115" transform="rotate(-0 38.39904 74.115)">Every launch the live system logged, 19 Oct to 6 Dec 2026 (PKT), followed to the training set of buyer-loss-live-1</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="38.39904" y="523.440938" transform="rotate(-0 38.39904 523.440938)">Source: visualizations/queries.py (FUNNEL_STATUS_SQL, FUNNEL_LABEL_SQL) -&gt; data/tier1.json; split as in backend/scripts/phase12b_live_model.py</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe70e3932c3">
+   <rect x="249.59376" y="129.6" width="259.19352" height="334.8"/>
+  </clipPath>
+ </defs>
+</svg>

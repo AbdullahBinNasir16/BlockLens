@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockLens figures</title>
+<style>
+ body { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #1d1d1f; background: #f4f4f4; margin: 0; }
+ main { max-width: 1400px; margin: 0 auto; padding: 24px 16px 80px; }
+ h1 { font-size: 26px; margin: 8px 0 4px; }
+ h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #5f6368; margin: 48px 0 12px;
+       border-top: 1px solid #d0d0d0; padding-top: 14px; }
+ nav a { margin-right: 18px; font-size: 14px; }
+ figure { margin: 0 0 36px; background: #fff; border: 1px solid #e0e0e0; padding: 14px; }
+ figure img { width: 100%; height: auto; display: block; }
+ figcaption { margin-top: 10px; font-size: 15px; }
+ .t { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+ .n { margin-top: 6px; font-family: Consolas, monospace; font-size: 14px; }
+ .f { margin-top: 4px; font-family: Consolas, monospace; font-size: 12px; color: #5f6368; }
+ .pending { color: #5f6368; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #d0d0d0; }
+</style></head><body><main>
+<h1>BlockLens presentation figures</h1>
+<p style="color:#5f6368">5 of 25 built. Every number traces to visualizations/data/*.json or a committed artefact; see MANIFEST.md.</p>
+<nav><a href="#tier1">Tier 1 · the system</a><a href="#tier2">Tier 2 · what the model looks at</a><a href="#tier3">Tier 3 · the wallet graph</a><a href="#tier4">Tier 4 · the result</a><a href="#tier5">Tier 5 · findings</a></nav>
+<h2 id="tier1">Tier 1 · the system</h2><figure id="f1">
+  <img src="figures/01_pipeline.png" alt="BlockLens decides at minute 5 and learns from what happened by hour 6" loading="lazy">
+  <figcaption>
+    <div class="t">1. BlockLens decides at minute 5 and learns from what happened by hour 6</div>
+    <div>Discover, log, score at minute 5, resolve at hour 6, learn; the dashed arrow is the feedback from resolved outcomes to the next model. buyer-loss-live-1 passed its registered gate but is not served.</div>
+    <div class="n">n: 101,634 logged, 24,063 scored, 14,840 labelled, 11,770 trained on; 19 Oct to 6 Dec 2026</div>
+    <div class="f">figures/01_pipeline.{svg,pdf,png} · <a href="figures/greyscale/01_pipeline.png">greyscale proof</a> · source: visualizations/data/tier1.json; backend/reports/live_model_c2.json</div>
+  </figcaption>
+</figure><figure id="f2">
+  <img src="figures/02_launch_timeline.png" alt="The median rug lands ten minutes after the model has decided" loading="lazy">
+  <figcaption>
+    <div class="t">2. The median rug lands ten minutes after the model has decided</div>
+    <div>Launch, minute 5 (decide), minute 15 (median rug), hour 6 (label), on a log scale. Each dot is one labelled rug in the research set; the 8 hatched dots at minute 0 are untradeable pools with no observable rug time. Median over all 28 = 15.43 min; over the 20 observed = 16.8 min.</div>
+    <div class="n">n: 28 labelled rugs (research set), launches 2026-06-27 to 2026-07-10</div>
+    <div class="f">figures/02_launch_timeline.{svg,pdf,png} · <a href="figures/greyscale/02_launch_timeline.png">greyscale proof</a> · source: backend/reports/leakage_audit.json</div>
+  </figcaption>
+</figure><figure id="f3">
+  <img src="figures/03_data_funnel.png" alt="Of 101,634 logged launches, 11,770 became training data" loading="lazy">
+  <figcaption>
+    <div class="t">3. Of 101,634 logged launches, 11,770 became training data</div>
+    <div>Logged, seen by the scorer, scoreable, scored at minute 5, labelled with an exact 6-hour outcome, and used to train buyer-loss-live-1, with each drop named. Seen by the scorer: missed during outages (host asleep) 53,783; Scoreable: no trades in the first 5 minutes 21,074, liquidity pulled by minute 5 1,928, trades settled without token transfers 662, not a launch (token existed a day earlier) 61; Scored at minute 5: first 5 minutes could not be read 63; Labelled (exact 6-hour outcome): not yet resolved 7,094, resolved but late or outside the validity rule 2,129; Used in training (buyer-loss-live-1): held out as the registered test, 20 to 24 Nov 2,556, launched after the test window or resolved after registration 514.</div>
+    <div class="n">n: 101,634 → 47,851 → 24,126 → 24,063 → 14,840 → 11,770; launches 19 Oct to 6 Dec 2026</div>
+    <div class="f">figures/03_data_funnel.{svg,pdf,png} · <a href="figures/greyscale/03_data_funnel.png">greyscale proof</a> · source: visualizations/queries.py → data/tier1.json</div>
+  </figcaption>
+</figure><figure id="f4">
+  <img src="figures/04_time_to_rug.png" alt="No observed rug happened before the minute-5 decision" loading="lazy">
+  <figcaption>
+    <div class="t">4. No observed rug happened before the minute-5 decision</div>
+    <div>Histogram of rug minute on log-spaced bins, with lines at minute 5 and hour 6. The 8 untradeable pools have no observable rug time and are drawn hatched at 0, not counted as rugs at minute 0. Quartiles of the observed: 13.3, 16.8, 17.4 min.</div>
+    <div class="n">n: 28 labelled rugs (20 observed, 8 untradeable)</div>
+    <div class="f">figures/04_time_to_rug.{svg,pdf,png} · <a href="figures/greyscale/04_time_to_rug.png">greyscale proof</a> · source: backend/reports/leakage_audit.json</div>
+  </figcaption>
+</figure><figure id="f5">
+  <img src="figures/05_censoring_split.png" alt="Almost half of six-hour losses are already dead before the decision point" loading="lazy">
+  <figcaption>
+    <div class="t">5. Almost half of six-hour losses are already dead before the decision point</div>
+    <div>Losses inside 6 hours split into dead before minute 5 (pulled, not scored) and minute 5 to hour 6 (resolved buyer losses), for all, template and non-template launches. Upper bound on buyer losses: a pulled pool may have had no buyers. Template: FAMILY_V2 on scored launches, name proxy on pulled ones.</div>
+    <div class="n">n: 3,427 losses (template 1,724, non-template 1,703); launches to 24 Nov 2026</div>
+    <div class="f">figures/05_censoring_split.{svg,pdf,png} · <a href="figures/greyscale/05_censoring_split.png">greyscale proof</a> · source: backend/reports/censoring_exposure.json</div>
+  </figcaption>
+</figure><h2 id="tier2">Tier 2 · what the model looks at</h2><div class="pending"><b>6. Feature importance (permutation, top 20)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>7. Feature separation panel</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>8. Same-block buying, one real launch</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>9. Largest-wallet share, losses against survivors</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>10. Funding source breakdown</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier3">Tier 3 · the wallet graph</h2><div class="pending"><b>11. A real cluster, drawn as a graph</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>12. Cluster size distribution</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>13. Co-movement lift</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier4">Tier 4 · the result</h2><div class="pending"><b>14. Lift comparison on the C2 window</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>15. Precision-recall curves, same window</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>16. Calibration before and after</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>17. Score separation</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>18. Temporal split with outages</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>19. Retraining cadence (fig13, restyled)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>20. Track D gate (failed)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier5">Tier 5 · findings</h2><div class="pending"><b>21. Category graph, radial</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>22. Hype series, full record</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>23. RWA with and without the template</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>24. Disguise (restyled)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>25. Quantum wave (emerging, outcomes not in)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div>
+</main></body></html>

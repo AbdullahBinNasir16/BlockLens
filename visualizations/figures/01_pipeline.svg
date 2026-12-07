@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="959.976pt" height="540pt" viewBox="0 0 959.976 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T15:01:53.333094</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 959.976 540 
+L 959.976 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 45.042074 370.162286 
+L 178.593935 370.162286 
+Q 189.422464 370.162286 189.422464 363.126857 
+L 189.422464 220.073143 
+Q 189.422464 213.037714 178.593935 213.037714 
+L 45.042074 213.037714 
+Q 34.213545 213.037714 34.213545 220.073143 
+L 34.213545 363.126857 
+Q 34.213545 370.162286 45.042074 370.162286 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #f2f5f9; stroke: #2c5d8f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 192.320823 291.6 
+Q 199.345343 291.6 203.910189 291.6 
+" clip-path="url(#p17244b95eb)" style="fill: none; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 193.510189 286.4 
+L 203.910189 291.6 
+L 193.510189 296.8 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 220.103297 370.162286 
+L 353.655158 370.162286 
+Q 364.483688 370.162286 364.483688 363.126857 
+L 364.483688 220.073143 
+Q 364.483688 213.037714 353.655158 213.037714 
+L 220.103297 213.037714 
+Q 209.274768 213.037714 209.274768 220.073143 
+L 209.274768 363.126857 
+Q 209.274768 370.162286 220.103297 370.162286 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #f2f5f9; stroke: #2c5d8f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 367.382046 291.6 
+Q 374.406567 291.6 378.971412 291.6 
+" clip-path="url(#p17244b95eb)" style="fill: none; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 368.571412 286.4 
+L 378.971412 291.6 
+L 368.571412 296.8 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 395.164521 370.162286 
+L 528.716382 370.162286 
+Q 539.544911 370.162286 539.544911 363.126857 
+L 539.544911 220.073143 
+Q 539.544911 213.037714 528.716382 213.037714 
+L 395.164521 213.037714 
+Q 384.335991 213.037714 384.335991 220.073143 
+L 384.335991 363.126857 
+Q 384.335991 370.162286 395.164521 370.162286 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #2c5d8f; stroke: #2c5d8f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 542.44327 291.6 
+Q 549.46779 291.6 554.032635 291.6 
+" clip-path="url(#p17244b95eb)" style="fill: none; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 543.632635 286.4 
+L 554.032635 291.6 
+L 543.632635 296.8 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 570.225744 370.162286 
+L 703.777605 370.162286 
+Q 714.606134 370.162286 714.606134 363.126857 
+L 714.606134 220.073143 
+Q 714.606134 213.037714 703.777605 213.037714 
+L 570.225744 213.037714 
+Q 559.397215 213.037714 559.397215 220.073143 
+L 559.397215 363.126857 
+Q 559.397215 370.162286 570.225744 370.162286 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #f2f5f9; stroke: #2c5d8f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 717.504493 291.6 
+Q 724.529013 291.6 729.093859 291.6 
+" clip-path="url(#p17244b95eb)" style="fill: none; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 718.693859 286.4 
+L 729.093859 291.6 
+L 718.693859 296.8 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 745.286967 370.162286 
+L 878.838828 370.162286 
+Q 889.667358 370.162286 889.667358 363.126857 
+L 889.667358 220.073143 
+Q 889.667358 213.037714 878.838828 213.037714 
+L 745.286967 213.037714 
+Q 734.458438 213.037714 734.458438 220.073143 
+L 734.458438 363.126857 
+Q 734.458438 370.162286 745.286967 370.162286 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #f2f5f9; stroke: #2c5d8f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 810.377357 207.273875 
+Q 637.002934 97.382597 465.894891 205.835782 
+" clip-path="url(#p17244b95eb)" style="fill: none; stroke-dasharray: 14.4,7.2; stroke-dashoffset: 0; stroke: #b2182b; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 477.462866 204.660211 
+L 465.894891 205.835782 
+L 471.895219 195.87606 
+z
+" clip-path="url(#p17244b95eb)" style="fill: #b2182b; stroke-dasharray: 14.4,7.2; stroke-dashoffset: 0; stroke: #b2182b; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="111.818004" y="248.162438" transform="rotate(-0 111.818004 248.162438)">Discover</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(54.924411 302.650289)">new Base Uniswap</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(72.427692 319.796187)">V3/V4 pools,</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(50.414879 336.839273)">polled every minute</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="286.879228" y="247.97652" transform="rotate(-0 286.879228 247.97652)">Log</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(233.048134 311.218863)">every launch gets</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(247.018603 329.864293)">a verdict row</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="286.879228" y="406.082813" transform="rotate(-0 286.879228 406.082813)">101,634 launches</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(425.930998 249.224322)">Score at</text>
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(422.156232 269.7369)">minute 5</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(419.381545 303.497945)">frozen model,</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(410.991389 321.39525)">23 features from</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(406.105607 338.475523)">the first 5 minutes</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="461.940451" y="406.082813" transform="rotate(-0 461.940451 406.082813)">24,063 scored</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(591.578315 249.45774)">Resolve at</text>
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(607.860425 270.017818)">hour 6</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(578.280425 311.218863)">price at 6 h against</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(579.779956 328.336324)">the minute-5 price</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="637.001675" y="406.082813" transform="rotate(-0 637.001675 406.082813)">14,840 labelled</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="812.062898" y="247.97652" transform="rotate(-0 812.062898 247.97652)">Learn</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(770.05196 312.78402)">retrain on the</text>
+    <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(753.631492 329.864293)">labelled live record</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Consolas', 'DejaVu Sans Mono'; text-anchor: middle; fill: #1d1d1f" x="812.062898" y="406.082813" transform="rotate(-0 812.062898 406.082813)">11,770 trained on</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b2182b" x="637.001675" y="121.351833" transform="rotate(-0 637.001675 121.351833)">feedback: the resolved outcomes train the next model</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5f6368" x="637.001675" y="141.969509" transform="rotate(-0 637.001675 141.969509)">buyer-loss-live-1 passed its registered gate; it is not served, buyer-loss-v1 stays live</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 15px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="479.988" y="473.348571" transform="rotate(-0 479.988 473.348571)">The scorer judges each launch once, at minute 5, and never revises it. The outcome is measured later and only then joins the training data.</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="38.39904" y="42.34875" transform="rotate(-0 38.39904 42.34875)">BlockLens decides at minute 5 and learns from what happened by hour 6</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 16px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="38.39904" y="73.945" transform="rotate(-0 38.39904 73.945)">The live system as built. n = 101,634 logged launches, 19 Oct to 6 Dec 2026 (PKT)</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="38.39904" y="523.440938" transform="rotate(-0 38.39904 523.440938)">Source: visualizations/data/tier1.json (funnel query in visualizations/queries.py); backend/reports/live_model_c2.json</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p17244b95eb">
+   <rect x="28.79928" y="86.4" width="902.37744" height="410.4"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,188 @@
+{
+ "generated_at": "2026-12-07T09:54:04.759956+00:00",
+ "funnel": {
+  "cutoff": "2026-12-06 04:38:21+05",
+  "first_launch": "2026-10-19T07:32:19+05:00",
+  "status_counts": {
+   "not scored: missed during an outage (past its 6-hour mark)": 53783,
+   "scored": 24063,
+   "not scored: no trades in the first 5 minutes": 21074,
+   "not scored: liquidity already pulled by minute 5": 1928,
+   "not scored: trades settled without token transfers": 662,
+   "not scored: could not read the first 5 minutes": 63,
+   "not scored: a new pool for a token that existed a day earlier, not a launch": 61
+  },
+  "steps": [
+   {
+    "stage": "Logged",
+    "n": 101634,
+    "drop": null
+   },
+   {
+    "stage": "Seen by the scorer",
+    "n": 47851,
+    "drop": {
+     "missed during outages (host asleep)": 53783
+    }
+   },
+   {
+    "stage": "Scoreable",
+    "n": 24126,
+    "drop": {
+     "no trades in the first 5 minutes": 21074,
+     "liquidity pulled by minute 5": 1928,
+     "trades settled without token transfers": 662,
+     "not a launch (token existed a day earlier)": 61
+    }
+   },
+   {
+    "stage": "Scored at minute 5",
+    "n": 24063,
+    "drop": {
+     "first 5 minutes could not be read": 63
+    }
+   },
+   {
+    "stage": "Labelled (exact 6-hour outcome)",
+    "n": 14840,
+    "drop": {
+     "not yet resolved": 7094,
+     "resolved but late or outside the validity rule": 2129
+    }
+   },
+   {
+    "stage": "Used in training (buyer-loss-live-1)",
+    "n": 11770,
+    "drop": {
+     "held out as the registered test, 20 to 24 Nov": 2556,
+     "launched after the test window or resolved after registration": 514
+    }
+   }
+  ],
+  "train_split": {
+   "boundary": "2026-11-20T06:50:00+05:00",
+   "test_end": "2026-11-24T12:00:00+05:00",
+   "resolved_by": "2026-12-05T18:56:00+00:00",
+   "train": 11770,
+   "test": 2556
+  }
+ },
+ "research_rugs": {
+  "minutes": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   6.8,
+   6.8,
+   6.9,
+   7.0,
+   7.0,
+   15.4,
+   15.5,
+   16.5,
+   16.7,
+   16.8,
+   16.8,
+   16.9,
+   17.3,
+   17.3,
+   17.4,
+   17.5,
+   25.6,
+   36.3,
+   181.5,
+   285.8
+  ],
+  "n": 28,
+  "median_all": {
+   "n": 28,
+   "min": 0.0,
+   "p25": 0.0,
+   "median": 15.43,
+   "p75": 17.33,
+   "max": 285.8
+  },
+  "launch_range": [
+   "2026-06-27T11:33:23+05:00",
+   "2026-07-10T11:34:15+05:00"
+  ],
+  "definition": "rug = pool holdings of the token <= 10% of running peak, measured from transfers inside launch + 24h"
+ },
+ "censoring": {
+  "statement": "Of the live launches that lose money within six hours, 47% are already dead before our decision point. Those pools are empty by minute 5, so they cannot harm a buyer at minute 5. The system addresses launches that survive their first five minutes, not all launches.",
+  "caveat": "Upper bound on buyer losses: a pool pulled by minute 5 may have had no buyers to lose money.",
+  "speed_finding": "Non-template scams are fast (84% of their losses are dead by minute 5); the template is comparatively slow (11%).",
+  "not_this": "Not 'the model misses these losses': it was never asked about them (scoreable population).",
+  "research": {
+   "minutes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.8,
+    6.8,
+    6.9,
+    7.0,
+    7.0,
+    15.4,
+    15.5,
+    16.5,
+    16.7,
+    16.8,
+    16.8,
+    16.9,
+    17.3,
+    17.3,
+    17.4,
+    17.5,
+    25.6,
+    36.3,
+    181.5,
+    285.8
+   ],
+   "n": 28,
+   "at_minute_0_untradeable": 8,
+   "observed": 20,
+   "observed_before_5": 0,
+   "observed_5_to_360": 20,
+   "after_360": 0,
+   "observed_quartiles": [
+    6.8,
+    13.3,
+    16.8,
+    17.424999999999997,
+    285.8
+   ]
+  },
+  "live": {
+   "window_end": "2026-11-24 11:53:05+05",
+   "resolved_scored": 14326,
+   "groups": {
+    "all": {
+     "before_minute_5": 1622,
+     "minute_5_to_6h": 1805,
+     "share_before_minute_5": 0.473
+    },
+    "template": {
+     "before_minute_5": 186,
+     "minute_5_to_6h": 1538,
+     "share_before_minute_5": 0.108
+    },
+    "non-template": {
+     "before_minute_5": 1436,
+     "minute_5_to_6h": 267,
+     "share_before_minute_5": 0.843
+    }
+   }
+  }
+ }
+}
