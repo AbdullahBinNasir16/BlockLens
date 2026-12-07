@@ -37,7 +37,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Keep the coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-coverage-${{ github.sha }}
           path: coverage/lcov.info
@@ -47,7 +47,7 @@ jobs:
         run: npm run build
 
       - name: Keep the built bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-dist-${{ github.sha }}
           path: dist
@@ -97,7 +97,7 @@ jobs:
         run: python -m pytest -q -rs --cov=blocklens --cov-report=xml --cov-report=term
 
       - name: Keep the coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: api-coverage-${{ github.sha }}
           path: backend/coverage.xml
@@ -174,7 +174,7 @@ jobs:
         run: npm run e2e -- --project=chromium || npm run e2e
       - name: Keep the trace and the API log on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-${{ github.sha }}
           path: |
