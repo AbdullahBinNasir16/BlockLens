@@ -13,7 +13,7 @@ dependencies = [
     "psycopg[binary]==3.3.6",
     # Phase 3. At ~30k nodes the graph fits in memory comfortably; this is
     # not a scale that justifies a graph database.
-    "networkx==3.4.2",
+    "networkx==3.7",
     # Phase 4. Pinned to what resolved on Python 3.14; the versions the
     # docs suggest have no wheels for it yet.
     "scikit-learn==1.9.1",
