@@ -83,10 +83,11 @@ uncommitted. `buyer-loss-v1` is untouched.
   - The pack, the UI and the markdown report sections carry every change.
   - Needed in LaTeX: the night sentence with its trigger, the two-model
     claims, and the dataset numbers.
-- **The promise-audit status labels** (for example "partially delivered"
-  for 5,000 launches) are unchanged. Whether 14,326 launches on a 6-hour
-  label count as delivered is your judgement. The evidence cells carry a
-  dated update.
+- **The promise-audit status labels:** decided 7 Dec. The three dataset
+  rows are now "delivered with a changed definition", with the reason
+  stated in each row, and the new status is defined in the legend.
+- **LaTeX stays as it is for now** (decided 7 Dec). The list above of what
+  it needs is kept for when the toolchain is installed.
 - **The historical records** (DECISIONS, earlier model cards, the Phase 6
   card's "593 tokens") were not rewritten. "Trained on 593 tokens" is still
   true of v1. Those statements are now labelled historical validation where
