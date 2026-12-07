@@ -234,13 +234,34 @@ def _trade_return(ratio: float | None, pulled: bool, cost: float) -> float | Non
     return min(RETURN_CAP, ratio * (1 - cost) - 1)
 
 
-def paper_agent(s: Session) -> dict:
+def drawdown(rets) -> dict:
+    """The risk side of a policy (Form 10, A15): one unit of notional per
+    trade in launch order, the worst fall of the running total from its
+    previous peak, and the longest run of trades that lost money."""
+    a = np.asarray(list(rets), dtype=float)
+    if not len(a):
+        return {"max_drawdown": 0.0, "longest_losing_run": 0}
+    cum = np.concatenate([[0.0], np.cumsum(a)])
+    dd = np.maximum.accumulate(cum) - cum
+    run = best = 0
+    for r in a:
+        run = run + 1 if r <= 0 else 0
+        best = max(best, run)
+    return {"max_drawdown": round(float(dd.max()), 4), "longest_losing_run": int(best)}
+
+
+def paper_agent(s: Session, as_of: datetime | None = None) -> dict:
+    """The pre-registered policies over every timely, resolved launch, in
+    launch order. `as_of` restricts to rows resolved by then, to reproduce a
+    frozen record (scripts/agent_drawdown.py)."""
     rows = s.execute(text(f"""
         select risk, launch_type, price_6h_vs_cutoff, reserve_cutoff, reserve_6h
         from live_prediction
         where chain = :c and status = 'scored' and resolved_6h_at is not null
+          and (cast(:asof as timestamptz) is null or resolved_6h_at <= :asof)
           and scored_at <= launch_ts + interval '6 hours' and {VALID_SQL}
-    """), {"c": CHAIN, **VALID_PARAMS}).all()
+        order by launch_ts, token_address
+    """), {"c": CHAIN, "asof": as_of, **VALID_PARAMS}).all()
     out: dict = {"protocol": "DECISIONS.md, Phase 9 (pre-registered 2026-10-19)",
                  "floor": AGENT_FLOOR, "cap": RETURN_CAP, "policies": {}}
     trades = []
@@ -265,7 +286,7 @@ def paper_agent(s: Session) -> dict:
                          "median": round(float(np.median(a)), 4),
                          "hit_rate": round(float((a > 0).mean()), 4),
                          "total": round(float(a.sum()), 4),
-                         "capped": int((a >= RETURN_CAP).sum())}
+                         "capped": int((a >= RETURN_CAP).sum())} | drawdown(a)
         if cost_name == "headline":
             ag = np.array([r for t in trades if t[0]
                            for r in [_trade_return(t[1], t[2], cost)] if r is not None])
