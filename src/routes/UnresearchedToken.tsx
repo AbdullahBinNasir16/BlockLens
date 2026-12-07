@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { TokenMark, ChainMark } from '../components/primitives/TokenMark';
-import { EmptyNote, Stat } from '../components/primitives/Bits';
+import { EmptyNote, Stat, TableWrap } from '../components/primitives/Bits';
 import { Icon } from '../components/app/Icons';
 import { chainMeta } from '../data/projects';
 import { compact, price, pct, int, shortAddr } from '../lib/format';
@@ -250,7 +250,7 @@ export function UnresearchedToken() {
               <div className="bl-unres__sech">
                 <h2 className="eyebrow">Pools · {tok.pairs.length}</h2>
               </div>
-              <div className="bl-tablewrap">
+              <TableWrap label="Pools">
                 <table className="bl-table">
                   <thead>
                     <tr>
@@ -260,7 +260,9 @@ export function UnresearchedToken() {
                       <th className="bl-th--r">Liquidity</th>
                       <th className="bl-th--r">Volume 24h</th>
                       <th className="bl-th--r">Age</th>
-                      <th />
+                      <th>
+                        <span className="sr-only">Actions</span>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -275,7 +277,14 @@ export function UnresearchedToken() {
                         <td className="bl-td--r num">${compact(Math.round(p.volume24h))}</td>
                         <td className="bl-td--r num">{age(p.createdAt)}</td>
                         <td className="bl-td--act">
-                          <a className="bl-iconbtn" href={p.url} target="_blank" rel="noreferrer" title="Open on DexScreener">
+                          <a
+                            className="bl-iconbtn"
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            title="Open on DexScreener"
+                            aria-label={`${tok.symbol}/${p.quote} on DexScreener (opens in a new tab)`}
+                          >
                             <Icon.Ext size={13} />
                           </a>
                         </td>
@@ -283,7 +292,7 @@ export function UnresearchedToken() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableWrap>
             </section>
           )}
         </>

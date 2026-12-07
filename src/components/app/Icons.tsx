@@ -2,6 +2,9 @@
    Kept inline so there is no icon-font or sprite request. */
 
 const base = {
+  /* decorative: the button or link that holds an icon carries its name */
+  'aria-hidden': true,
+  focusable: false,
   viewBox: '0 0 20 20',
   fill: 'none',
   stroke: 'currentColor',

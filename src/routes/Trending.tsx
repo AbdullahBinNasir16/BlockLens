@@ -1,12 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { TokenMark } from '../components/primitives/TokenMark';
 import { Icon } from '../components/app/Icons';
 import { compact, price, pct, int, shortAddr } from '../lib/format';
 import { findByContract } from '../data/projects';
 import type { HolderInfo, LivePool, Window } from '../lib/live/trending';
 import { useLiveTrending } from '../lib/live/useLiveTrending';
-import { ProvChip } from '../components/primitives/Bits';
+import { ProvChip, TableWrap } from '../components/primitives/Bits';
 import { SAMPLE_TRENDING } from '../data/trending';
 
 type SortKey =
@@ -124,7 +124,10 @@ export function Trending() {
   };
 
   const Th = ({ k, label, align = 'r' }: { k: SortKey; label: string; align?: 'r' | 'l' }) => (
-    <th className={align === 'r' ? 'bl-th--r' : undefined}>
+    <th
+      className={align === 'r' ? 'bl-th--r' : undefined}
+      aria-sort={sort.k === k ? (sort.desc ? 'descending' : 'ascending') : undefined}
+    >
       <button className="bl-sortth" data-on={sort.k === k} onClick={() => setSortKey(k)}>
         {label}
         <span className="bl-sortth__a" aria-hidden="true">
@@ -166,7 +169,7 @@ export function Trending() {
                     : 'Live'}
           </span>
           <span className="meta num">{ago === null ? '—' : `Updated ${ago}s ago`}</span>
-          <button className="bl-fchip" onClick={() => setPaused((p) => !p)}>
+          <button className="bl-fchip" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
             {paused ? 'Resume' : 'Pause'}
           </button>
         </div>
@@ -176,7 +179,7 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Trending</span>
           {WINDOWS.map((w) => (
-            <button key={w.k} className="bl-fchip" data-on={win === w.k} onClick={() => setWin(w.k)}>
+            <button key={w.k} className="bl-fchip" data-on={win === w.k} aria-pressed={win === w.k} onClick={() => setWin(w.k)}>
               {w.label}
             </button>
           ))}
@@ -184,7 +187,7 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Min liq</span>
           {MIN_LIQ.map((v, i) => (
-            <button key={v} className="bl-fchip" data-on={minLiq === i} onClick={() => setMinLiq(i)}>
+            <button key={v} className="bl-fchip" data-on={minLiq === i} aria-pressed={minLiq === i} onClick={() => setMinLiq(i)}>
               {v ? `$${compact(v)}` : 'Any'}
             </button>
           ))}
@@ -192,13 +195,13 @@ export function Trending() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Age</span>
           {MAX_AGE.map((a, i) => (
-            <button key={a.label} className="bl-fchip" data-on={maxAge === i} onClick={() => setMaxAge(i)}>
+            <button key={a.label} className="bl-fchip" data-on={maxAge === i} aria-pressed={maxAge === i} onClick={() => setMaxAge(i)}>
               {a.label}
             </button>
           ))}
         </div>
         <div className="bl-filters__grp">
-          <button className="bl-fchip" data-on={hideHoney} onClick={() => setHideHoney((h) => !h)}>
+          <button className="bl-fchip" data-on={hideHoney} aria-pressed={hideHoney} onClick={() => setHideHoney((h) => !h)}>
             Hide honeypots
           </button>
         </div>
@@ -208,6 +211,7 @@ export function Trending() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, ticker or address"
+            aria-label="Filter by name, ticker or address"
             spellCheck={false}
           />
         </label>
@@ -220,7 +224,7 @@ export function Trending() {
           counts are left out. The page keeps retrying every ten seconds.
         </p>
       )}
-      <div className="bl-tablewrap">
+      <TableWrap label="Trending tokens">
         <table className="bl-table bl-table--live">
           <thead>
             <tr>
@@ -239,7 +243,9 @@ export function Trending() {
               <Th k="marketCap" label="Mcap" />
               <Th k="holders" label="Holders" />
               <Th k="top10" label="Top 10" />
-              <th />
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -267,7 +273,7 @@ export function Trending() {
             )}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <div className="bl-live__more">
         {pages < MAX_PAGES && pools.length > 0 && (
@@ -318,6 +324,7 @@ const Row = memo(function Row({
   }, [p.price]);
 
   const txns = p.buys[w] + p.sells[w];
+  const known = findByContract(p.token);
   const top10Tone = h?.top10 == null ? undefined : h.top10 >= 80 ? 'var(--neg)' : h.top10 >= 50 ? 'var(--warn)' : undefined;
 
   return (
@@ -361,7 +368,9 @@ const Row = memo(function Row({
         {p.doubts?.length > 0 && (
           <span
             className="bl-doubtmark"
+            role="img"
             title={`Plausibility check failed: ${p.doubts.join('; ')}. The source's own figures, not corrected.`}
+            aria-label={`Plausibility check failed: ${p.doubts.join('; ')}. The source's own figures, not corrected.`}
           >
             {' \u26A0'}
           </span>
@@ -381,13 +390,20 @@ const Row = memo(function Row({
             target="_blank"
             rel="noreferrer"
             title="Open on DexScreener"
+            aria-label={`${p.symbol} on DexScreener (opens in a new tab)`}
             onClick={(e) => e.stopPropagation()}
           >
             <Icon.Ext size={13} />
           </a>
-          <span className="bl-rowact">
-            {findByContract(p.token) ? 'Open' : 'Details'} <Icon.Arrow size={13} />
-          </span>
+          {/* the row is a mouse target; this link is the keyboard's way in */}
+          <Link
+            className="bl-rowact"
+            to={known ? `/app/project/${known.project.id}` : `/app/token/${p.token}`}
+            aria-label={`${known ? 'Open' : 'Details'}: ${p.symbol}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {known ? 'Open' : 'Details'} <Icon.Arrow size={13} />
+          </Link>
         </span>
       </td>
     </tr>

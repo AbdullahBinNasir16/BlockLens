@@ -66,7 +66,7 @@ export function HistoryPage() {
         <div className="bl-filters__grp">
           <span className="eyebrow">Resolved to</span>
           {(['all', 'tracked', 'live', 'profile'] as const).map((s) => (
-            <button key={s} className="bl-fchip" data-on={filter === s} onClick={() => setFilter(s)}>
+            <button key={s} className="bl-fchip" data-on={filter === s} aria-pressed={filter === s} onClick={() => setFilter(s)}>
               {s === 'all' ? 'All' : OUTCOME_LABEL[s]}
             </button>
           ))}

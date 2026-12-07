@@ -97,9 +97,9 @@ export function Investigating() {
             />
           )}
           <div>
-            <p className="eyebrow">
+            <h1 className="eyebrow">
               {resolved && i > 2 ? `Investigating ${resolved.name}` : 'Investigating'}
-            </p>
+            </h1>
             <p className="bl-inv__addr num">{shortAddr(ca, 14, 8)}</p>
           </div>
         </div>

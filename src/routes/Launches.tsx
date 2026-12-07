@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/app/Icons';
 import { Drawer } from '../components/primitives/Bits';
 import { Explain } from '../components/live/Explain';
 import { bandColor, shortAddr, int } from '../lib/format';
-import { ProvChip } from '../components/primitives/Bits';
+import { ProvChip, TableWrap } from '../components/primitives/Bits';
 import { SAMPLE_FEED, SNAPSHOT_AT } from '../data/snapshots';
 import { fetchFeed, fetchSymbols, riskBand, type Feed, type ForwardRecord, type Launch } from '../lib/live/launches';
 import { openScoredStream } from '../lib/live/product';
@@ -172,6 +172,7 @@ export function Launches() {
             <button
               className="bl-fchip"
               data-on={notify === 'on'}
+              aria-pressed={notify === 'on'}
               disabled={notify === 'denied'}
               onClick={askNotify}
               title={
@@ -255,10 +256,10 @@ export function Launches() {
       <div className="bl-filters">
         <div className="bl-filters__grp">
           <span className="eyebrow">Show</span>
-          <button className="bl-fchip" data-on={show === 'scored'} onClick={() => setShow('scored')}>
+          <button className="bl-fchip" data-on={show === 'scored'} aria-pressed={show === 'scored'} onClick={() => setShow('scored')}>
             Scored · {counts.scored}
           </button>
-          <button className="bl-fchip" data-on={show === 'all'} onClick={() => setShow('all')}>
+          <button className="bl-fchip" data-on={show === 'all'} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
             All pools · {counts.total}
           </button>
         </div>
@@ -268,7 +269,7 @@ export function Launches() {
         </span>
       </div>
 
-      <div className="bl-tablewrap">
+      <TableWrap label="Fresh launches">
         <table className="bl-table bl-table--live">
           <thead>
             <tr>
@@ -281,7 +282,9 @@ export function Launches() {
               <th className="bl-th--r">Run-up by 5m</th>
               <th>Status</th>
               <th>Why</th>
-              <th />
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -301,7 +304,7 @@ export function Launches() {
             )}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <p className="bl-page__foot meta">
         A score is given once, at launch + 5 minutes, and only to pools that traded by then and still
@@ -352,6 +355,9 @@ export function Launches() {
 
 function Row({ l, name, onOpen, onWhy }: { l: Launch; name?: { symbol: string; name: string }; onOpen: () => void; onWhy: () => void }) {
   const band = l.risk == null ? null : riskBand(l.risk);
+  const label = name?.symbol || shortAddr(l.token, 6, 4);
+  /* the whole row is a mouse target; the keyboard reaches the same page
+     through the row's own "Open" link */
   return (
     <tr className="bl-tr" onClick={onOpen}>
       <td className="meta num">{ago(l.launch_ts)}</td>
@@ -415,6 +421,7 @@ function Row({ l, name, onOpen, onWhy }: { l: Launch; name?: { symbol: string; n
               onWhy();
             }}
             title="The score's anatomy"
+            aria-label={`Why ${label} scored ${l.risk == null ? '' : l.risk.toFixed(2)}`.trim()}
           >
             {l.why.drivers.slice(0, 3).map((d) => (
               <span key={d.feature} className="bl-whybtn__dot" data-dir={d.direction} />
@@ -433,10 +440,19 @@ function Row({ l, name, onOpen, onWhy }: { l: Launch; name?: { symbol: string; n
             target="_blank"
             rel="noreferrer"
             title="Open on DexScreener"
+            aria-label={`${label} on DexScreener (opens in a new tab)`}
             onClick={(e) => e.stopPropagation()}
           >
             <Icon.Ext size={13} />
           </a>
+          <Link
+            className="bl-rowact"
+            to={`/app/token/${l.token}`}
+            aria-label={`Open ${label}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            Open <Icon.Arrow size={13} />
+          </Link>
         </span>
       </td>
     </tr>

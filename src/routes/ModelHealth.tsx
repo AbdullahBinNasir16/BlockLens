@@ -1,7 +1,7 @@
 import { ProvChip } from '../components/primitives/Bits';
 import { SAMPLE_FEED, SAMPLE_HEALTH, SNAPSHOT_AT } from '../data/snapshots';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { EmptyNote, Stat } from '../components/primitives/Bits';
+import { EmptyNote, Stat, TableWrap } from '../components/primitives/Bits';
 import { int } from '../lib/format';
 import { fetchFeed, type Feed } from '../lib/live/launches';
 import { REASON_TONE, driftSeries, fetchHealth, reasonTotals, stackedDays, type Health } from '../lib/live/health';
@@ -163,7 +163,7 @@ export function ModelHealth() {
               <span className="meta">{h.outages.length ? `${h.outages.length} in the window` : 'none in the window'}</span>
             </div>
             {h.outages.length > 0 && (
-              <div className="bl-tablewrap">
+              <TableWrap label="Outages">
                 <table className="bl-table">
                   <thead>
                     <tr>
@@ -182,7 +182,7 @@ export function ModelHealth() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableWrap>
             )}
             <p className="meta bl-health__note">
               Launches that fell due during an outage are logged as missed, never scored late, so a gap costs
