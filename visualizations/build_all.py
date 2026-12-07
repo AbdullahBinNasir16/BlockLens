@@ -339,33 +339,6 @@ def fig05_censoring():
         "backend/reports/censoring_exposure.json")
 
 
-# ---------------------------------------------------------------------------
-# Tiers 2-5: registered, not yet built (Tier 1 is the house-style checkpoint)
-# ---------------------------------------------------------------------------
-PENDING = "pending: awaiting the house-style check after Tier 1"
-LATER = [
-    (6, 2, "06_feature_importance", "Feature importance (permutation, top 20)", "phase5/6 permutation importance artefact (report fig07)"),
-    (7, 2, "07_feature_separation", "Feature separation panel", "live_prediction.features, labelled launches"),
-    (8, 2, "08_same_block_buying", "Same-block buying, one real launch", "store swaps for one launch"),
-    (9, 2, "09_concentration", "Largest-wallet share, losses against survivors", "live_prediction.features"),
-    (10, 2, "10_funding_source", "Funding source breakdown", "to be checked: funding labels in the store"),
-    (11, 3, "11_cluster_graph", "A real cluster, drawn as a graph", "reports/cluster_cases.md (report fig10)"),
-    (12, 3, "12_cluster_sizes", "Cluster size distribution", "store clusters"),
-    (13, 3, "13_comovement", "Co-movement lift", "co-movement artefact (report fig09)"),
-    (14, 4, "14_lift_comparison", "Lift comparison on the C2 window", "backend/reports/live_model_c2.json, same_window.json"),
-    (15, 4, "15_pr_curves", "Precision-recall curves, same window", "C2 test window scores"),
-    (16, 4, "16_calibration", "Calibration before and after", "backend/reports/live_model_c4.json"),
-    (17, 4, "17_score_separation", "Score separation", "C2 test window scores"),
-    (18, 4, "18_temporal_split", "Temporal split with outages", "live_prediction + outage table"),
-    (19, 4, "19_cadence", "Retraining cadence (fig13, restyled)", "backend/reports/decay_cadence.json"),
-    (20, 4, "20_track_d_gate", "Track D gate (failed)", "Track D artefact"),
-    (21, 5, "21_category_graph", "Category graph, radial", "backend/reports/category_landscape json"),
-    (22, 5, "22_hype_series", "Hype series, full record", "backend/reports/category_hype_full.json"),
-    (23, 5, "23_rwa", "RWA with and without the template", "backend/reports/category_hype_full.json"),
-    (24, 5, "24_disguise", "Disguise (restyled)", "backend/reports/category_disguise.json"),
-    (25, 5, "25_quantum_wave", "Quantum wave (emerging, outcomes not in)", "backend/reports/category_hype_full.json"),
-]
-
 TIERS = {1: "Tier 1 · the system", 2: "Tier 2 · what the model looks at", 3: "Tier 3 · the wallet graph",
          4: "Tier 4 · the result", 5: "Tier 5 · findings"}
 
@@ -377,8 +350,8 @@ def write_index():
         parts.append(f'<h2 id="tier{t}">{html.escape(label)}</h2>')
         for r in rows:
             if r["status"] != "built":
-                parts.append(f'<div class="pending"><b>{r["no"]}. {html.escape(r["title"])}</b> · not built yet '
-                             f'({html.escape(r["reason"])})</div>')
+                parts.append(f'<div class="pending"><b>{r["no"]}. {html.escape(r["title"])}</b> · {html.escape(r["status"])}: '
+                             f'{html.escape(r["reason"])}</div>')
                 continue
             parts.append(f"""<figure id="f{r['no']}">
   <img src="figures/{r['name']}.png" alt="{html.escape(r['title'])}" loading="lazy">
@@ -422,7 +395,7 @@ def write_manifest():
              "One row per figure in the brief. **Claim** is the single sentence the figure supports; use it to "
              "match a slide sentence to its figure. Every built figure is in `figures/` as SVG, PDF and PNG "
              "(200 dpi), with a greyscale proof in `figures/greyscale/`.", "",
-             "Data: `queries.py` runs the read-only SQL and writes `data/*.json`; `build_all.py` renders only "
+             "Data: `queries.py`, `queries_t2_4.py` and `queries_t5.py` run the read-only SQL and writes `data/*.json`; `build_all.py` renders only "
              "from those files and committed artefacts under `backend/reports/`.", "",
              "| # | File | Claim | Data source | Status |", "|---|---|---|---|---|"]
     for r in sorted(REG, key=lambda r: r["no"]):
@@ -438,8 +411,18 @@ def main():
     fig03_funnel()
     fig04_rug_hist()
     fig05_censoring()
-    for no, tier, name, title, src in LATER:
-        reg(no, tier, name, title, "(not built)", "", "", src, status="pending", reason=PENDING)
+    import traceback
+    import figs_t2_5
+    only = {int(a) for a in sys.argv[1:]}
+    for f in figs_t2_5.ALL:
+        if only and int(f.__name__[3:5]) not in only:
+            continue
+        try:
+            f(reg)
+        except Exception:
+            traceback.print_exc()
+            print("FAILED", f.__name__)
+    REG.sort(key=lambda r: r["no"])
     write_index()
     write_manifest()
     print(f"built {sum(r['status'] == 'built' for r in REG)} of {len(REG)}")

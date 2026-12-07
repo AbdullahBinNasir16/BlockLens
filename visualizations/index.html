@@ -17,7 +17,7 @@
  .pending { color: #5f6368; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #d0d0d0; }
 </style></head><body><main>
 <h1>BlockLens presentation figures</h1>
-<p style="color:#5f6368">5 of 25 built. Every number traces to visualizations/data/*.json or a committed artefact; see MANIFEST.md.</p>
+<p style="color:#5f6368">24 of 25 built. Every number traces to visualizations/data/*.json or a committed artefact; see MANIFEST.md.</p>
 <nav><a href="#tier1">Tier 1 · the system</a><a href="#tier2">Tier 2 · what the model looks at</a><a href="#tier3">Tier 3 · the wallet graph</a><a href="#tier4">Tier 4 · the result</a><a href="#tier5">Tier 5 · findings</a></nav>
 <h2 id="tier1">Tier 1 · the system</h2><figure id="f1">
   <img src="figures/01_pipeline.png" alt="BlockLens decides at minute 5 and learns from what happened by hour 6" loading="lazy">
@@ -59,5 +59,157 @@
     <div class="n">n: 3,427 losses (template 1,724, non-template 1,703); launches to 24 Nov 2026</div>
     <div class="f">figures/05_censoring_split.{svg,pdf,png} · <a href="figures/greyscale/05_censoring_split.png">greyscale proof</a> · source: backend/reports/censoring_exposure.json</div>
   </figcaption>
-</figure><h2 id="tier2">Tier 2 · what the model looks at</h2><div class="pending"><b>6. Feature importance (permutation, top 20)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>7. Feature separation panel</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>8. Same-block buying, one real launch</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>9. Largest-wallet share, losses against survivors</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>10. Funding source breakdown</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier3">Tier 3 · the wallet graph</h2><div class="pending"><b>11. A real cluster, drawn as a graph</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>12. Cluster size distribution</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>13. Co-movement lift</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier4">Tier 4 · the result</h2><div class="pending"><b>14. Lift comparison on the C2 window</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>15. Precision-recall curves, same window</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>16. Calibration before and after</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>17. Score separation</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>18. Temporal split with outages</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>19. Retraining cadence (fig13, restyled)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>20. Track D gate (failed)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><h2 id="tier5">Tier 5 · findings</h2><div class="pending"><b>21. Category graph, radial</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>22. Hype series, full record</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>23. RWA with and without the template</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>24. Disguise (restyled)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div><div class="pending"><b>25. Quantum wave (emerging, outcomes not in)</b> · not built yet (pending: awaiting the house-style check after Tier 1)</div>
+</figure><h2 id="tier2">Tier 2 · what the model looks at</h2><figure id="f6">
+  <img src="figures/06_feature_importance.png" alt="The price run-up in the first five minutes carries the model" loading="lazy">
+  <figcaption>
+    <div class="t">6. The price run-up in the first five minutes carries the model</div>
+    <div>The 20 features whose shuffling most reduces gradient boosting&#x27;s PR-AUC on held-out research data (30 repeats, ±1 s.d.). Permutation importance, not split-based. Hatched bars are wallet-graph features.</div>
+    <div class="n">n: 179 tokens (64 losses), research random cohort before 20 Apr 2026; 30 repeats</div>
+    <div class="f">figures/06_feature_importance.{svg,pdf,png} · <a href="figures/greyscale/06_feature_importance.png">greyscale proof</a> · source: results/manifest.json (make_figures.py fig07_importance)</div>
+  </figcaption>
+</figure><figure id="f7">
+  <img src="figures/07_feature_separation.png" alt="Losing launches look different by minute 5, but every feature overlaps" loading="lazy">
+  <figcaption>
+    <div class="t">7. Losing launches look different by minute 5, but every feature overlaps</div>
+    <div>Distribution of five model inputs for losses (hatched outline) and non-losses (filled), each as a share of its class, with medians: distinct buyers 5 vs 4; time to the first buy 14 vs 5; largest buyer&#x27;s share of buying 0.86708 vs 0.91646; buyers in the launch block (sniping) 0 vs 0; launches the buyers traded before 27.8 vs 71.1.</div>
+    <div class="n">n: 11,092 launches (251 losses), 19 Oct to 20 Nov 2026, template excluded</div>
+    <div class="f">figures/07_feature_separation.{svg,pdf,png} · <a href="figures/greyscale/07_feature_separation.png">greyscale proof</a> · source: visualizations/queries_t2_4.py -&gt; data/tier2_4.json</div>
+  </figcaption>
+</figure><figure id="f8">
+  <img src="figures/08_same_block_buying.png" alt="41 wallets bought within two seconds of the pool opening" loading="lazy">
+  <figcaption>
+    <div class="t">8. 41 wallets bought within two seconds of the pool opening</div>
+    <div>Buys and sells per block in the first 5 minutes of Pangea (token 0x4bcbde417f969aa31de32fe27162a1995fcea6ea, pool 0x62af2cff6f1803f0f105c77ee343e683e73f06a6812caff828396c5ec9aed03d, uniswap-v4). Hatched red: wallets that bought within 2 s of pool creation, the definition of the model&#x27;s same-block-buyers feature (stored value 41). Lost buyers money: price at 6 h was 38% of the minute-5 price.</div>
+    <div class="n">n: 1 launch: 112 buys, 52 sells, 80 distinct buyers; 21 Oct 2026</div>
+    <div class="f">figures/08_same_block_buying.{svg,pdf,png} · <a href="figures/greyscale/08_same_block_buying.png">greyscale proof</a> · source: transfer + swap tables (queries_t2_4.py SAME_BLOCK_SQL)</div>
+  </figcaption>
+</figure><figure id="f9">
+  <img src="figures/09_concentration.png" alt="Losing launches are not more concentrated: the two groups overlap by 66%" loading="lazy">
+  <figcaption>
+    <div class="t">9. Losing launches are not more concentrated: the two groups overlap by 66%</div>
+    <div>Distribution of the largest buyer&#x27;s share of buying for launches that lost money and those that survived, each normalised to its group, with medians (0.87 against 0.92).</div>
+    <div class="n">n: 11,092 launches (251 losses), template excluded</div>
+    <div class="f">figures/09_concentration.{svg,pdf,png} · <a href="figures/greyscale/09_concentration.png">greyscale proof</a> · source: visualizations/queries_t2_4.py -&gt; data/tier2_4.json</div>
+  </figcaption>
+</figure><div class="pending"><b>10. Funding source breakdown</b> · skipped: the store has no CEX or bridge labels: wallet.funding_source holds only unknown 1,114,113, cluster 9,125, fresh 5. Funding was never traced to ETH sources (the clusters are token-acquisition provenance), so the fresh/CEX/bridge/cluster/unknown split and its loss rates cannot be computed</div><h2 id="tier3">Tier 3 · the wallet graph</h2><figure id="f11">
+  <img src="figures/11_cluster_graph.png" alt="One funder, 81 wallets, all 81 buying within 12 seconds" loading="lazy">
+  <figcaption>
+    <div class="t">11. One funder, 81 wallets, all 81 buying within 12 seconds</div>
+    <div>Funder 0x46876d5bde89e716663973c5750959f2a5050520 (a contract) seeded 81 wallets in one transaction at 10 Oct 2026 12:07 PKT. 81 of them received token 0x778711d426fdc19eb8b70767488d2b4b580251d6 in 2 swap transaction(s) 41 minutes later (spread 12 s), and 81 received token 0xa397e19528b45e97bd19cc4781155cadeb8ad303 in 2 transaction(s) 47 minutes after seeding. Nodes are wallets; links are funding edges; red hatched = bought 0x778711d4….</div>
+    <div class="n">n: 81 wallets, 1 funder</div>
+    <div class="f">figures/11_cluster_graph.{svg,pdf,png} · <a href="figures/greyscale/11_cluster_graph.png">greyscale proof</a> · source: graph_edge, transfer, swap (queries_t2_4.py CLUSTER_SQL); reports/cluster_cases.md</div>
+  </figcaption>
+</figure><figure id="f12">
+  <img src="figures/12_cluster_sizes.png" alt="Most clusters are small; 6 hold a hundred wallets or more" loading="lazy">
+  <figcaption>
+    <div class="t">12. Most clusters are small; 6 hold a hundred wallets or more</div>
+    <div>Histogram of wallets per funding cluster on log-spaced bins.</div>
+    <div class="n">n: 134 clusters, 14,650 wallets</div>
+    <div class="f">figures/12_cluster_sizes.{svg,pdf,png} · <a href="figures/greyscale/12_cluster_sizes.png">greyscale proof</a> · source: wallet table (queries_t2_4.py CLUSTER_SIZE_SQL)</div>
+  </figcaption>
+</figure><figure id="f13">
+  <img src="figures/13_comovement.png" alt="Wallets in one cluster trade together 3.6× as often as random pairs" loading="lazy">
+  <figcaption>
+    <div class="t">13. Wallets in one cluster trade together 3.6× as often as random pairs</div>
+    <div>Share of wallet pairs that traded the same token in the same window: same cluster, random pairs, and the shuffled control, for buys only and for buys or sells, with Wilson 95% intervals.</div>
+    <div class="n">n: 40 / 155 cluster pairs; 20,000 random pairs</div>
+    <div class="f">figures/13_comovement.{svg,pdf,png} · <a href="figures/greyscale/13_comovement.png">greyscale proof</a> · source: backend/reports/cluster_validation.json</div>
+  </figcaption>
+</figure><h2 id="tier4">Tier 4 · the result</h2><figure id="f14">
+  <img src="figures/14_lift_comparison.png" alt="Retrained on the live record, the same features rank 22× better than random" loading="lazy">
+  <figcaption>
+    <div class="t">14. Retrained on the live record, the same features rank 22× better than random</div>
+    <div>Lift (PR-AUC over the base rate 3.56%) with 95% bootstrap intervals. Launch type alone scores self-deployed launches 1 and launchpad launches 0. buyer-loss-live-1 is not served; buyer-loss-v1 is.</div>
+    <div class="n">n: 1,601 launches, 57 losses, base rate 3.56%; 20 Nov to 24 Nov 2026</div>
+    <div class="f">figures/14_lift_comparison.{svg,pdf,png} · <a href="figures/greyscale/14_lift_comparison.png">greyscale proof</a> · source: backend/reports/live_model_c2.json, same_window.json; queries_t2_4.py</div>
+  </figcaption>
+</figure><figure id="f15">
+  <img src="figures/15_pr_curves.png" alt="Retraining lifts precision at every level of recall" loading="lazy">
+  <figcaption>
+    <div class="t">15. Retraining lifts precision at every level of recall</div>
+    <div>Precision against recall for the three rankers on one window; the dashed line is the base rate.</div>
+    <div class="n">n: 1,601 launches, 57 losses; 20 Nov to 24 Nov 2026</div>
+    <div class="f">figures/15_pr_curves.{svg,pdf,png} · <a href="figures/greyscale/15_pr_curves.png">greyscale proof</a> · source: queries_t2_4.py -&gt; data/tier2_4.json</div>
+  </figcaption>
+</figure><figure id="f16">
+  <img src="figures/16_calibration.png" alt="Calibration did not improve the template-free probabilities" loading="lazy">
+  <figcaption>
+    <div class="t">16. Calibration did not improve the template-free probabilities</div>
+    <div>Ten equal-width bins of predicted probability against the observed loss rate, before (as fitted) and after the isotonic calibrator; the diagonal is perfect calibration. Point size grows with bin n.</div>
+    <div class="n">n: 1,601 launches, 57 losses; 20 Nov to 24 Nov 2026</div>
+    <div class="f">figures/16_calibration.{svg,pdf,png} · <a href="figures/greyscale/16_calibration.png">greyscale proof</a> · source: backend/reports/live_model_c4.json</div>
+  </figcaption>
+</figure><figure id="f17">
+  <img src="figures/17_score_separation.png" alt="The retrained model pushes losses and survivors further apart" loading="lazy">
+  <figcaption>
+    <div class="t">17. The retrained model pushes losses and survivors further apart</div>
+    <div>Distribution of predicted probability (log scale) for losses and non-losses, each normalised to its group, for frozen v1 and retrained live-1 on the same launches.</div>
+    <div class="n">n: 1,601 launches, 57 losses; 20 Nov to 24 Nov 2026</div>
+    <div class="f">figures/17_score_separation.{svg,pdf,png} · <a href="figures/greyscale/17_score_separation.png">greyscale proof</a> · source: queries_t2_4.py -&gt; data/tier2_4.json</div>
+  </figcaption>
+</figure><figure id="f18">
+  <img src="figures/18_temporal_split.png" alt="Trained on everything before 20 November, tested on the four days after" loading="lazy">
+  <figcaption>
+    <div class="t">18. Trained on everything before 20 November, tested on the four days after</div>
+    <div>Logged launches per hour (seen by the scorer, and missed in outages stacked on top), with the training window (to 20 Nov 06:50 PKT) and the registered test window (to 24 Nov 12:00 PKT) marked, and the 6 to 16 Nov block-time window that has no valid labels hatched.</div>
+    <div class="n">n: 101,634 logged launches; train 11,770, test 2,556</div>
+    <div class="f">figures/18_temporal_split.{svg,pdf,png} · <a href="figures/greyscale/18_temporal_split.png">greyscale proof</a> · source: queries_t2_4.py TIMELINE_SQL; decay_cadence.json</div>
+  </figcaption>
+</figure><figure id="f19">
+  <img src="figures/19_cadence.png" alt="Which period a model learns from matters more than its age" loading="lazy">
+  <figcaption>
+    <div class="t">19. Which period a model learns from matters more than its age</div>
+    <div>Restyle of report Figure 13. (a) and (b) hold a test window fixed and vary the age of a four-day training window; (c) holds the training window fixed and scores later windows. Lift with bootstrap 95% intervals; scam family excluded from every test window. Post hoc.</div>
+    <div class="n">n: (a) 1,478 test launches, (b) 1,972, (c) 2,870 training launches</div>
+    <div class="f">figures/19_cadence.{svg,pdf,png} · <a href="figures/greyscale/19_cadence.png">greyscale proof</a> · source: backend/reports/decay_cadence.json</div>
+  </figcaption>
+</figure><figure id="f20">
+  <img src="figures/20_track_d_gate.png" alt="Track D failed its registered gate: wallet history made the model worse" loading="lazy">
+  <figcaption>
+    <div class="t">20. Track D failed its registered gate: wallet history made the model worse</div>
+    <div>The registered threshold (gain of at least +0.03 with the interval above zero) and the measured change with its paired bootstrap interval, with the three PR-AUCs underneath.</div>
+    <div class="n">n: 3,054 launches, 78 losses (primary); train 9,641</div>
+    <div class="f">figures/20_track_d_gate.{svg,pdf,png} · <a href="figures/greyscale/20_track_d_gate.png">greyscale proof</a> · source: backend/reports/track_d.json</div>
+  </figcaption>
+</figure><h2 id="tier5">Tier 5 · findings</h2><figure id="f21">
+  <img src="figures/21_category_graph.png" alt="Serious-sounding fund names are the dangerous ones" loading="lazy">
+  <figcaption>
+    <div class="t">21. Serious-sounding fund names are the dangerous ones</div>
+    <div>Radial category graph, template excluded: categories on the inner ring, subcategories on the outer ring beside their parent, colour diverging around the base rate at the centre, area by launches; categories with under 30 resolved launches are dashed outlines with no rate. Chords: the eight most common pairs of categories claimed by one name.</div>
+    <div class="n">n: 12,830 resolved template-free launches (288 losses); 26 Oct to 25 Nov 2026</div>
+    <div class="f">figures/21_category_graph.{svg,pdf,png} · <a href="figures/greyscale/21_category_graph.png">greyscale proof</a> · source: backend/reports/category_landscape.json</div>
+  </figcaption>
+</figure><figure id="f22">
+  <img src="figures/22_hype_series.png" alt="RWA names more than doubled their share of launches in late November" loading="lazy">
+  <figcaption>
+    <div class="t">22. RWA names more than doubled their share of launches in late November</div>
+    <div>Weekly share of all logged launches whose name claims each of the five largest categories (lines), with the weekly share of template-named launches (bars, right axis). First and last weeks are partial.</div>
+    <div class="n">n: 101,634 logged launches; 19 Oct to 5 Dec 2026</div>
+    <div class="f">figures/22_hype_series.{svg,pdf,png} · <a href="figures/greyscale/22_hype_series.png">greyscale proof</a> · source: queries_t5.py -&gt; data/tier5.json</div>
+  </figcaption>
+</figure><figure id="f23">
+  <img src="figures/23_rwa.png" alt="A real RWA wave, then farmed by the template" loading="lazy">
+  <figcaption>
+    <div class="t">23. A real RWA wave, then farmed by the template</div>
+    <div>RWA share of all logged launches (solid) and with template-named launches removed (dashed), 7-day rolling; the hatched gap is template names. Template names: exact name and symbol of a scored template launch (93% precision, 100% recall).</div>
+    <div class="n">n: 101,634 logged launches; 19 Oct to 5 Dec 2026</div>
+    <div class="f">figures/23_rwa.{svg,pdf,png} · <a href="figures/greyscale/23_rwa.png">greyscale proof</a> · source: backend/reports/category_hype_full.json</div>
+  </figcaption>
+</figure><figure id="f24">
+  <img src="figures/24_disguise.png" alt="Hidden characters in a name: 91% lose, because it is the template" loading="lazy">
+  <figcaption>
+    <div class="t">24. Hidden characters in a name: 91% lose, because it is the template</div>
+    <div>Loss rate for launches with hidden characters against all resolved launches, and inside the template for disguised against plain names, colour diverging around the base rate; examples of how the names are stored.</div>
+    <div class="n">n: 14,690 resolved launches; 482 with hidden characters; 26 Oct to 25 Nov 2026</div>
+    <div class="f">figures/24_disguise.{svg,pdf,png} · <a href="figures/greyscale/24_disguise.png">greyscale proof</a> · source: backend/reports/category_disguise.json</div>
+  </figcaption>
+</figure><figure id="f25">
+  <img src="figures/25_quantum_wave.png" alt="Quantum names surged in December; whether they rug is not known yet" loading="lazy">
+  <figcaption>
+    <div class="t">25. Quantum names surged in December; whether they rug is not known yet</div>
+    <div>Quantum-named launches per day, with how many were scored and how many have an exact 6-hour outcome. Labelled emerging: the December wave has no resolved outcomes.</div>
+    <div class="n">n: 618 quantum-named launches; 19 Oct to 5 Dec 2026</div>
+    <div class="f">figures/25_quantum_wave.{svg,pdf,png} · <a href="figures/greyscale/25_quantum_wave.png">greyscale proof</a> · source: queries_t5.py -&gt; data/tier5.json</div>
+  </figcaption>
+</figure>
 </main></body></html>
