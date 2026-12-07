@@ -66,6 +66,18 @@ manifest records a SHA-256 of `(token, label)` for the whole table
 (`dataset.labels_sha256`), so a snapshot can be checked against the
 numbers it should produce.
 
+### A1b. The live forward log without the store
+
+`backend/live_prediction.csv.gz` (12.5 MB) is a read-only export of the
+`live_prediction` table, written by `backend/export_live_log.py`:
+
+    cd backend && python export_live_log.py
+
+The committed snapshot holds 100,667 rows, launches from 19 Oct to
+5 Dec 2026 19:57 PKT. The table kept logging after the export (101,634 rows
+to 6 Dec 04:38 PKT before the outage, and more since the restart on 7 Dec), so
+numbers computed after 5 Dec come from the database, not this file.
+
 ### A2. The caches
 
 `backend/data/phase5_features.json` (minute-5 features) and
