@@ -1,0 +1,29 @@
+{
+ "as_of": "2026-11-21T10:11:57.948540+00:00",
+ "cost": 0.03,
+ "unit": "one unit of notional per trade, launch order",
+ "policies": {
+  "AGENT": {
+   "trades": 4668,
+   "mean": 0.4778,
+   "total": 2230.1474,
+   "max_drawdown": 12.5823,
+   "longest_losing_run": 107
+  },
+  "LAUNCHPAD": {
+   "trades": 5287,
+   "mean": 0.401,
+   "total": 2120.0027,
+   "max_drawdown": 60.8893,
+   "longest_losing_run": 116
+  },
+  "CONTROL": {
+   "trades": 10260,
+   "mean": -0.1901,
+   "total": -1950.0687,
+   "max_drawdown": 1950.9743,
+   "longest_losing_run": 158
+  }
+ },
+ "reproduces_frozen_record": true
+}

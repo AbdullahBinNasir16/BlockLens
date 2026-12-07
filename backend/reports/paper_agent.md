@@ -68,3 +68,25 @@ margin. In the data so far, all of that margin can be explained by one rule
 an analyst could write without a model: *only buy launchpad launches (where
 liquidity is locked)*. The risk score has not yet been shown to add to that
 rule.
+
+## 4. Drawdown on the frozen forward record (added 2026-12-07, Form 10 A15)
+
+The report gave returns but not the risk taken to earn them. Measured on
+exactly the rows of the frozen forward record (resolved by 2026-11-21
+10:11:57 UTC); the trade counts, means and totals reproduce the frozen
+record to the fourth decimal. One unit of notional per trade, launch order,
+3% round-trip cost (`scripts/agent_drawdown.py`,
+`reports/paper_agent_drawdown.json`).
+
+| Policy | Trades | Mean | Total | Worst drop from a peak | Longest losing run |
+|---|---:|---:|---:|---:|---:|
+| Agent | 4,668 | +47.8% | +2,230 | 12.6 units | 107 trades |
+| Every launchpad launch | 5,287 | +40.1% | +2,120 | 60.9 units | 116 trades |
+| Buy everything | 10,260 | −19.0% | −1,950 | 1,951 units | 158 trades |
+
+The agent's worst fall was 12.6 trades' worth, under 1% of what it made.
+Most of its trades lose a little (hit rate 8.7%); a few large winners carry
+the total, which is why the longest losing run is long and why the page also
+shows the mean without the capped trades. The API and the Paper Agent page
+now report both measures for every policy.
+

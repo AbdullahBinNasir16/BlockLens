@@ -56,7 +56,7 @@ are marked.
 | Month | A: Muhammad Abbas Raza (data and risk model) | B: Abdullah Bin Nasir (wallet graph, **pivot to detection**) | S: Shahmeer (**platform and agent**; was social and agent) |
 |---|---|---|---|
 | Jan | Phase 11 write-up; label v3 with pulls counted; dataset card from the forward record | Bundle detector spec; label 200 launches by hand for bundling (ground truth) | Host the stack on a VM (M11); uptime on Model Health |
-| Feb | Train model v2 on the forward record (pre-registered); recalibrate | Detector v1; precision and recall against the hand labels | Agent v2: sizing, slippage by size, drawdown, risk limits |
+| Feb | Train model v2 on the forward record (pre-registered); recalibrate | Detector v1; precision and recall against the hand labels | Agent v2: sizing, slippage by size, risk limits (drawdown is reported since 7 Dec 2026) |
 | Mar | v2 forward record runs; decay by month | Detector on the full store and live; populate screener identity fields | Agent v2 forward, pre-registered against launchpad-only |
 | Apr | Fusion: one view (launch type, then model) with a stated confidence; ablations | Sybil validation: dispersers vs organic, held out | Accessibility audit and fixes; the AI text layer **or** its descope paper trail |
 | May | Thesis results chapters | Thesis detection chapter | Thesis system and agent chapters; demo hardening |

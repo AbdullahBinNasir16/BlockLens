@@ -67,11 +67,37 @@ export interface PolicyStats {
   total: number;
   capped: number;
   pulled: number;
+  /** worst fall of the running total from its previous peak, in units of one trade */
+  maxDrawdown: number;
+  /** longest run of trades in a row that lost money */
+  losingRun: number;
+}
+
+/** The risk side (Form 10, A15): one unit per trade in launch order, the
+ *  worst fall of the running total from a peak and the longest losing run.
+ *  Same arithmetic as `resolver.drawdown` on the API. */
+export function drawdown(rets: number[]): { maxDrawdown: number; losingRun: number } {
+  let v = 0;
+  let peak = 0;
+  let maxDrawdown = 0;
+  let run = 0;
+  let losingRun = 0;
+  for (const r of rets) {
+    v += r;
+    peak = Math.max(peak, v);
+    maxDrawdown = Math.max(maxDrawdown, peak - v);
+    run = r <= 0 ? run + 1 : 0;
+    losingRun = Math.max(losingRun, run);
+  }
+  return { maxDrawdown, losingRun };
 }
 
 /** Stats over the trades a policy would have taken; null when it took none. */
 export function policyStats(trades: PaperTrade[], policy: Policy): PolicyStats | null {
-  const rets = trades.filter((t) => picks(t, policy) && t.return != null).map((t) => t.return as number);
+  const rets = trades
+    .filter((t) => picks(t, policy) && t.return != null)
+    .sort((a, b) => Date.parse(a.launch_ts) - Date.parse(b.launch_ts))
+    .map((t) => t.return as number);
   if (!rets.length) return null;
   const sorted = [...rets].sort((a, b) => a - b);
   const mid = sorted.length >> 1;
@@ -83,6 +109,7 @@ export function policyStats(trades: PaperTrade[], policy: Policy): PolicyStats |
     total: rets.reduce((a, b) => a + b, 0),
     capped: trades.filter((t) => picks(t, policy) && t.capped).length,
     pulled: trades.filter((t) => picks(t, policy) && t.pulled).length,
+    ...drawdown(rets),
   };
 }
 
