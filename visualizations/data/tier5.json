@@ -1,0 +1,480 @@
+{
+ "generated_at": "2026-12-07T10:10:43.453352+00:00",
+ "logged": 106814,
+ "with_name": 101634,
+ "fetch_status": {
+  "failed": 39,
+  "partial": 70,
+  "ok": 101525
+ },
+ "period": [
+  "2026-10-19T07:32:19+05:00",
+  "2026-12-06T04:38:21+05:00"
+ ],
+ "weekly": {
+  "2026-W43": {
+   "launches": 12929,
+   "template_named": 367,
+   "Majors": 892,
+   "RWA": 1719,
+   "Meme": 1154,
+   "DeFi": 317,
+   "Infra": 840,
+   "Privacy": 152,
+   "AI": 750,
+   "Get rich": 130,
+   "Self-declared test or rug": 110,
+   "Gaming": 221,
+   "Social": 87,
+   "Quantum": 31,
+   "ZK": 12,
+   "DePIN": 10
+  },
+  "2026-W44": {
+   "launches": 11166,
+   "template_named": 221,
+   "Majors": 741,
+   "Privacy": 103,
+   "Infra": 779,
+   "Meme": 1096,
+   "Quantum": 27,
+   "DeFi": 215,
+   "Gaming": 129,
+   "RWA": 1191,
+   "Social": 94,
+   "Self-declared test or rug": 116,
+   "AI": 689,
+   "Get rich": 66,
+   "ZK": 17,
+   "DePIN": 9
+  },
+  "2026-W45": {
+   "launches": 10694,
+   "template_named": 529,
+   "AI": 571,
+   "Social": 68,
+   "RWA": 1007,
+   "Meme": 861,
+   "Majors": 634,
+   "Infra": 849,
+   "Gaming": 81,
+   "Self-declared test or rug": 118,
+   "ZK": 15,
+   "Privacy": 116,
+   "Get rich": 82,
+   "Quantum": 23,
+   "DeFi": 174,
+   "DePIN": 8
+  },
+  "2026-W46": {
+   "launches": 8935,
+   "template_named": 454,
+   "Meme": 925,
+   "Infra": 694,
+   "AI": 557,
+   "Majors": 351,
+   "RWA": 747,
+   "Self-declared test or rug": 124,
+   "Privacy": 43,
+   "Gaming": 82,
+   "ZK": 26,
+   "DeFi": 138,
+   "Quantum": 18,
+   "Social": 43,
+   "Get rich": 49,
+   "DePIN": 31
+  },
+  "2026-W47": {
+   "launches": 16930,
+   "template_named": 2096,
+   "Social": 96,
+   "Meme": 1179,
+   "RWA": 3006,
+   "Infra": 1002,
+   "DeFi": 260,
+   "Get rich": 112,
+   "AI": 1004,
+   "Gaming": 348,
+   "Majors": 1391,
+   "Self-declared test or rug": 119,
+   "ZK": 28,
+   "Quantum": 19,
+   "Privacy": 57,
+   "DePIN": 20
+  },
+  "2026-W48": {
+   "launches": 16455,
+   "template_named": 4061,
+   "Social": 116,
+   "Get rich": 79,
+   "Self-declared test or rug": 143,
+   "Infra": 965,
+   "Meme": 862,
+   "AI": 823,
+   "Majors": 802,
+   "RWA": 3038,
+   "Privacy": 50,
+   "DeFi": 227,
+   "Gaming": 111,
+   "ZK": 32,
+   "Quantum": 17,
+   "DePIN": 26
+  },
+  "2026-W49": {
+   "launches": 24525,
+   "template_named": 5900,
+   "Social": 135,
+   "AI": 822,
+   "Meme": 922,
+   "RWA": 4946,
+   "Majors": 1450,
+   "Self-declared test or rug": 111,
+   "DeFi": 307,
+   "ZK": 49,
+   "Infra": 862,
+   "Privacy": 51,
+   "Get rich": 83,
+   "Gaming": 100,
+   "Quantum": 483,
+   "DePIN": 38
+  }
+ },
+ "quantum_daily": {
+  "2026-10-19": {
+   "launches": 5,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-20": {
+   "launches": 3,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-21": {
+   "launches": 5,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-22": {
+   "launches": 10,
+   "scored": 6,
+   "resolved": 6,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-23": {
+   "launches": 2,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-24": {
+   "launches": 3,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-25": {
+   "launches": 3,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-26": {
+   "launches": 7,
+   "scored": 4,
+   "resolved": 4,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-27": {
+   "launches": 4,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-28": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-29": {
+   "launches": 4,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-30": {
+   "launches": 3,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-10-31": {
+   "launches": 2,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-01": {
+   "launches": 6,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-02": {
+   "launches": 3,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-03": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-04": {
+   "launches": 4,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-05": {
+   "launches": 2,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-06": {
+   "launches": 5,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-07": {
+   "launches": 7,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-08": {
+   "launches": 1,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-09": {
+   "launches": 3,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-10": {
+   "launches": 2,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-11": {
+   "launches": 4,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 1
+  },
+  "2026-11-12": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-13": {
+   "launches": 2,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-14": {
+   "launches": 2,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-15": {
+   "launches": 4,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-16": {
+   "launches": 3,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-17": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-18": {
+   "launches": 3,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-19": {
+   "launches": 5,
+   "scored": 2,
+   "resolved": 2,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-20": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-21": {
+   "launches": 3,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-22": {
+   "launches": 3,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-23": {
+   "launches": 2,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-24": {
+   "launches": 1,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-25": {
+   "launches": 1,
+   "scored": 1,
+   "resolved": 1,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-26": {
+   "launches": 3,
+   "scored": 2,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 1
+  },
+  "2026-11-27": {
+   "launches": 6,
+   "scored": 1,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-28": {
+   "launches": 2,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-29": {
+   "launches": 2,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-11-30": {
+   "launches": 5,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 0
+  },
+  "2026-12-01": {
+   "launches": 7,
+   "scored": 1,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 1
+  },
+  "2026-12-02": {
+   "launches": 5,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 1
+  },
+  "2026-12-03": {
+   "launches": 189,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 2
+  },
+  "2026-12-04": {
+   "launches": 143,
+   "scored": 0,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 1
+  },
+  "2026-12-05": {
+   "launches": 134,
+   "scored": 44,
+   "resolved": 0,
+   "losses": 0,
+   "template_named": 42
+  }
+ }
+}
