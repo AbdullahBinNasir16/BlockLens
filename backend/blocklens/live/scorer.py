@@ -159,17 +159,32 @@ class Scorer:
     resolver_last_run: str | None = None
     resolver_last_error: str | None = None
 
+    def _publish_forward(self, s) -> None:
+        forward = resolver.scoreboard(s)
+        forward["paper_agent"] = resolver.paper_agent(s)
+        self.forward = forward
+
+    def resolver_pass(self) -> int:
+        """One pass: resolve what is due, then publish the forward record.
+        After a restart the record is published from the database first,
+        because a pass over a backlog takes minutes and can fail on the
+        chain; the record must not be missing meanwhile (2026-12-07)."""
+        if self.forward is None:
+            with session_factory()() as s:
+                self._publish_forward(s)
+        rpc = PooledRpcSource(Budget(max_calls=50_000))
+        head = rpc.block_number() - 5
+        with session_factory()() as s:
+            n = resolver.resolve(s, rpc, self._context(s), head)
+            self._publish_forward(s)
+        return n
+
     def run_resolver_forever(self) -> None:
         """Outcomes, the forward record and the paper agent, on their own loop
         so that resolving never delays scoring. Shares the RPC pacing."""
         while True:
             try:
-                rpc = PooledRpcSource(Budget(max_calls=50_000))
-                head = rpc.block_number() - 5
-                with session_factory()() as s:
-                    n = resolver.resolve(s, rpc, self._context(s), head)
-                    self.forward = resolver.scoreboard(s)
-                    self.forward["paper_agent"] = resolver.paper_agent(s)
+                n = self.resolver_pass()
                 self.resolver_last_run = datetime.now(timezone.utc).isoformat()
                 self.resolver_last_error = None
             except Exception as e:  # noqa: BLE001 - the loop must survive a bad pass
