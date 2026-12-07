@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 # Pinned to what actually resolved on 2026-10-11, not to what the docs
 # suggested. Re-pin by running: .venv/Scripts/python -m pip list --format=freeze
 dependencies = [
-    "SQLAlchemy==2.1.4",
+    "SQLAlchemy==2.1.9",
     "alembic==1.20.0",
     "httpx==0.28.1",
     "psycopg[binary]==3.3.6",
